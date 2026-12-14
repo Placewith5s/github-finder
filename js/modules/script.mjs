@@ -1,12 +1,9 @@
 import { helper } from "./final_checkboxes.mjs";
-import { create_text_elem, Strong_Tags, Tab_Link_Secure } from "./Better Web/better_web.mjs";
+import { Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 const main = async () => {
     //@ts-ignore
     const main_elem = document.body.
         querySelector("main");
-    //@ts-ignore
-    const repo_info = main_elem.
-        querySelector("ul#repo-info");
     // //@ts-ignore
     // const repo_count: HTMLParagraphElement = main_elem.
     // querySelector("p#repo-count");
@@ -55,11 +52,17 @@ const main = async () => {
         // console.info(`JSON data: ${JSON.stringify(data)}`);
         for (const repo of data) {
             console.log(repo);
+            const repo_info = new Details({
+                parent: main_elem,
+                id: "repo-info",
+                classes: ["spaced-top"]
+            });
+            // checkboxes
             helper({
                 checked: show_forked.checked,
                 checked_data: repo["fork"],
                 id: "repo-forked",
-                parent: repo_info,
+                parent: repo_info.details_elem,
                 found_msg: "Public repo fork found",
                 what_log: "forked"
             });
@@ -67,7 +70,7 @@ const main = async () => {
                 checked: show_archived.checked,
                 checked_data: repo["archived"],
                 id: "repo-archived",
-                parent: repo_info,
+                parent: repo_info.details_elem,
                 found_msg: "Public repo archive found",
                 what_log: "archived"
             });
@@ -75,10 +78,11 @@ const main = async () => {
                 checked: show_templates.checked,
                 checked_data: repo["is_template"],
                 id: "repo-templates",
-                parent: repo_info,
+                parent: repo_info.details_elem,
                 found_msg: "Public repo template found",
                 what_log: "templates"
             });
+            // ------------------------------------------
             // console.log(typeof(repo["fork"]));
             // /* ------------------------------------
             //     total repo count handler
@@ -92,31 +96,23 @@ const main = async () => {
             //     !show_archived.checked))
             //     total_repos -= 1;
             // // ------------------------------------
-            const repo_title = create_text_elem({
-                tag_name: "li",
-                parent: repo_info,
-                text_content: "Title: ",
+            repo_info.add_summary({
+                text_content: repo["name"],
                 id: "repo-title"
             });
-            const repo_desc = create_text_elem({
-                tag_name: "li",
-                parent: repo_info,
+            repo_info.add_paragraph({
                 text_content: `Description: ${repo["description"]}`,
                 id: "repo-desc"
             });
             const repo_primary_lang = create_text_elem({
-                tag_name: "li",
-                parent: repo_info,
+                tag_name: "p",
+                parent: repo_info.details_elem,
                 text_content: `Primary Code Language: ${repo["language"]}`,
                 id: "repo-primary-lang"
             });
-            const title_strong = new Strong_Tags({
-                parents: [repo_title],
-                texts: [repo["name"]]
-            });
             const repo_url_holder = create_text_elem({
-                tag_name: "li",
-                parent: repo_info,
+                tag_name: "p",
+                parent: repo_info.details_elem,
                 text_content: "Link: ",
                 id: "repo-url"
             });
