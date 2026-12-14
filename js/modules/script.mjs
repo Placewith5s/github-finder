@@ -104,6 +104,12 @@ const main = async () => {
                 text_content: `Description: ${repo["description"]}`,
                 id: "repo-desc"
             });
+            const repo_topics = create_text_elem({
+                tag_name: "p",
+                parent: repo_info.details_elem,
+                text_content: `Topics: ${repo["topics"]}`,
+                id: "repo-topics"
+            });
             const repo_primary_lang = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
@@ -121,6 +127,10 @@ const main = async () => {
                 href: repo["html_url"],
                 text_content: repo["html_url"]
             });
+            // for (const topic of repo["topics"])
+            // {
+            //     console.info(`Repo topic: ${topic}`);
+            // };
             // repo_count.textContent = `Total repositories: ${total_repos}`;
         }
     });
