@@ -7,6 +7,7 @@ Get GitHub profile info such as all public repository descriptions.
 ### Not Shown By Default
 - Forked repositories
 - Archived repositories
+- Template repositories
 
 > [!TIP]
 > Simply check the box to show the corresponding repositories.

@@ -1,4 +1,6 @@
 import { helper } from "./final_checkboxes.mjs";
+import { create_text_elem, Strong_Tags, Tab_Link_Secure } from "./Better Web/better_web.mjs"
+
 
 const main = async() =>
 {
@@ -31,16 +33,21 @@ const main = async() =>
     querySelector("input#show-forked");
     const show_archived: HTMLInputElement | null = main_elem.
     querySelector("input#show-archived");
+    const show_templates: HTMLInputElement | null = main_elem.
+    querySelector("input#show-templates");
 
     if (!show_forked ||
-        !show_archived)
+        !show_archived ||
+        !show_templates)
     {
         throw new Error(
-            "Invalid show forked or show archived checkbox!"
+            "Invalid show forked, show archived, or show templates checkbox!"
         );
     }
 
-    console.info("Loaded show forked and show archived elements");
+    console.info(
+        "Loaded show forked, show archived, and show templates elements"
+    );
 
     const start: string = "https://api.github.com/";
     let user: string = "";
@@ -102,6 +109,15 @@ const main = async() =>
                 what_log: "archived"
             });
 
+            helper({
+                checked: show_templates.checked,
+                checked_data: repo["is_template"],
+                id: "repo-templates",
+                parent: repo_info,
+                found_msg: "Public repo template found",
+                what_log: "templates"
+            });
+
             // console.log(typeof(repo["fork"]));
 
             /* ------------------------------------
@@ -116,46 +132,56 @@ const main = async() =>
                 !show_archived.checked))
                 total_repos -= 1;
             // ------------------------------------
-            
-            const repo_title: HTMLLIElement = document.createElement(
-                "li"
+
+            const repo_title = create_text_elem(
+                {
+                    tag_name: "li",
+                    parent: repo_info,
+                    text_content: "Title: ",
+                    id: "repo-title"
+                }
             );
-            const repo_desc: HTMLLIElement = document.createElement(
-                "li"
+            const repo_desc = create_text_elem(
+                {
+                    tag_name: "li",
+                    parent: repo_info,
+                    text_content: `Description: ${repo["description"]}`,
+                    id: "repo-desc"
+                }
             );
-            const strong_elem: HTMLElement = document.createElement(
-                "strong"
+            const repo_primary_lang = create_text_elem(
+                {
+                    tag_name: "li",
+                    parent: repo_info,
+                    text_content: `Primary Code Language: ${repo["language"]}`,
+                    id: "repo-primary-lang"
+                }
+            );
+            const title_strong = new Strong_Tags(
+                {
+                    parents: [repo_title],
+                    texts: [repo["name"]]
+                }
             );
 
-            const repo_url_holder: HTMLLIElement = document.createElement(
-                "li"
-            );
-            const repo_url: HTMLAnchorElement = document.createElement(
-                "a"
+            const repo_url_holder = create_text_elem(
+                {
+                    tag_name: "li",
+                    parent: repo_info,
+                    text_content: "Link: ",
+                    id: "repo-url"
+                }
             );
 
-            repo_title.id = "repo-title";
-            repo_desc.id = "repo-desc";
-            repo_url_holder.id = "repo-url";
-            repo_count.id = "repo-count";
+            const repo_url = new Tab_Link_Secure(
+                {
+                    parent: repo_url_holder,
+                    href: repo["html_url"],
+                    text_content: repo["html_url"]
+                }
+            )
 
-            repo_title.textContent = "Title: ";
-            strong_elem.textContent = repo["name"];
-            repo_desc.textContent = `Description: ${repo["description"]}`;
-            repo_url_holder.textContent = "Link: ";
             repo_count.textContent = `Total repositories: ${total_repos}`;
-
-            repo_url.textContent = repo["name"];
-            repo_url.title = "opens in a new tab";
-            repo_url.href = repo["html_url"];
-            repo_url.rel = "noopener, noreferrer";
-
-            repo_info.appendChild(repo_title);
-            repo_info.appendChild(repo_desc);
-            repo_info.appendChild(repo_url_holder);
-
-            repo_url_holder.appendChild(repo_url);
-            repo_title.appendChild(strong_elem);
         }
     });
 };
