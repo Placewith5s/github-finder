@@ -1,0 +1,195 @@
+// Copyright 2026 Placewith5s. All Rights Reserved
+import { Tab_Link_Secure } from "./single_creator_classes.mjs";
+import { List } from "./creator_classes.mjs";
+import { add_debug_msg, create_text_elem, add_classes, newline_8_spaces_text } from "./helpers.mjs";
+export class Common_Adds {
+    /** @private */
+    #chosen_elem;
+    /**
+     * @param {Object} args
+     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} args.chosen_elem
+     */
+    constructor(args) {
+        this.#chosen_elem = args.chosen_elem;
+    }
+    ;
+    make_accessible() {
+        if (this.#chosen_elem.children.length === 0) {
+            add_debug_msg({
+                msg: `No children for ${this.#chosen_elem} with id: ${this.#chosen_elem.id}`,
+                lvl: "info"
+            });
+            return;
+        }
+        ;
+        const first_child = this.#chosen_elem
+            .firstElementChild;
+        if (!(first_child instanceof HTMLHeadingElement)) {
+            console.warn(`Cannot make ${this.#chosen_elem} accessible! First child of ${this.#chosen_elem}: ${this.#chosen_elem.id} must be a heading!`);
+            return;
+        }
+        ;
+        const first_child_text = first_child.textContent;
+        const clean_text = first_child_text
+            .toLowerCase()
+            .replaceAll(" ", "-") + "-heading";
+        if ((first_child.id === clean_text &&
+            this.#chosen_elem
+                .getAttribute("aria-labelledby") === clean_text)) {
+            console.warn(`First child with id ${first_child.id} already accessible! ${this.#chosen_elem}: ${this.#chosen_elem.id}. Skipping...`);
+            return;
+        }
+        ;
+        first_child.id = clean_text;
+        this.#chosen_elem.setAttribute("aria-labelledby", clean_text);
+    }
+    ;
+    /** Creates a chosen list and `li`s auto parented to chosen element
+     *
+     * Uses:
+     * ```js
+     * new List()
+     * ```
+     * @typedef {"ol" | "ul"} List_Choice
+     * @param {Object} args
+     * @param {List_Choice} args.list_choice
+     * @param {string[]} args.texts
+     * @param {(string | undefined)[]} [args.IDs]
+     * @param {(string | undefined)[]} [args.classes]
+     */
+    add_list(args) {
+        const chosen_list = new List({
+            list_choice: args.list_choice,
+            parent: this.#chosen_elem
+        });
+        let lists = [];
+        if (args.IDs) {
+            lists = chosen_list.add_LIs({
+                texts: args.texts,
+                IDs: args.IDs
+            });
+        }
+        else {
+            lists = chosen_list.add_LIs({
+                texts: args.texts
+            });
+        }
+        ;
+        if (args.classes) {
+            for (let i = 0; i < args.classes.length; i++) {
+                if (lists &&
+                    args.classes[i] !== undefined) {
+                    lists[i].classList
+                        .add(args.classes[i]);
+                }
+                ;
+            }
+            ;
+        }
+        ;
+        return chosen_list.list_elem;
+    }
+    ;
+    /** Creates paragraphs auto parented to chosen element
+     * @param {Object} args
+     * @param {string[]} args.texts
+     * @param {(string | undefined)[]} [args.IDs]
+     * @param {(string | undefined)[]} [args.classes]
+     */
+    add_paragraphs(args) {
+        const paragraphs = [];
+        for (let i = 0; i < args.texts.length; i++) {
+            const p_elem = create_text_elem({
+                tag_name: "p",
+                parent: this.#chosen_elem,
+                text_content: args.texts[i],
+                append_before: newline_8_spaces_text()
+            });
+            if (args.IDs &&
+                args.IDs[i] !== undefined)
+                p_elem.id = args.IDs[i];
+            if (args.classes) {
+                add_classes(p_elem, args.classes);
+            }
+            ;
+            paragraphs.push(p_elem);
+            add_debug_msg({
+                msg: `Added p tag with textContent ${p_elem.textContent}`,
+                lvl: "info"
+            });
+        }
+        ;
+        return paragraphs;
+    }
+    ;
+    /** Creates anchors auto parented to chosen element
+     * @param {Object} args
+     * @param {string[]} args.hrefs
+     * @param {string[]} args.texts
+     * @param {(string | undefined)[]} [args.IDs]
+     * @param {(string | undefined)[]} [args.classes]
+     */
+    add_anchors(args) {
+        const anchors = [];
+        for (let i = 0; i < args.texts.length; i++) {
+            const anchor = create_text_elem({
+                tag_name: "a",
+                parent: this.#chosen_elem,
+                text_content: args.texts[i],
+                append_before: newline_8_spaces_text()
+            });
+            anchor.href = args.hrefs[i];
+            if (args.IDs &&
+                args.IDs[i] !== undefined)
+                anchor.id = args.IDs[i];
+            if (args.classes) {
+                add_classes(anchor, args.classes);
+            }
+            ;
+            anchors.push(anchor);
+            add_debug_msg({
+                msg: `Added anchor with textContent ${anchor.textContent}`,
+                lvl: "info"
+            });
+        }
+        ;
+        return anchors;
+    }
+    ;
+    /** add_anchors() but anchors open in a new window when activated
+     *
+     * Also, noreferrer attribute and a tooltip on hover
+     * @param {Object} args
+     * @param {string[]} args.hrefs
+     * @param {string[]} args.texts
+     * @param {(string | undefined)[]} [args.IDs]
+     * @param {(string | undefined)[]} [args.classes]
+     */
+    add_tab_anchors(args) {
+        const tab_anchors = [];
+        for (let i = 0; i < args.texts.length; i++) {
+            const tab_anchor = new Tab_Link_Secure({
+                parent: this.#chosen_elem,
+                href: args.hrefs[i],
+                text_content: args.texts[i]
+            });
+            if (args.IDs &&
+                args.IDs[i] !== undefined)
+                tab_anchor.link_elem.id = args.IDs[i];
+            if (args.classes) {
+                add_classes(tab_anchor.link_elem, args.classes);
+            }
+            ;
+            tab_anchors.push(tab_anchor.link_elem);
+            add_debug_msg({
+                msg: `Added tab anchor with textContent ${tab_anchor.link_elem.textContent}`,
+                lvl: "info"
+            });
+        }
+        ;
+        return tab_anchors;
+    }
+    ;
+}
+;
