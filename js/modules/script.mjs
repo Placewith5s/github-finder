@@ -7,9 +7,9 @@ const main = async () => {
     //@ts-ignore
     const repo_info = main_elem.
         querySelector("ul#repo-info");
-    //@ts-ignore
-    const repo_count = main_elem.
-        querySelector("p#repo-count");
+    // //@ts-ignore
+    // const repo_count: HTMLParagraphElement = main_elem.
+    // querySelector("p#repo-count");
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -80,18 +80,18 @@ const main = async () => {
                 what_log: "templates"
             });
             // console.log(typeof(repo["fork"]));
-            /* ------------------------------------
-                total repo count handler
-            */
-            if ((!repo["fork"] &&
-                !repo["archived"]))
-                total_repos += 1;
-            else if ((repo["fork"] &&
-                !show_forked.checked) ||
-                (repo["archived"] &&
-                    !show_archived.checked))
-                total_repos -= 1;
-            // ------------------------------------
+            // /* ------------------------------------
+            //     total repo count handler
+            // */
+            // if ((!repo["fork"] &&
+            //     !repo["archived"]))
+            //     total_repos += 1;
+            // else if ((repo["fork"] &&
+            //     !show_forked.checked) ||
+            //     (repo["archived"] &&
+            //     !show_archived.checked))
+            //     total_repos -= 1;
+            // // ------------------------------------
             const repo_title = create_text_elem({
                 tag_name: "li",
                 parent: repo_info,
@@ -125,7 +125,7 @@ const main = async () => {
                 href: repo["html_url"],
                 text_content: repo["html_url"]
             });
-            repo_count.textContent = `Total repositories: ${total_repos}`;
+            // repo_count.textContent = `Total repositories: ${total_repos}`;
         }
     });
 };
