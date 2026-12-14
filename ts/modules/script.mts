@@ -54,10 +54,10 @@ const main = async() =>
 
     let debounce: boolean = false;
 
-    let total_repos = 0;
+    // let total_repos = 0;
 
     search_btn.addEventListener("click", async() => {
-        total_repos = 0;
+        // total_repos = 0;
 
         if (finder.value.trim() == "")
             return;
