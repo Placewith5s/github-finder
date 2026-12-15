@@ -1,5 +1,6 @@
 import { helper } from "./final_checkboxes.mjs";
 import { Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
+import { log_is_select_enabled } from "./log.mjs";
 const main = async () => {
     const identifier = "[main]: ";
     //@ts-ignore
@@ -17,18 +18,27 @@ const main = async () => {
         throw new Error(identifier + "Invalid finder or search button!");
     }
     console.info(identifier + "Loaded finder and search elements");
-    const show_forked = main_elem.
-        querySelector("input#show-forked");
-    const show_archived = main_elem.
-        querySelector("input#show-archived");
-    const show_templates = main_elem.
-        querySelector("input#show-templates");
-    if (!show_forked ||
-        !show_archived ||
-        !show_templates) {
-        throw new Error(identifier + "Invalid show forked, show archived, or show templates checkbox!");
+    ;
+    const optional_elements = {
+        lang_filter: main_elem.
+            querySelector("select#lang-filter"),
+        show_forked: main_elem.
+            querySelector("input#show-forked"),
+        show_archived: main_elem.
+            querySelector("input#show-archived"),
+        show_templates: main_elem.
+            querySelector("input#show-templates")
+    };
+    for (const elem of Object.values(optional_elements)) {
+        console.info(identifier + "Loaded " + elem + " with id: " + elem.id);
     }
-    console.info(identifier + "Loaded show forked, show archived, and show templates elements");
+    ;
+    optional_elements.lang_filter.addEventListener("change", () => {
+        for (const option of optional_elements.lang_filter.selectedOptions) {
+            console.info(`${identifier}Selected lang filter value(s): ${option.value}`);
+        }
+        ;
+    });
     const start = "https://api.github.com/";
     let user = "";
     let debounce = false;
@@ -51,16 +61,34 @@ const main = async () => {
         }
         const data = await res.json();
         // console.info(`JSON data: ${JSON.stringify(data)}`);
-        for (const repo of data) {
+        repo_loop: for (const repo of data) {
             console.log(repo);
+            log_is_select_enabled(
+            //@ts-ignore
+            optional_elements.lang_filter, identifier + "Language filter:");
             const repo_info = new Details({
                 parent: main_elem,
                 id: "repo-info",
                 classes: ["spaced-top"]
             });
+            for (const option of optional_elements.lang_filter
+                .selectedOptions) {
+                if (!option.value) {
+                    console.info(`${identifier}Defaulting to all coding languages...`);
+                    continue;
+                }
+                ;
+                if (repo["language"] !== option.value) {
+                    console.info(`${identifier}Attempting to not show: ${repo["language"]}...`);
+                    continue repo_loop;
+                }
+                ;
+            }
+            ;
             // checkboxes
             helper({
-                checked: show_forked.checked,
+                //@ts-ignore
+                checked: optional_elements.show_forked.checked,
                 checked_data: repo["fork"],
                 id: "repo-forked",
                 parent: repo_info.details_elem,
@@ -68,7 +96,8 @@ const main = async () => {
                 what_log: "forked"
             });
             helper({
-                checked: show_archived.checked,
+                //@ts-ignore
+                checked: optional_elements.show_archived.checked,
                 checked_data: repo["archived"],
                 id: "repo-archived",
                 parent: repo_info.details_elem,
@@ -76,7 +105,8 @@ const main = async () => {
                 what_log: "archived"
             });
             helper({
-                checked: show_templates.checked,
+                //@ts-ignore
+                checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
                 id: "repo-templates",
                 parent: repo_info.details_elem,
