@@ -66,11 +66,6 @@ const main = async () => {
             log_is_select_enabled(
             //@ts-ignore
             optional_elements.lang_filter, identifier + "Language filter:");
-            const repo_info = new Details({
-                parent: main_elem,
-                id: "repo-info",
-                classes: ["spaced-top"]
-            });
             for (const option of optional_elements.lang_filter
                 .selectedOptions) {
                 if (!option.value) {
@@ -123,6 +118,11 @@ const main = async () => {
             //     !show_archived.checked))
             //     total_repos -= 1;
             // // ------------------------------------
+            const repo_info = new Details({
+                parent: main_elem,
+                id: "repo-info",
+                classes: ["spaced-top"]
+            });
             repo_info.add_summary({
                 text_content: repo["name"],
                 id: "repo-title"
