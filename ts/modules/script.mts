@@ -1,6 +1,8 @@
 import { helper } from "./not_checked.mjs";
-import { Details, create_text_elem, Strong_Tags, Tab_Link_Secure } from "./Better Web/better_web.mjs"
+import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs"
 import { log_is_select_enabled } from "./log.mjs";
+
+// CONFIG.debug_mode = true;
 
 
 const main = async() =>
@@ -27,8 +29,11 @@ const main = async() =>
         );
     }
 
-    console.info(
-        identifier + "Loaded finder and search elements"
+    add_debug_msg(
+        {
+            msg: identifier + "Loaded finder and search elements",
+            lvl: "info"
+        }
     );
 
     interface Optional_Elements {
@@ -50,8 +55,11 @@ const main = async() =>
 
     for (const elem of Object.values(optional_elements))
     {
-        console.info(
-            identifier + "Loaded " + elem +  " with id: " + elem.id
+        add_debug_msg(
+            {
+                msg: identifier + "Loaded " + elem +  " with id: " + elem.id,
+                lvl: "info"
+            }
         );
     };
 
@@ -59,8 +67,11 @@ const main = async() =>
     {
         for (const option of optional_elements.lang_filter!.selectedOptions)
         {
-            console.info(
-                `${identifier}Selected lang filter value(s): ${option.value}`
+            add_debug_msg(
+                {
+                    msg: `${identifier}Selected lang filter value(s): ${option.value}`,
+                    lvl: "info"
+                }
             );
         };
     });
@@ -83,8 +94,11 @@ const main = async() =>
 
         user = finder.value;
 
-        console.info(
-            `${identifier}User searched: ${user}`
+        add_debug_msg(
+            {
+                msg: `${identifier}User searched: ${user}`,
+                lvl: "info"
+            }
         );
 
         setTimeout(() =>
@@ -107,7 +121,11 @@ const main = async() =>
 
         repo_loop: for (const repo of data)
         {
-            console.log(repo);
+            add_debug_msg(
+                {
+                    msg: repo
+                }
+            );
 
             log_is_select_enabled(
                 //@ts-ignore
@@ -120,15 +138,21 @@ const main = async() =>
             {
                 if (!option.value)
                 {
-                    console.info(
-                        `${identifier}Defaulting to all coding languages...`
+                    add_debug_msg(
+                        {
+                            msg: `${identifier}Defaulting to all coding languages...`,
+                            lvl: "info"
+                        }
                     );
                     continue;
                 };
                 if (repo["language"] !== option.value)
                 {
-                    console.info(
-                        `${identifier}Attempting to not show: ${repo["language"]}...`
+                    add_debug_msg(
+                        {
+                            msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
+                            lvl: "info"
+                        }
                     );
                     continue repo_loop;
                 };

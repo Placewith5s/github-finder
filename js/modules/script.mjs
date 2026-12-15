@@ -1,6 +1,7 @@
 import { helper } from "./not_checked.mjs";
-import { Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
+import { add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled } from "./log.mjs";
+// CONFIG.debug_mode = true;
 const main = async () => {
     const identifier = "[main]: ";
     //@ts-ignore
@@ -17,7 +18,10 @@ const main = async () => {
         !search_btn) {
         throw new Error(identifier + "Invalid finder or search button!");
     }
-    console.info(identifier + "Loaded finder and search elements");
+    add_debug_msg({
+        msg: identifier + "Loaded finder and search elements",
+        lvl: "info"
+    });
     ;
     const optional_elements = {
         lang_filter: main_elem.
@@ -30,12 +34,18 @@ const main = async () => {
             querySelector("input#show-templates")
     };
     for (const elem of Object.values(optional_elements)) {
-        console.info(identifier + "Loaded " + elem + " with id: " + elem.id);
+        add_debug_msg({
+            msg: identifier + "Loaded " + elem + " with id: " + elem.id,
+            lvl: "info"
+        });
     }
     ;
     optional_elements.lang_filter.addEventListener("change", () => {
         for (const option of optional_elements.lang_filter.selectedOptions) {
-            console.info(`${identifier}Selected lang filter value(s): ${option.value}`);
+            add_debug_msg({
+                msg: `${identifier}Selected lang filter value(s): ${option.value}`,
+                lvl: "info"
+            });
         }
         ;
     });
@@ -50,7 +60,10 @@ const main = async () => {
         if (!debounce)
             debounce = true;
         user = finder.value;
-        console.info(`${identifier}User searched: ${user}`);
+        add_debug_msg({
+            msg: `${identifier}User searched: ${user}`,
+            lvl: "info"
+        });
         setTimeout(() => {
             debounce = false;
         }, 300);
@@ -62,19 +75,27 @@ const main = async () => {
         const data = await res.json();
         // console.info(`JSON data: ${JSON.stringify(data)}`);
         repo_loop: for (const repo of data) {
-            console.log(repo);
+            add_debug_msg({
+                msg: repo
+            });
             log_is_select_enabled(
             //@ts-ignore
             optional_elements.lang_filter, identifier + "Language filter:");
             for (const option of optional_elements.lang_filter
                 .selectedOptions) {
                 if (!option.value) {
-                    console.info(`${identifier}Defaulting to all coding languages...`);
+                    add_debug_msg({
+                        msg: `${identifier}Defaulting to all coding languages...`,
+                        lvl: "info"
+                    });
                     continue;
                 }
                 ;
                 if (repo["language"] !== option.value) {
-                    console.info(`${identifier}Attempting to not show: ${repo["language"]}...`);
+                    add_debug_msg({
+                        msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
+                        lvl: "info"
+                    });
                     continue repo_loop;
                 }
                 ;
