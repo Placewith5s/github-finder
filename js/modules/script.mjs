@@ -1,15 +1,17 @@
 import { helper } from "./not_checked.mjs";
 import { add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled } from "./log.mjs";
+import { set_get_license_name } from "./repo_licenses.mjs";
 // CONFIG.debug_mode = true;
 const main = async () => {
     const identifier = "[main]: ";
+    const repo_start_id = "repo-";
     //@ts-ignore
     const main_elem = document.body.
         querySelector("main");
     //@ts-ignore
     const repo_count = main_elem.
-        querySelector("p#repo-count");
+        querySelector(`p#${repo_start_id}count`);
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -141,12 +143,12 @@ const main = async () => {
             // console.log(typeof(repo["fork"]));
             const repo_info = new Details({
                 parent: main_elem,
-                id: "repo-info",
+                id: `${repo_start_id}info`,
                 classes: ["spaced-top"]
             });
             repo_info.add_summary({
                 text_content: repo["name"],
-                id: "repo-title"
+                id: `${repo_start_id}title`
             });
             if (repo["archived"]) {
                 repo_info.summary_elem
@@ -163,25 +165,32 @@ const main = async () => {
             ;
             repo_info.add_paragraph({
                 text_content: `Description: ${repo["description"]}`,
-                id: "repo-desc"
+                id: `${repo_start_id}desc`
             });
             const repo_topics = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: `Topics: ${repo["topics"]}`,
-                id: "repo-topics"
+                id: `${repo_start_id}topics`
             });
             const repo_primary_lang = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: `Primary Code Language: ${repo["language"]}`,
-                id: "repo-primary-lang"
+                id: `${repo_start_id}primary-lang`
+            });
+            const license_name = set_get_license_name(repo);
+            const repo_license_name = create_text_elem({
+                tag_name: "p",
+                parent: repo_info.details_elem,
+                text_content: `License: ${license_name}`,
+                id: `${repo_start_id}license-name`
             });
             const repo_url_holder = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: "Link: ",
-                id: "repo-url"
+                id: `${repo_start_id}url`
             });
             const repo_url = new Tab_Link_Secure({
                 parent: repo_url_holder,
