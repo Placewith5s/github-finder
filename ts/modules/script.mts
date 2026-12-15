@@ -12,9 +12,9 @@ const main = async() =>
     //@ts-ignore
     const main_elem: HTMLElement = document.body.
     querySelector("main");
-    // //@ts-ignore
-    // const repo_count: HTMLParagraphElement = main_elem.
-    // querySelector("p#repo-count");
+    //@ts-ignore
+    const repo_count: HTMLParagraphElement = main_elem.
+    querySelector("p#repo-count");
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -81,10 +81,10 @@ const main = async() =>
 
     let debounce: boolean = false;
 
-    // let total_repos = 0;
+    let total_repos = 0;
 
     search_btn.addEventListener("click", async() => {
-        // total_repos = 0;
+        total_repos = 0;
 
         if (finder.value.trim() == "")
             return;
@@ -132,6 +132,19 @@ const main = async() =>
                 optional_elements.lang_filter,
                 identifier + "Language filter:"
             );
+
+            /* ------------------------------------
+                total repo count handler
+            */
+                total_repos += 1;
+            if ((repo["fork"] &&
+                !optional_elements.show_forked!.checked) ||
+                (repo["archived"] &&
+                !optional_elements.show_archived!.checked) ||
+                (repo["is_template"] &&
+                !optional_elements.show_templates!.checked))
+                total_repos -= 1;
+            // ------------------------------------
 
             for (const option of optional_elements.lang_filter!
                 .selectedOptions)
@@ -182,19 +195,6 @@ const main = async() =>
             // ------------------------------------------
 
             // console.log(typeof(repo["fork"]));
-
-            // /* ------------------------------------
-            //     total repo count handler
-            // */
-            // if ((!repo["fork"] &&
-            //     !repo["archived"]))
-            //     total_repos += 1;
-            // else if ((repo["fork"] &&
-            //     !show_forked.checked) ||
-            //     (repo["archived"] &&
-            //     !show_archived.checked))
-            //     total_repos -= 1;
-            // // ------------------------------------
 
             const repo_info = new Details(
                 {
@@ -271,7 +271,7 @@ const main = async() =>
             //     console.info(`Repo topic: ${topic}`);
             // };
 
-            // repo_count.textContent = `Total repositories: ${total_repos}`;
+            repo_count.textContent = `Total repositories: ${total_repos}`;
         }
     });
 };
