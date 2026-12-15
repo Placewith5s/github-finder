@@ -142,34 +142,34 @@ const main = async() =>
                 };
             };
 
-            // checkboxes
-            helper({
+            // if any checkbox is not checked...
+            if (helper({
                 //@ts-ignore
                 checked: optional_elements.show_forked.checked,
                 checked_data: repo["fork"],
                 id: "repo-forked",
                 parent: repo_info.details_elem,
                 found_msg: "Public repo fork found",
-                what_log: "forked"
-            });
-            helper({
+                what_log: "forked public repositories..."
+            }) && repo["fork"]) continue;
+            if (helper({
                 //@ts-ignore
                 checked: optional_elements.show_archived.checked,
                 checked_data: repo["archived"],
                 id: "repo-archived",
                 parent: repo_info.details_elem,
                 found_msg: "Public repo archive found",
-                what_log: "archived"
-            });
-            helper({
+                what_log: "archived public repositories..."
+            }) && repo["archived"]) continue;
+            if (helper({
                 //@ts-ignore
                 checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
                 id: "repo-templates",
                 parent: repo_info.details_elem,
                 found_msg: "Public repo template found",
-                what_log: "templates"
-            });
+                what_log: "templates public repositories..."
+            }) && repo["is_template"]) continue;
             // ------------------------------------------
 
             // console.log(typeof(repo["fork"]));
