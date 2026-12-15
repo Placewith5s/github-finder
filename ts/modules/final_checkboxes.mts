@@ -6,7 +6,7 @@ export const helper = (args: {checked: boolean, checked_data: boolean, id: strin
     if (args.checked)
     {
         console.info(
-            identifier + "Showing public repositories..."
+            `${identifier}Showing ${args.what_log} public repositories...`
         );
 
         if (args.checked_data)
