@@ -16,3 +16,5 @@ Get GitHub profile info such as all public repository descriptions.
 > This app doesn't expose any private repositories
 >
 > This app doesn't support showing organizations, only users
+>
+> No pagination (repo limit: 30)
