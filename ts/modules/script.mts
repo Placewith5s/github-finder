@@ -115,14 +115,6 @@ const main = async() =>
                 identifier + "Language filter:"
             );
 
-            const repo_info = new Details(
-                {
-                    parent: main_elem,
-                    id: "repo-info",
-                    classes: ["spaced-top"]
-                }
-            );
-
             for (const option of optional_elements.lang_filter!
                 .selectedOptions)
             {
@@ -179,6 +171,14 @@ const main = async() =>
             //     !show_archived.checked))
             //     total_repos -= 1;
             // // ------------------------------------
+
+            const repo_info = new Details(
+                {
+                    parent: main_elem,
+                    id: "repo-info",
+                    classes: ["spaced-top"]
+                }
+            );
 
             repo_info.add_summary(
                 {
