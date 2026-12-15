@@ -7,9 +7,9 @@ const main = async () => {
     //@ts-ignore
     const main_elem = document.body.
         querySelector("main");
-    // //@ts-ignore
-    // const repo_count: HTMLParagraphElement = main_elem.
-    // querySelector("p#repo-count");
+    //@ts-ignore
+    const repo_count = main_elem.
+        querySelector("p#repo-count");
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -52,9 +52,9 @@ const main = async () => {
     const start = "https://api.github.com/";
     let user = "";
     let debounce = false;
-    // let total_repos = 0;
+    let total_repos = 0;
     search_btn.addEventListener("click", async () => {
-        // total_repos = 0;
+        total_repos = 0;
         if (finder.value.trim() == "")
             return;
         if (!debounce)
@@ -81,6 +81,18 @@ const main = async () => {
             log_is_select_enabled(
             //@ts-ignore
             optional_elements.lang_filter, identifier + "Language filter:");
+            /* ------------------------------------
+                total repo count handler
+            */
+            total_repos += 1;
+            if ((repo["fork"] &&
+                !optional_elements.show_forked.checked) ||
+                (repo["archived"] &&
+                    !optional_elements.show_archived.checked) ||
+                (repo["is_template"] &&
+                    !optional_elements.show_templates.checked))
+                total_repos -= 1;
+            // ------------------------------------
             for (const option of optional_elements.lang_filter
                 .selectedOptions) {
                 if (!option.value) {
@@ -127,18 +139,6 @@ const main = async () => {
                 continue;
             // ------------------------------------------
             // console.log(typeof(repo["fork"]));
-            // /* ------------------------------------
-            //     total repo count handler
-            // */
-            // if ((!repo["fork"] &&
-            //     !repo["archived"]))
-            //     total_repos += 1;
-            // else if ((repo["fork"] &&
-            //     !show_forked.checked) ||
-            //     (repo["archived"] &&
-            //     !show_archived.checked))
-            //     total_repos -= 1;
-            // // ------------------------------------
             const repo_info = new Details({
                 parent: main_elem,
                 id: "repo-info",
@@ -192,7 +192,7 @@ const main = async () => {
             // {
             //     console.info(`Repo topic: ${topic}`);
             // };
-            // repo_count.textContent = `Total repositories: ${total_repos}`;
+            repo_count.textContent = `Total repositories: ${total_repos}`;
         }
     });
 };
