@@ -1,4 +1,4 @@
-import { helper } from "./final_checkboxes.mjs";
+import { helper } from "./not_checked.mjs";
 import { Details, create_text_elem, Strong_Tags, Tab_Link_Secure } from "./Better Web/better_web.mjs"
 import { log_is_select_enabled } from "./log.mjs";
 
@@ -142,13 +142,10 @@ const main = async() =>
                 };
             };
 
-            // if any checkbox is not checked...
             if (helper({
                 //@ts-ignore
                 checked: optional_elements.show_forked.checked,
                 checked_data: repo["fork"],
-                id: "repo-forked",
-                parent: repo_info.details_elem,
                 found_msg: "Public repo fork found",
                 what_log: "forked public repositories..."
             }) && repo["fork"]) continue;
@@ -156,8 +153,6 @@ const main = async() =>
                 //@ts-ignore
                 checked: optional_elements.show_archived.checked,
                 checked_data: repo["archived"],
-                id: "repo-archived",
-                parent: repo_info.details_elem,
                 found_msg: "Public repo archive found",
                 what_log: "archived public repositories..."
             }) && repo["archived"]) continue;
@@ -165,8 +160,6 @@ const main = async() =>
                 //@ts-ignore
                 checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
-                id: "repo-templates",
-                parent: repo_info.details_elem,
                 found_msg: "Public repo template found",
                 what_log: "templates public repositories..."
             }) && repo["is_template"]) continue;
