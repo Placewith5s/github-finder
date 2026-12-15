@@ -186,6 +186,23 @@ const main = async() =>
                     id: "repo-title"
                 }
             );
+
+            if (repo["archived"])
+            {
+                repo_info.summary_elem!
+                .textContent += " 🗃️";
+            }
+            else if (repo["forked"])
+            {
+                repo_info.summary_elem!
+                .textContent += " 🍴";
+            }
+            else if (repo["is_template"])
+            {
+                repo_info.summary_elem!
+                .textContent += " [TEMPLATE]";
+            };
+
             repo_info.add_paragraph(
                 {
                     text_content: `Description: ${repo["description"]}`,
