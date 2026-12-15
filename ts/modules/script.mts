@@ -4,6 +4,8 @@ import { Details, create_text_elem, Strong_Tags, Tab_Link_Secure } from "./Bette
 
 const main = async() =>
 {
+    const identifier: string = "[main]: ";
+
     //@ts-ignore
     const main_elem: HTMLElement = document.body.
     querySelector("main");
@@ -20,11 +22,13 @@ const main = async() =>
         !search_btn)
     {
         throw new Error(
-            "Invalid finder or search button!"
+            identifier + "Invalid finder or search button!"
         );
     }
 
-    console.info("Loaded finder and search elements");
+    console.info(
+        identifier + "Loaded finder and search elements"
+    );
 
     const show_forked: HTMLInputElement | null = main_elem.
     querySelector("input#show-forked");
@@ -38,12 +42,12 @@ const main = async() =>
         !show_templates)
     {
         throw new Error(
-            "Invalid show forked, show archived, or show templates checkbox!"
+            identifier + "Invalid show forked, show archived, or show templates checkbox!"
         );
     }
 
     console.info(
-        "Loaded show forked, show archived, and show templates elements"
+        identifier + "Loaded show forked, show archived, and show templates elements"
     );
 
     const start: string = "https://api.github.com/";
@@ -64,7 +68,9 @@ const main = async() =>
 
         user = finder.value;
 
-        console.info(`User searched: ${user}`);
+        console.info(
+            `${identifier}User searched: ${user}`
+        );
 
         setTimeout(() =>
         {

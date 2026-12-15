@@ -1,6 +1,7 @@
 import { helper } from "./final_checkboxes.mjs";
 import { Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 const main = async () => {
+    const identifier = "[main]: ";
     //@ts-ignore
     const main_elem = document.body.
         querySelector("main");
@@ -13,9 +14,9 @@ const main = async () => {
         querySelector("button#search-btn");
     if (!finder ||
         !search_btn) {
-        throw new Error("Invalid finder or search button!");
+        throw new Error(identifier + "Invalid finder or search button!");
     }
-    console.info("Loaded finder and search elements");
+    console.info(identifier + "Loaded finder and search elements");
     const show_forked = main_elem.
         querySelector("input#show-forked");
     const show_archived = main_elem.
@@ -25,9 +26,9 @@ const main = async () => {
     if (!show_forked ||
         !show_archived ||
         !show_templates) {
-        throw new Error("Invalid show forked, show archived, or show templates checkbox!");
+        throw new Error(identifier + "Invalid show forked, show archived, or show templates checkbox!");
     }
-    console.info("Loaded show forked, show archived, and show templates elements");
+    console.info(identifier + "Loaded show forked, show archived, and show templates elements");
     const start = "https://api.github.com/";
     let user = "";
     let debounce = false;
@@ -39,7 +40,7 @@ const main = async () => {
         if (!debounce)
             debounce = true;
         user = finder.value;
-        console.info(`User searched: ${user}`);
+        console.info(`${identifier}User searched: ${user}`);
         setTimeout(() => {
             debounce = false;
         }, 300);

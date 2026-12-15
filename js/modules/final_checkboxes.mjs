@@ -1,8 +1,9 @@
+const identifier = "[final checkboxes]: ";
 export const helper = (args) => {
     if (args.checked) {
-        console.info("Showing public repositories...");
+        console.info(identifier + "Showing public repositories...");
         if (args.checked_data) {
-            console.info(args.found_msg ?? "Found");
+            console.info(`${identifier}${args.found_msg ?? "Found"}`);
             const checkbox = document.createElement("input");
             checkbox.type = "checkbox";
             checkbox.id = args.id;
@@ -13,6 +14,6 @@ export const helper = (args) => {
         }
     }
     else {
-        console.info(`Showing non-${args.what_log} public repositories...`);
+        console.info(`${identifier}Showing non-${args.what_log} public repositories...`);
     }
 };
