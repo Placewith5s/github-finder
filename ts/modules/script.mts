@@ -181,7 +181,7 @@ const main = async() =>
                     href: repo["html_url"],
                     text_content: repo["html_url"]
                 }
-            )
+            );
 
             // for (const topic of repo["topics"])
             // {
