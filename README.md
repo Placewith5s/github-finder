@@ -1,5 +1,5 @@
 # github-finder
-Get GitHub profile info such as all public repository descriptions.
+Easily get useful public user repository info on GitHub such as non-archived and non-forked repositories.
 
 ## Usage
 [GitHub Finder](https://placewith5s.github.io/github-finder/)
