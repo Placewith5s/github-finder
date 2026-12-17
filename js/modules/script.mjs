@@ -20,6 +20,7 @@ const main = async () => {
         !search_btn) {
         throw new Error(identifier + "Invalid finder or search button!");
     }
+    ;
     add_debug_msg({
         msg: identifier + "Loaded finder and search elements",
         lvl: "info"
@@ -72,6 +73,7 @@ const main = async () => {
             alert(`Invalid response! Error code: ${res.status}`);
             return;
         }
+        ;
         const data = await res.json();
         // console.info(`JSON data: ${JSON.stringify(data)}`);
         repo_loop: for (const repo of data) {
@@ -209,6 +211,7 @@ const main = async () => {
             // };
             repo_count.textContent = `Total repositories: ${total_repos}`;
         }
+        ;
         setTimeout(() => {
             debounce = false;
         }, 300);
