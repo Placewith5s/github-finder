@@ -79,7 +79,7 @@ const main = async () => {
         });
         const res = await fetch(`${start}users/${user}/repos?per_page=${optional_elements.per_page.value}`);
         if (!res.ok) {
-            alert(`Invalid response! Error code: ${res.status}`);
+            alert(`Invalid response! Please try again later! Error code: ${res.status}`);
             return;
         }
         ;
