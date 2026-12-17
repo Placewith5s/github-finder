@@ -53,8 +53,12 @@ const main = async () => {
     });
     const start = "https://api.github.com/";
     let user = "";
+    let debounce = false;
     let total_repos = 0;
     search_btn.addEventListener("click", async () => {
+        if (debounce)
+            return;
+        debounce = true;
         total_repos = 0;
         if (finder.value.trim() == "")
             return;
@@ -205,6 +209,9 @@ const main = async () => {
             // };
             repo_count.textContent = `Total repositories: ${total_repos}`;
         }
+        setTimeout(() => {
+            debounce = false;
+        }, 300);
     });
 };
 main();
