@@ -13,6 +13,9 @@ const main = async () => {
     //@ts-ignore
     const repo_count = main_elem.
         querySelector(`p#${repo_start_id}count`);
+    //@ts-ignore
+    const repo_results = main_elem.
+        querySelector("section#repo-results");
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -171,7 +174,7 @@ const main = async () => {
             // ------------------------------------------
             // console.log(typeof(repo["fork"]));
             const repo_info = new Details({
-                parent: main_elem,
+                parent: repo_results,
                 id: `${repo_start_id}info`,
                 classes: ["spaced-top"]
             });
