@@ -27,6 +27,8 @@ const main = async () => {
     });
     ;
     const optional_elements = {
+        per_page: main_elem.
+            querySelector("select#per-page"),
         lang_filter: main_elem.
             querySelector("select#lang-filter"),
         show_forked: main_elem.
@@ -68,7 +70,11 @@ const main = async () => {
             msg: `${identifier}User searched: ${user}`,
             lvl: "info"
         });
-        const res = await fetch(`${start}users/${user}/repos`);
+        add_debug_msg({
+            msg: `Per page: ${optional_elements.per_page.value}`,
+            lvl: "info"
+        });
+        const res = await fetch(`${start}users/${user}/repos?per_page=${optional_elements.per_page.value}`);
         if (!res.ok) {
             alert(`Invalid response! Error code: ${res.status}`);
             return;
