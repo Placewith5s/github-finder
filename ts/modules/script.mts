@@ -86,6 +86,27 @@ const main = async() =>
 
         total_repos = 0;
 
+        // clear old search results
+        const old_elements = main_elem.querySelectorAll("details");
+
+        if (old_elements.length > 0)
+        {
+            add_debug_msg(
+                {
+                    msg: identifier + "Clearing old search results...",
+                    lvl: "info"
+                }
+            );
+
+            for (const old_elem of old_elements)
+            {
+                main_elem.removeChild(
+                    old_elem
+                );
+            };
+        };
+        // --------------------------------------------------------------
+
         if (finder.value.trim() == "")
             return;
 
