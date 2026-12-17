@@ -1,6 +1,6 @@
 import { helper } from "./not_checked.mjs";
 import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs"
-import { log_is_select_enabled } from "./log.mjs";
+import { log_is_select_enabled, log_elements, log_multiple_selection } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs"
 import { set_get_topics } from "./repo_topics.mjs"
 
@@ -62,28 +62,15 @@ const main = async() =>
         querySelector("input#show-mirror")
     };
 
-    for (const elem of Object.values(optional_elements))
-    {
-        add_debug_msg(
-            {
-                msg: identifier + "Loaded " + elem + " with id: " + elem.id,
-                lvl: "info"
-            }
-        );
-    };
-
-    optional_elements.lang_filter!.addEventListener("change", () =>
-    {
-        for (const option of optional_elements.lang_filter!.selectedOptions)
-        {
-            add_debug_msg(
-                {
-                    msg: `${identifier}Selected lang filter value(s): ${option.value}`,
-                    lvl: "info"
-                }
-            );
-        };
-    });
+    log_elements(
+        optional_elements,
+        identifier
+    );
+    log_multiple_selection(
+        //@ts-ignore
+        optional_elements.lang_filter,
+        identifier
+    );
 
     const start: string = "https://api.github.com/";
     let user: string = "";
