@@ -53,22 +53,16 @@ const main = async () => {
     });
     const start = "https://api.github.com/";
     let user = "";
-    let debounce = false;
     let total_repos = 0;
     search_btn.addEventListener("click", async () => {
         total_repos = 0;
         if (finder.value.trim() == "")
             return;
-        if (!debounce)
-            debounce = true;
         user = finder.value;
         add_debug_msg({
             msg: `${identifier}User searched: ${user}`,
             lvl: "info"
         });
-        setTimeout(() => {
-            debounce = false;
-        }, 300);
         const res = await fetch(`${start}users/${user}/repos`);
         if (!res.ok) {
             alert(`Invalid response! Error code: ${res.status}`);
@@ -95,24 +89,32 @@ const main = async () => {
                     !optional_elements.show_templates.checked))
                 total_repos -= 1;
             // ------------------------------------
+            let lang_matches = true;
             for (const option of optional_elements.lang_filter
                 .selectedOptions) {
+                lang_matches = false;
                 if (!option.value) {
                     add_debug_msg({
                         msg: `${identifier}Defaulting to all coding languages...`,
                         lvl: "info"
                     });
-                    continue;
+                    lang_matches = true;
+                    break;
                 }
                 ;
-                if (repo["language"] !== option.value) {
-                    add_debug_msg({
-                        msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
-                        lvl: "info"
-                    });
-                    continue repo_loop;
+                if (repo["language"] === option.value) {
+                    lang_matches = true;
+                    break;
                 }
                 ;
+            }
+            ;
+            if (!lang_matches) {
+                add_debug_msg({
+                    msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
+                    lvl: "info"
+                });
+                continue repo_loop;
             }
             ;
             if (helper({
@@ -136,7 +138,7 @@ const main = async () => {
                 checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
                 found_msg: "Public repo template found",
-                what_log: "templates public repositories..."
+                what_log: "template public repositories..."
             }) && repo["is_template"])
                 continue;
             // ------------------------------------------
@@ -154,7 +156,7 @@ const main = async () => {
                 repo_info.summary_elem
                     .textContent += " 🗃️";
             }
-            else if (repo["forked"]) {
+            else if (repo["fork"]) {
                 repo_info.summary_elem
                     .textContent += " 🍴";
             }
