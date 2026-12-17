@@ -11,6 +11,7 @@ Easily get useful public user repository info on GitHub such as non-archived and
 - Forked repositories
 - Archived repositories
 - Template repositories
+- Mirror repositories
 
 > [!TIP]
 > Simply check the box to show the corresponding repositories.
