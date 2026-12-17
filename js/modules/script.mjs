@@ -36,7 +36,9 @@ const main = async () => {
         show_archived: main_elem.
             querySelector("input#show-archived"),
         show_templates: main_elem.
-            querySelector("input#show-templates")
+            querySelector("input#show-templates"),
+        show_mirror: main_elem.
+            querySelector("input#show-mirror")
     };
     for (const elem of Object.values(optional_elements)) {
         add_debug_msg({
@@ -98,7 +100,9 @@ const main = async () => {
                 (repo["archived"] &&
                     !optional_elements.show_archived.checked) ||
                 (repo["is_template"] &&
-                    !optional_elements.show_templates.checked))
+                    !optional_elements.show_templates.checked) ||
+                (repo["mirror_url"] &&
+                    !optional_elements.show_mirror.checked))
                 total_repos -= 1;
             // ------------------------------------
             let lang_matches = true;
@@ -153,6 +157,14 @@ const main = async () => {
                 what_log: "template public repositories..."
             }) && repo["is_template"])
                 continue;
+            if (helper({
+                //@ts-ignore
+                checked: optional_elements.show_mirror.checked,
+                checked_data: repo["mirror_url"],
+                found_msg: "Public repo mirror found",
+                what_log: "mirror public repositories..."
+            }) && repo["mirror_url"])
+                continue;
             // ------------------------------------------
             // console.log(typeof(repo["fork"]));
             const repo_info = new Details({
@@ -175,6 +187,10 @@ const main = async () => {
             else if (repo["is_template"]) {
                 repo_info.summary_elem
                     .textContent += " [TEMPLATE]";
+            }
+            else if (repo["mirror_url"]) {
+                repo_info.summary_elem
+                    .textContent += " 🪞";
             }
             ;
             repo_info.add_paragraph({
