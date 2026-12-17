@@ -18,6 +18,9 @@ const main = async() =>
     //@ts-ignore
     const repo_count: HTMLParagraphElement = main_elem.
     querySelector(`p#${repo_start_id}count`);
+    //@ts-ignore
+    const repo_results: HTMLElement = main_elem.
+    querySelector("section#repo-results");
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -240,7 +243,7 @@ const main = async() =>
 
             const repo_info = new Details(
                 {
-                    parent: main_elem,
+                    parent: repo_results,
                     id: `${repo_start_id}info`,
                     classes: ["spaced-top"]
                 }
