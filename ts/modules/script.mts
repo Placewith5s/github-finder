@@ -110,7 +110,6 @@ const main = async() =>
                 lvl: "info"
             }
         );
-
         add_debug_msg(
             {
                 msg: `Per page: ${optional_elements.per_page!.value}`,
@@ -124,7 +123,9 @@ const main = async() =>
 
         if (!res.ok)
         {
-            alert(`Invalid response! Error code: ${res.status}`);
+            alert(
+                `Invalid response! Please try again later! Error code: ${res.status}`
+            );
             return;
         };
 
@@ -281,7 +282,7 @@ const main = async() =>
                     id: `${repo_start_id}topics`
                 }
             );
-            
+
             const repo_primary_lang = create_text_elem(
                 {
                     tag_name: "p",
