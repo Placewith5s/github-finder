@@ -39,12 +39,15 @@ const main = async() =>
     );
 
     interface Optional_Elements {
+        per_page: HTMLSelectElement | null,
         lang_filter: HTMLSelectElement | null,
         show_forked: HTMLInputElement | null,
         show_archived: HTMLInputElement | null,
         show_templates: HTMLInputElement | null
     };
     const optional_elements: Optional_Elements = {
+        per_page: main_elem.
+        querySelector("select#per-page"),
         lang_filter: main_elem.
         querySelector("select#lang-filter"),
         show_forked: main_elem.
@@ -104,8 +107,15 @@ const main = async() =>
             }
         );
 
+        add_debug_msg(
+            {
+                msg: `Per page: ${optional_elements.per_page!.value}`,
+                lvl: "info"
+            }
+        );
+
         const res: Response = await fetch(
-            `${start}users/${user}/repos`
+            `${start}users/${user}/repos?per_page=${optional_elements.per_page!.value}`
         );
 
         if (!res.ok)

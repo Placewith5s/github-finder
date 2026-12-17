@@ -4,7 +4,10 @@ Easily get useful public user repository info on GitHub such as non-archived and
 ## Usage
 [GitHub Finder](https://placewith5s.github.io/github-finder/)
 
-### Not Shown By Default
+### Defaults
+50 repositories per page.
+
+#### Not Shown By Default
 - Forked repositories
 - Archived repositories
 - Template repositories
@@ -17,4 +20,4 @@ Easily get useful public user repository info on GitHub such as non-archived and
 >
 > This app doesn't support showing organizations, only users
 >
-> No pagination (repo limit: 30)
+> No pagination (repo limit: 100)
