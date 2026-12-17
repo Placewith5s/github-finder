@@ -2,6 +2,7 @@ import { helper } from "./not_checked.mjs";
 import { add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
+import { set_get_topics } from "./repo_topics.mjs";
 // CONFIG.debug_mode = true;
 const main = async () => {
     const identifier = "[main]: ";
@@ -197,10 +198,11 @@ const main = async () => {
                 text_content: `Description: ${repo["description"]}`,
                 id: `${repo_start_id}desc`
             });
+            const topics = set_get_topics(repo);
             const repo_topics = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
-                text_content: `Topics: ${repo["topics"]}`,
+                text_content: `Topics: ${topics}`,
                 id: `${repo_start_id}topics`
             });
             const repo_primary_lang = create_text_elem({
