@@ -59,7 +59,7 @@ const main = async() =>
     {
         add_debug_msg(
             {
-                msg: identifier + "Loaded " + elem +  " with id: " + elem.id,
+                msg: identifier + "Loaded " + elem + " with id: " + elem.id,
                 lvl: "info"
             }
         );
@@ -81,8 +81,6 @@ const main = async() =>
     const start: string = "https://api.github.com/";
     let user: string = "";
 
-    let debounce: boolean = false;
-
     let total_repos = 0;
 
     search_btn.addEventListener("click", async() => {
@@ -90,9 +88,6 @@ const main = async() =>
 
         if (finder.value.trim() == "")
             return;
-
-        if (!debounce)
-            debounce = true;
 
         user = finder.value;
 
@@ -102,11 +97,6 @@ const main = async() =>
                 lvl: "info"
             }
         );
-
-        setTimeout(() =>
-        {
-            debounce = false;
-        }, 300);
 
         const res: Response = await fetch(
             `${start}users/${user}/repos`
@@ -138,7 +128,7 @@ const main = async() =>
             /* ------------------------------------
                 total repo count handler
             */
-                total_repos += 1;
+            total_repos += 1;
             if ((repo["fork"] &&
                 !optional_elements.show_forked!.checked) ||
                 (repo["archived"] &&
@@ -147,10 +137,14 @@ const main = async() =>
                 !optional_elements.show_templates!.checked))
                 total_repos -= 1;
             // ------------------------------------
+            
+            let lang_matches = true;
 
             for (const option of optional_elements.lang_filter!
                 .selectedOptions)
             {
+                lang_matches = false;
+
                 if (!option.value)
                 {
                     add_debug_msg(
@@ -159,18 +153,26 @@ const main = async() =>
                             lvl: "info"
                         }
                     );
-                    continue;
+                    lang_matches = true;
+                    break;
                 };
-                if (repo["language"] !== option.value)
+                
+                if (repo["language"] === option.value)
                 {
-                    add_debug_msg(
-                        {
-                            msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
-                            lvl: "info"
-                        }
-                    );
-                    continue repo_loop;
+                    lang_matches = true;
+                    break;
                 };
+            };
+
+            if (!lang_matches)
+            {
+                add_debug_msg(
+                    {
+                        msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
+                        lvl: "info"
+                    }
+                );
+                continue repo_loop;
             };
 
             if (helper({
@@ -192,7 +194,7 @@ const main = async() =>
                 checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
                 found_msg: "Public repo template found",
-                what_log: "templates public repositories..."
+                what_log: "template public repositories..."
             }) && repo["is_template"]) continue;
             // ------------------------------------------
 
@@ -218,7 +220,7 @@ const main = async() =>
                 repo_info.summary_elem!
                 .textContent += " 🗃️";
             }
-            else if (repo["forked"])
+            else if (repo["fork"])
             {
                 repo_info.summary_elem!
                 .textContent += " 🍴";
