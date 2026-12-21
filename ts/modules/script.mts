@@ -21,6 +21,9 @@ const main = async() =>
     //@ts-ignore
     const repo_results: HTMLElement = main_elem.
     querySelector("section#repo-results");
+    //@ts-ignore
+    const repo_results_heading: HTMLHeadingElement = repo_results
+    .querySelector("h2");
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -142,6 +145,18 @@ const main = async() =>
 
         const data = await res.json();
         // console.info(`JSON data: ${JSON.stringify(data)}`);
+
+        const new_heading_text = "Repository Results For " + user;
+        const accessible_heading_id: string = new_heading_text
+        .toLowerCase()
+        .replaceAll(" ", "-") + "-heading";
+
+        repo_results_heading
+        .textContent = new_heading_text;
+        repo_results.setAttribute(
+            "aria-labelledby", accessible_heading_id
+        );
+        repo_results_heading.id = accessible_heading_id;
 
         repo_loop: for (const repo of data)
         {
