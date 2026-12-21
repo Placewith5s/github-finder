@@ -351,9 +351,9 @@ const main = async() =>
             // {
             //     console.info(`Repo topic: ${topic}`);
             // };
-
-            repo_count.textContent = `Total repositories: ${total_repos}`;
         };
+
+        repo_count.textContent = `Total repositories: ${total_repos}`;
 
         setTimeout(() =>
         {
