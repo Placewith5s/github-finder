@@ -69,7 +69,7 @@ const main = async () => {
                 lvl: "info"
             });
             for (const old_elem of old_elements) {
-                main_elem.removeChild(old_elem);
+                repo_results.removeChild(old_elem);
             }
             ;
         }
