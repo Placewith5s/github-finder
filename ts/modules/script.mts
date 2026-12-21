@@ -93,7 +93,8 @@ const main = async() =>
         total_repos = 0;
 
         // clear old search results
-        const old_elements = main_elem.querySelectorAll("details");
+        const old_elements = repo_results
+        .querySelectorAll("details");
 
         if (old_elements.length > 0)
         {
