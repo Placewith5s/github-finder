@@ -107,7 +107,7 @@ const main = async() =>
 
             for (const old_elem of old_elements)
             {
-                main_elem.removeChild(
+                repo_results.removeChild(
                     old_elem
                 );
             };
