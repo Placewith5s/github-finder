@@ -62,6 +62,7 @@ search input[type="search"] {
     border-radius: 1rem;
     width: min(25vw, 30vw)
 }
+section p#repo-count {text-align: center}
 main button {width: min(15vw, 20vw)}
 main p {margin-bottom: 1rem}
 @media (prefers-color-scheme: dark) {
