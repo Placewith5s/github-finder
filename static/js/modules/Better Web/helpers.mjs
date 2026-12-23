@@ -149,7 +149,7 @@ export const newline_12_spaces_text = () => {
  * @since v1.4.0-alpha
  * @param {Object} args
  * @param {keyof HTMLElementTagNameMap} args.tag_name
- * @param {HTMLElement} args.parent
+ * @param {HTMLElement} [args.parent]
  * @param {string} [args.id]
  * @param {(string | undefined)[]} [args.classes]
  * @param {Text} [args.append_before] - Text node support
@@ -163,18 +163,21 @@ export const create_basic_elem = (args) => {
         add_classes(common_elem, args.classes);
     }
     ;
-    if (args.append_before &&
-        args.append_after) {
-        args.parent.append(args.append_before, common_elem, args.append_after);
-    }
-    else if (args.append_before) {
-        args.parent.append(args.append_before, common_elem);
-    }
-    else if (args.append_after) {
-        args.parent.append(common_elem, args.append_after);
-    }
-    else {
-        args.parent.append(common_elem);
+    if (args.parent) {
+        if (args.append_before &&
+            args.append_after) {
+            args.parent.append(args.append_before, common_elem, args.append_after);
+        }
+        else if (args.append_before) {
+            args.parent.append(args.append_before, common_elem);
+        }
+        else if (args.append_after) {
+            args.parent.append(common_elem, args.append_after);
+        }
+        else {
+            args.parent.append(common_elem);
+        }
+        ;
     }
     ;
     return common_elem;
@@ -185,7 +188,7 @@ export const create_basic_elem = (args) => {
  * @since v1.4.0-alpha
  * @param {Object} args
  * @param {Text_Elem_Choice | Heading_Choice} args.tag_name
- * @param {HTMLElement} args.parent
+ * @param {HTMLElement} [args.parent]
  * @param {string} args.text_content
  * @param {string} [args.id]
  * @param {(string | undefined)[]} [args.classes]
@@ -206,18 +209,21 @@ export const create_text_elem = (args) => {
         add_classes(common_elem, args.classes);
     }
     ;
-    if (args.append_before &&
-        args.append_after) {
-        args.parent.append(args.append_before, common_elem, args.append_after);
-    }
-    else if (args.append_before) {
-        args.parent.append(args.append_before, common_elem);
-    }
-    else if (args.append_after) {
-        args.parent.append(common_elem, args.append_after);
-    }
-    else {
-        args.parent.append(common_elem);
+    if (args.parent) {
+        if (args.append_before &&
+            args.append_after) {
+            args.parent.append(args.append_before, common_elem, args.append_after);
+        }
+        else if (args.append_before) {
+            args.parent.append(args.append_before, common_elem);
+        }
+        else if (args.append_after) {
+            args.parent.append(common_elem, args.append_after);
+        }
+        else {
+            args.parent.append(common_elem);
+        }
+        ;
     }
     ;
     return common_elem;
@@ -238,11 +244,11 @@ export const connect_css = (file_name, options) => {
     try {
         if (options?.child_of_body) {
             document.body
-                ?.append(create_text("    "), css_link, newline_text());
+                .append(create_text("    "), css_link, newline_text());
         }
         else {
             document.head
-                ?.append(create_text("    "), css_link, newline_text());
+                .append(create_text("    "), css_link, newline_text());
         }
         ;
         add_debug_msg({
@@ -268,7 +274,7 @@ export const connect_icon = (file_name, options) => {
     icon_link.href = file_name;
     icon_link.rel = options?.rel_value ?? "stylesheet";
     document.head
-        ?.append(create_text("    "), icon_link, newline_text());
+        .append(create_text("    "), icon_link, newline_text());
     add_debug_msg({
         msg: `Connected icon file with href ${icon_link.href}`,
         lvl: "log"

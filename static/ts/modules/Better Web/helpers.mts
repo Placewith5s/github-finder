@@ -213,13 +213,13 @@ export const newline_12_spaces_text = (): Text =>
  * @since v1.4.0-alpha
  * @param {Object} args
  * @param {keyof HTMLElementTagNameMap} args.tag_name
- * @param {HTMLElement} args.parent
+ * @param {HTMLElement} [args.parent]
  * @param {string} [args.id]
  * @param {(string | undefined)[]} [args.classes]
  * @param {Text} [args.append_before] - Text node support
  * @param {Text} [args.append_after] - Text node support
  */
-export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args: {tag_name: TAG, parent: HTMLElement, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
+export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args: {tag_name: TAG, parent?: HTMLElement, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
 {
     const common_elem = document.createElement(
         args.tag_name
@@ -236,34 +236,37 @@ export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args:
         )
     };
 
-    if (args.append_before &&
-        args.append_after)
+    if (args.parent)
     {
-        args.parent.append(
-            args.append_before,
-            common_elem,
-            args.append_after
-        );
-    }
-    else if (args.append_before)
-    {
-        args.parent.append(
-            args.append_before,
-            common_elem
-        );
-    }
-    else if (args.append_after)
-    {
-        args.parent.append(
-            common_elem,
-            args.append_after
-        );
-    }
-    else
-    {
-        args.parent.append(
-            common_elem
-        );
+        if (args.append_before &&
+            args.append_after)
+        {
+            args.parent.append(
+                args.append_before,
+                common_elem,
+                args.append_after
+            );
+        }
+        else if (args.append_before)
+        {
+            args.parent.append(
+                args.append_before,
+                common_elem
+            );
+        }
+        else if (args.append_after)
+        {
+            args.parent.append(
+                common_elem,
+                args.append_after
+            );
+        }
+        else
+        {
+            args.parent.append(
+                common_elem
+            );
+        };
     };
 
     return common_elem;
@@ -276,7 +279,7 @@ export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args:
  * @since v1.4.0-alpha
  * @param {Object} args
  * @param {Text_Elem_Choice | Heading_Choice} args.tag_name
- * @param {HTMLElement} args.parent
+ * @param {HTMLElement} [args.parent]
  * @param {string} args.text_content
  * @param {string} [args.id]
  * @param {(string | undefined)[]} [args.classes]
@@ -284,7 +287,7 @@ export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args:
  * @param {Text} [args.append_after] - Text node support
  * @throws {Error} - If you did not create an element with textContent
  */
-export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(args: {tag_name: TAG, parent: HTMLElement, text_content: string, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
+export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(args: {tag_name: TAG, parent?: HTMLElement, text_content: string, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
 {
     const common_elem = document.createElement(
         args.tag_name
@@ -310,34 +313,37 @@ export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(
         )
     };
 
-    if (args.append_before &&
-        args.append_after)
+    if (args.parent)
     {
-        args.parent.append(
-            args.append_before,
-            common_elem,
-            args.append_after
-        );
-    }
-    else if (args.append_before)
-    {
-        args.parent.append(
-            args.append_before,
-            common_elem
-        );
-    }
-    else if (args.append_after)
-    {
-        args.parent.append(
-            common_elem,
-            args.append_after
-        );
-    }
-    else
-    {
-        args.parent.append(
-            common_elem
-        );
+        if (args.append_before &&
+            args.append_after)
+        {
+            args.parent.append(
+                args.append_before,
+                common_elem,
+                args.append_after
+            );
+        }
+        else if (args.append_before)
+        {
+            args.parent.append(
+                args.append_before,
+                common_elem
+            );
+        }
+        else if (args.append_after)
+        {
+            args.parent.append(
+                common_elem,
+                args.append_after
+            );
+        }
+        else
+        {
+            args.parent.append(
+                common_elem
+            );
+        };
     };
 
     return common_elem;
@@ -366,7 +372,7 @@ export const connect_css = (file_name: string, options?: {rel_value?: CSS_Rel_Va
         if (options?.child_of_body)
         {
             document.body
-            ?.append(
+            .append(
                 create_text("    "),
                 css_link,
                 newline_text()
@@ -375,7 +381,7 @@ export const connect_css = (file_name: string, options?: {rel_value?: CSS_Rel_Va
         else
         {
             document.head
-            ?.append(
+            .append(
                 create_text("    "),
                 css_link,
                 newline_text()
@@ -412,7 +418,7 @@ export const connect_icon = (file_name: string, options?: {rel_value?: Icon_Rel_
     icon_link.rel = options?.rel_value ?? "stylesheet";
 
     document.head
-    ?.append(
+    .append(
         create_text("    "),
         icon_link,
         newline_text()

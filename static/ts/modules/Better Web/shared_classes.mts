@@ -23,10 +23,10 @@ export class Common_Adds
     
     /**
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {HTMLElement} args.chosen_elem
      */
-    constructor (args: {parent: HTMLElement, chosen_elem: HTMLElement})
+    constructor (args: {parent?: HTMLElement, chosen_elem: HTMLElement})
     {
         this.#chosen_elem = args.chosen_elem;
     };

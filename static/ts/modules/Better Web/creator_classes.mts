@@ -33,11 +33,11 @@ export class Section extends Common_Adds
 
     /**
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
     {
         const section = create_basic_elem(
             {
@@ -252,11 +252,11 @@ export class Details
 
     /** Creates `details` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
     {
         this.details_elem = create_basic_elem(
             {
@@ -372,21 +372,25 @@ export class Select
 
     /** Creates `select` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} args.descriptor
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent: HTMLElement, descriptor: string, classes?: (string | undefined)[]})
+    constructor (args: {parent?: HTMLElement, descriptor: string, classes?: (string | undefined)[]})
     {
         this.#label = document.createElement(
             "label"
         );
 
         this.#label.textContent = args.descriptor;
-        args.parent.append(
-            newline_4_spaces_text(),
-            this.#label
-        );
+
+        if (args.parent)
+        {
+            args.parent.append(
+                newline_4_spaces_text(),
+                this.#label
+            );
+        };
 
         this.select_elem = create_basic_elem(
             {
@@ -482,13 +486,13 @@ export class Form
 
     /** Creates `form` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} args.action
      * @param {string} args.method
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent: HTMLElement, action: string, method: string, id?: string, classes?: (string | undefined)[]})
+    constructor (args: {parent?: HTMLElement, action: string, method: string, id?: string, classes?: (string | undefined)[]})
     {
         this.form_elem = document.createElement(
             "form"
@@ -508,11 +512,14 @@ export class Form
             );
         };
 
-        args.parent.append(
-            newline_4_spaces_text(),
-            this.form_elem,
-            newline_text()
-        );
+        if (args.parent)
+        {
+            args.parent.append(
+                newline_4_spaces_text(),
+                this.form_elem,
+                newline_text()
+            );
+        };
     };
 
     /** Creates inputs auto parented to `form`
@@ -652,11 +659,11 @@ export class List
      * @typedef {"ol" | "ul"} List_Choice
      * @param {Object} args
      * @param {List_Choice} args.list_choice
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {list_choice: List_Choice, parent: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (args: {list_choice: List_Choice, parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
     {
         this.list_elem = create_basic_elem(
             {
@@ -726,22 +733,37 @@ export class List
 
     /** Creates an anchor to a given `li` parent (opens in current window)
      * @param {Object} args
-     * @param {HTMLLIElement} args.li_parent
+     * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
      * @param {string} args.text_content
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_anchor(args: {li_parent: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_anchor(args: {li_parent?: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
     {
-        const anchor = create_text_elem(
-            {
-                tag_name: "a",
-                parent: args.li_parent,
-                text_content: args.text_content,
-                append_before: newline_8_spaces_text()
-            }
-        );
+        let anchor: HTMLAnchorElement;
+
+        if (args.li_parent)
+        {
+            anchor = create_text_elem(
+                {
+                    tag_name: "a",
+                    parent: args.li_parent,
+                    text_content: args.text_content,
+                    append_before: newline_8_spaces_text()
+                }
+            );
+        }
+        else
+        {
+            anchor = create_text_elem(
+                {
+                    tag_name: "a",
+                    text_content: args.text_content,
+                    append_before: newline_8_spaces_text()
+                }
+            );
+        };
 
         if (args.id)
             anchor.id = args.id;
@@ -772,21 +794,36 @@ export class List
      * new Tab_Link_Secure()
      * ```
      * @param {Object} args
-     * @param {HTMLLIElement} args.li_parent
+     * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
      * @param {string} args.text_content
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_tab_anchor(args: {li_parent: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_tab_anchor(args: {li_parent?: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
     {
-        const tab_anchor = new Tab_Link_Secure(
-            {
-                parent: args.li_parent,
-                href: args.href,
-                text_content: args.text_content
-            }
-        );
+        let tab_anchor: Tab_Link_Secure;
+
+        if (args.li_parent)
+        {
+            tab_anchor = new Tab_Link_Secure(
+                {
+                    parent: args.li_parent,
+                    href: args.href,
+                    text_content: args.text_content
+                }
+            );
+        }
+        else
+        {
+            tab_anchor = new Tab_Link_Secure(
+                {
+                    parent: args.li_parent,
+                    href: args.href,
+                    text_content: args.text_content
+                }
+            );
+        };
 
         if (args.id)
             tab_anchor.link_elem.id = args.id;
@@ -819,11 +856,11 @@ export class Nav extends Common_Adds
 
     /** Creates `nav` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
     {
         const nav = create_basic_elem(
             {
@@ -864,35 +901,51 @@ export class Strong_Tags
 
     /** Creates `strong`s parented to given parents
      * @param {Object} args
-     * @param {HTMLElement[]} args.parents
+     * @param {HTMLElement[]} [args.parents]
      * @param {string[]} args.texts
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor(args: {parents: HTMLElement[], texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    constructor(args: {parents?: HTMLElement[], texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
     {
         this.strong_elements = [];
 
-        for (let i = 0; i < args.parents.length; i++)
+        for (let i = 0; i < args.texts.length; i++)
         {
-            if (this.#is_heading(args.parents[i]))
+            let strong_elem: HTMLElement;
+
+            if (args.parents &&
+                args.parents[i])
             {
-                add_debug_msg(
+                // ! Downside for an optional parent
+                if (this.#is_heading(args.parents[i]))
+                {
+                    add_debug_msg(
+                        {
+                            msg: `Cannot apply strong tag for ${args.parents[i]} with id ${args.parents[i].id}. Skipping...`,
+                            lvl: "info"
+                        }
+                    );
+                    return;
+                };
+
+                strong_elem = create_text_elem(
                     {
-                        msg: `Cannot apply strong tag for ${args.parents[i]} with id ${args.parents[i].id}. Skipping...`,
-                        lvl: "info"
+                        tag_name: "strong",
+                        parent: args.parents[i],
+                        text_content: args.texts[i]
                     }
                 );
-                return;
+            }
+            else
+            {
+                strong_elem = create_text_elem(
+                    {
+                        tag_name: "strong",
+                        text_content: args.texts[i]
+                    }
+                );
             };
-
-            const strong_elem = create_text_elem(
-                {
-                    tag_name: "strong",
-                    parent: args.parents[i],
-                    text_content: args.texts[i]
-                }
-            );
 
             if (args.IDs &&
                 args.IDs[i] !== undefined)

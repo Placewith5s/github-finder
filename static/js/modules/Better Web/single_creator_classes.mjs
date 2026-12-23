@@ -9,7 +9,7 @@ export class Tab_Link_Secure {
      *
      * Also, noreferrer attribute and a tooltip on hover
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} args.href
      * @param {string} args.text_content
      * @param {string} [args.id]
@@ -28,7 +28,10 @@ export class Tab_Link_Secure {
             add_classes(this.link_elem, args.classes);
         }
         ;
-        args.parent.append(newline_text(), newline_4_spaces_text(), this.link_elem, newline_text());
+        if (args.parent) {
+            args.parent.append(newline_text(), newline_4_spaces_text(), this.link_elem, newline_text());
+        }
+        ;
     }
     ;
 }
@@ -44,7 +47,7 @@ export class Improved_Image {
     /** Creates a picture-, a source-, and an image element
      *
      * @param {Object} args
-     * @param {HTMLElement} args.parent - The parent of `picture`
+     * @param {HTMLElement} [args.parent] - The parent of `picture`
      * @param {string} args.avif_srcset
      * @param {string} [args.webp_srcset]
      * @param {string} args.src
@@ -74,12 +77,18 @@ export class Improved_Image {
             this.source_webp_elem = document.createElement("source");
             this.source_webp_elem.srcset = args.webp_srcset;
             this.source_webp_elem.type = "image/webp";
-            this.picture_elem.append(newline_8_spaces_text(), this.source_webp_elem);
+            if (args.parent) {
+                this.picture_elem.append(newline_8_spaces_text(), this.source_webp_elem);
+            }
+            ;
         }
         ;
-        args.parent.append(newline_text(), newline_4_spaces_text(), this.picture_elem, newline_text());
-        this.picture_elem.append(newline_8_spaces_text(), this.source_avif_elem);
-        this.picture_elem.append(newline_8_spaces_text(), this.image_elem, newline_4_spaces_text());
+        if (args.parent) {
+            args.parent.append(newline_text(), newline_4_spaces_text(), this.picture_elem, newline_text());
+            this.picture_elem.append(newline_8_spaces_text(), this.source_avif_elem);
+            this.picture_elem.append(newline_8_spaces_text(), this.image_elem, newline_4_spaces_text());
+        }
+        ;
     }
     ;
 }

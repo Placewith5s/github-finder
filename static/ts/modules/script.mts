@@ -1,11 +1,10 @@
 import { helper } from "./not_checked.mjs";
-import { add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs"
+import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs"
 import { log_is_select_enabled, log_elements, log_multiple_selection } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs"
 import { set_get_topics } from "./repo_topics.mjs"
-//import * as repo_readme from "./repo_readme.mjs"
+import * as repo_readme from "./repo_readme.mjs"
 
-//import { CONFIG } from "./Better Web/better_web.mjs";
 // CONFIG.debug_mode = true;
 
 const GITHUB_TOKEN = document.body
@@ -20,6 +19,7 @@ const main = async() =>
     //@ts-ignore
     const main_elem: HTMLElement = document.body.
     querySelector("main");
+
     //@ts-ignore
     const repo_count: HTMLParagraphElement = main_elem.
     querySelector(`p#${repo_start_id}count`);
@@ -266,10 +266,12 @@ const main = async() =>
 
             const repo_info = new Details(
                 {
-                    parent: repo_results,
                     id: `${repo_start_id}info`,
                     classes: ["spaced-top"]
                 }
+            );
+            CONFIG.fragment.append(
+                repo_info.details_elem
             );
 
             repo_info.add_summary(
@@ -354,39 +356,41 @@ const main = async() =>
                 }
             );
 
-            // const repo_has_readme_label = create_text_elem(
-            //     {
-            //         tag_name: "label",
-            //         parent: repo_info.details_elem,
-            //         text_content: "Has README: "
-            //     }
-            // );
-            // const repo_has_readme_checkbox = create_basic_elem(
-            //     {
-            //         tag_name: "input",
-            //         parent: repo_info.details_elem,
-            //         id: "repo-has-readme"
-            //     }
-            // );
-            // repo_has_readme_checkbox.type = "checkbox";
-            // repo_has_readme_checkbox.disabled = true;
+            const repo_has_readme_label = create_text_elem(
+                {
+                    tag_name: "label",
+                    parent: repo_info.details_elem,
+                    text_content: "Has README: "
+                }
+            );
+            const repo_has_readme_checkbox = create_basic_elem(
+                {
+                    tag_name: "input",
+                    parent: repo_info.details_elem,
+                    id: "repo-has-readme"
+                }
+            );
+            repo_has_readme_checkbox.type = "checkbox";
+            repo_has_readme_checkbox.disabled = true;
 
-            // const is_readme_missing = await repo_readme
-            // .missing(
-            //     {
-            //         api_url: api_url,
-            //         user: user,
-            //         repo_name: repo["name"],
-            //         //@ts-ignore
-            //         GITHUB_TOKEN: GITHUB_TOKEN.textContent
-            //     }
-            // );
-            // repo_has_readme_checkbox.checked = !is_readme_missing;
+            const is_readme_missing = await repo_readme
+            .missing(
+                {
+                    api_url: api_url,
+                    user: user,
+                    repo_name: repo["name"],
+                    //@ts-ignore
+                    GITHUB_TOKEN: GITHUB_TOKEN.textContent
+                }
+            );
+            repo_has_readme_checkbox.checked = !is_readme_missing;
 
-            // repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
+            repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
         };
 
         repo_count.textContent = `Total repositories: ${total_repos}`;
+
+        repo_results.append(CONFIG.fragment);
 
         setTimeout(() =>
         {
