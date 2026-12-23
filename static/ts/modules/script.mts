@@ -140,7 +140,7 @@ const main = async() =>
         const res: Response = await fetch(
             `${api_url}users/${user}/repos?per_page=${optional_elements.per_page!.value}`,
             {headers: {
-                "Authorization": `Bearer ${GITHUB_TOKEN}`,
+                "Authorization": `Bearer ${GITHUB_TOKEN!.textContent}`,
                 "X-GitHub-Api-Version": "2026-03-10"
             }}
         );
