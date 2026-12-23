@@ -1,7 +1,11 @@
 from os import environ
 from flask import Flask, render_template
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="../static",
+    template_folder="../templates"
+)
 
 GITHUB_TOKEN = environ.get("GITHUB_TOKEN")
 
