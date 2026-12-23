@@ -21,14 +21,17 @@ const main = async() =>
     querySelector("main");
 
     //@ts-ignore
-    const repo_count: HTMLParagraphElement = main_elem.
-    querySelector(`p#${repo_start_id}count`);
+    const loading_text: HTMLParagraphElement = main_elem.
+    querySelector("p#loading-text");
     //@ts-ignore
     const repo_results: HTMLElement = main_elem.
     querySelector("section#repo-results");
     //@ts-ignore
     const repo_results_heading: HTMLHeadingElement = repo_results
     .querySelector("h2");
+    //@ts-ignore
+    const repo_count: HTMLParagraphElement = repo_results.
+    querySelector(`p#${repo_start_id}count`);
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -97,6 +100,7 @@ const main = async() =>
 
         total_repos = 0;
         repo_count.textContent = `Total repositories: ${total_repos}`;
+        loading_text.hidden = true;
 
         // clear old search results
         const old_elements = repo_results
@@ -168,8 +172,13 @@ const main = async() =>
         );
         repo_results_heading.id = accessible_heading_id;
 
+        loading_text.hidden = false;
+        loading_text.textContent = "Loading...";
+
         repo_loop: for (const repo of data)
         {
+            loading_text.textContent = `Getting ${repo["name"]} details...`;
+
             add_debug_msg(
                 {
                     msg: repo
@@ -372,6 +381,8 @@ const main = async() =>
             );
             repo_has_readme_checkbox.type = "checkbox";
             repo_has_readme_checkbox.disabled = true;
+
+            loading_text.textContent = `Attempting to get README for ${repo["name"]}...`;
 
             const is_readme_missing = await repo_readme
             .missing(
