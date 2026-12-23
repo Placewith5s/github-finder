@@ -155,7 +155,6 @@ const main = async() =>
         };
 
         const data = await res.json();
-        // console.info(`JSON data: ${JSON.stringify(data)}`);
 
         const new_heading_text = "Repository Results For " + user;
         const accessible_heading_id: string = new_heading_text
@@ -264,8 +263,6 @@ const main = async() =>
                 what_log: "mirror public repositories..."
             }) && repo["mirror_url"]) continue;
             // ------------------------------------------
-
-            // console.log(typeof(repo["fork"]));
 
             const repo_info = new Details(
                 {
@@ -387,11 +384,6 @@ const main = async() =>
             repo_has_readme_checkbox.checked = !is_readme_missing;
 
             repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
-
-            // for (const topic of repo["topics"])
-            // {
-            //     console.info(`Repo topic: ${topic}`);
-            // };
         };
 
         repo_count.textContent = `Total repositories: ${total_repos}`;
