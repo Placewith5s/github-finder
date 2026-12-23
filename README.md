@@ -2,7 +2,7 @@
 Discover public GitHub repositories that match your criteria. Exclude archived and forked projects, then filter by primary languages like Python and Rust.
 
 ## Usage
-[GitHub Finder](https://github-finder-ylid.onrender.com/)
+[GitHub Finder](https://github-finder-t8n1.onrender.com/)
 
 ### Defaults
 50 repositories per page.
