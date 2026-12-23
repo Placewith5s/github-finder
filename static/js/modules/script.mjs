@@ -5,6 +5,8 @@ import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
 import * as repo_readme from "./repo_readme.mjs";
 CONFIG.debug_mode = true;
+const GITHUB_TOKEN = document.body
+    .querySelector("span#GITHUB-TOKEN");
 const main = async () => {
     const identifier = "[main]: ";
     const repo_start_id = "repo-";
@@ -263,7 +265,13 @@ const main = async () => {
             repo_has_readme_checkbox.type = "checkbox";
             repo_has_readme_checkbox.disabled = true;
             const is_readme_missing = await repo_readme
-                .missing(api_url, user, repo["name"]);
+                .missing({
+                api_url: api_url,
+                user: user,
+                repo_name: repo["name"],
+                //@ts-ignore
+                GITHUB_TOKEN: GITHUB_TOKEN.textContent
+            });
             repo_has_readme_checkbox.checked = !is_readme_missing;
             repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
             // for (const topic of repo["topics"])

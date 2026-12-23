@@ -1,7 +1,7 @@
 {
 	"compilerOptions": {
-		"rootDir": "ts",
-		"outDir": "js",
+		"rootDir": "static/ts",
+		"outDir": "static/js",
 		"strict": true,
 		"allowJs": true,
 		"checkJs": true,

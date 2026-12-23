@@ -7,6 +7,9 @@ import * as repo_readme from "./repo_readme.mjs"
 
 CONFIG.debug_mode = true;
 
+const GITHUB_TOKEN = document.body
+.querySelector("span#GITHUB-TOKEN");
+
 
 const main = async() =>
 {
@@ -371,9 +374,13 @@ const main = async() =>
 
             const is_readme_missing = await repo_readme
             .missing(
-                api_url,
-                user,
-                repo["name"]
+                {
+                    api_url: api_url,
+                    user: user,
+                    repo_name: repo["name"],
+                    //@ts-ignore
+                    GITHUB_TOKEN: GITHUB_TOKEN.textContent
+                }
             );
             repo_has_readme_checkbox.checked = !is_readme_missing;
 

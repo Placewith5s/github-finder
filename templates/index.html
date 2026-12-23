@@ -22,8 +22,8 @@
     <meta property="twitter:description" content="Discover public GitHub repositories that match your criteria. Exclude archived and forked projects, then filter by primary languages like Python and Rust." />
     <!-- <meta property="twitter:image" content="https://placewith5s.github.io/github-finder/images/image.png" /> -->
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/home.css">
 
     <script type="application/ld+json">
         {
@@ -43,6 +43,8 @@
     <header>
         <h1>GitHub Profile Finder</h1>
     </header>
+
+    <span id="GITHUB-TOKEN">{{ GITHUB_TOKEN }}</span>
 
     <main>
         <search>
@@ -151,7 +153,7 @@
 
     <script
         type="module"
-        src="js/modules/script.mjs">
+        src="../static/js/modules/script.mjs">
     </script>
 </body>
 </html>

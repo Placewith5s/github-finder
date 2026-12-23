@@ -1,17 +1,18 @@
 import { add_debug_msg } from "./Better Web/better_web.mjs";
 /** Meant to be used inside a loop
- * @param {string} api_url - With slash
- * @param {string} user
- * @param {string} repo_name
+ * @param {string} args.api_url - With slash
+ * @param {string} args.user
+ * @param {string} args.repo_name
+ * @param {string} args.GITHUB_TOKEN
  */
-export const missing = async (api_url, user, repo_name) => {
-    const readme_url = `${api_url}repos/${user}/${repo_name}/readme`;
+export const missing = async (args) => {
+    const readme_url = `${args.api_url}repos/${args.user}/${args.repo_name}/readme`;
     add_debug_msg({
         msg: "README repo URL: " + readme_url,
         lvl: "info"
     });
     const readme_res = await fetch(readme_url, { headers: {
-            "Authorization": `Bearer ${GITHUB_TOKEN}`,
+            "Authorization": `Bearer ${args.GITHUB_TOKEN}`,
             "X-GitHub-Api-Version": "2026-03-10"
         } });
     if (!readme_res.ok &&

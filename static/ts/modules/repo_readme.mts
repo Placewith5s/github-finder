@@ -2,13 +2,21 @@ import { add_debug_msg } from "./Better Web/better_web.mjs"
 
 
 /** Meant to be used inside a loop
- * @param {string} api_url - With slash
- * @param {string} user
- * @param {string} repo_name
+ * @param {string} args.api_url - With slash
+ * @param {string} args.user
+ * @param {string} args.repo_name
+ * @param {string} args.GITHUB_TOKEN
  */
-export const missing = async(api_url: string, user: string, repo_name: string) =>
+export const missing = async(
+    args: {
+        api_url: string,
+        user: string,
+        repo_name: string,
+        GITHUB_TOKEN: string
+    }
+) =>
 {
-    const readme_url: string = `${api_url}repos/${user}/${repo_name}/readme`;
+    const readme_url: string = `${args.api_url}repos/${args.user}/${args.repo_name}/readme`;
 
     add_debug_msg(
         {
@@ -20,7 +28,7 @@ export const missing = async(api_url: string, user: string, repo_name: string) =
     const readme_res: Response = await fetch(
         readme_url,
         {headers: {
-            "Authorization": `Bearer ${GITHUB_TOKEN}`,
+            "Authorization": `Bearer ${args.GITHUB_TOKEN}`,
             "X-GitHub-Api-Version": "2026-03-10"
         }}
     );
