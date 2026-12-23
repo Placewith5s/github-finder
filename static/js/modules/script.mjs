@@ -14,14 +14,17 @@ const main = async () => {
     const main_elem = document.body.
         querySelector("main");
     //@ts-ignore
-    const repo_count = main_elem.
-        querySelector(`p#${repo_start_id}count`);
+    const loading_text = main_elem.
+        querySelector("p#loading-text");
     //@ts-ignore
     const repo_results = main_elem.
         querySelector("section#repo-results");
     //@ts-ignore
     const repo_results_heading = repo_results
         .querySelector("h2");
+    //@ts-ignore
+    const repo_count = repo_results.
+        querySelector(`p#${repo_start_id}count`);
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -64,6 +67,7 @@ const main = async () => {
         debounce = true;
         total_repos = 0;
         repo_count.textContent = `Total repositories: ${total_repos}`;
+        loading_text.hidden = true;
         // clear old search results
         const old_elements = repo_results
             .querySelectorAll("details");
@@ -108,7 +112,10 @@ const main = async () => {
             .textContent = new_heading_text;
         repo_results.setAttribute("aria-labelledby", accessible_heading_id);
         repo_results_heading.id = accessible_heading_id;
+        loading_text.hidden = false;
+        loading_text.textContent = "Loading...";
         repo_loop: for (const repo of data) {
+            loading_text.textContent = `Getting ${repo["name"]} details...`;
             add_debug_msg({
                 msg: repo
             });
@@ -263,6 +270,7 @@ const main = async () => {
             });
             repo_has_readme_checkbox.type = "checkbox";
             repo_has_readme_checkbox.disabled = true;
+            loading_text.textContent = `Attempting to get README for ${repo["name"]}...`;
             const is_readme_missing = await repo_readme
                 .missing({
                 api_url: api_url,
