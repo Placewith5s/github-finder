@@ -64,6 +64,7 @@ const main = async () => {
             return;
         debounce = true;
         total_repos = 0;
+        repo_count.textContent = `Total repositories: ${total_repos}`;
         // clear old search results
         const old_elements = repo_results
             .querySelectorAll("details");
