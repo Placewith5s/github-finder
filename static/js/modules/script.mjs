@@ -1,10 +1,11 @@
 import { helper } from "./not_checked.mjs";
-import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
+import { add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled, log_elements, log_multiple_selection } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
 import * as repo_readme from "./repo_readme.mjs";
-CONFIG.debug_mode = true;
+//import { CONFIG } from "./Better Web/better_web.mjs";
+// CONFIG.debug_mode = true;
 const GITHUB_TOKEN = document.body
     .querySelector("span#GITHUB-TOKEN");
 const main = async () => {
