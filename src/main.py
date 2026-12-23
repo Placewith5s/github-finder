@@ -17,6 +17,9 @@ def internal_server(e):
 
 @app.get("/")
 def home() -> str:
+    if not GITHUB_TOKEN:
+        return render_template("500.html")
+
     return render_template(
         "index.html",
         GITHUB_TOKEN=GITHUB_TOKEN
