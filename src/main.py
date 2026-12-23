@@ -6,6 +6,15 @@ app = Flask(__name__)
 GITHUB_TOKEN = environ.get("GITHUB_TOKEN")
 
 
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html")
+
+@app.errorhandler(500)
+def internal_server(e):
+    return render_template("500.html")
+
+
 @app.get("/")
 def home() -> str:
     return render_template(
