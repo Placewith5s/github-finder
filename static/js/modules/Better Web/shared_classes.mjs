@@ -7,7 +7,7 @@ export class Common_Adds {
     #chosen_elem;
     /**
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {HTMLElement} args.chosen_elem
      */
     constructor(args) {

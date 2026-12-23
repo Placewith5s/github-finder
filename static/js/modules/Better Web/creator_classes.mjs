@@ -9,7 +9,7 @@ export class Section extends Common_Adds {
     section_elem;
     /**
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
@@ -174,7 +174,7 @@ export class Details {
     p_elem;
     /** Creates `details` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
@@ -262,14 +262,17 @@ export class Select {
     #label;
     /** Creates `select` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} args.descriptor
      * @param {(string | undefined)[]} [args.classes]
      */
     constructor(args) {
         this.#label = document.createElement("label");
         this.#label.textContent = args.descriptor;
-        args.parent.append(newline_4_spaces_text(), this.#label);
+        if (args.parent) {
+            args.parent.append(newline_4_spaces_text(), this.#label);
+        }
+        ;
         this.select_elem = create_basic_elem({
             tag_name: "select",
             parent: args.parent,
@@ -336,7 +339,7 @@ export class Form {
     form_elem;
     /** Creates `form` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} args.action
      * @param {string} args.method
      * @param {string} [args.id]
@@ -352,7 +355,10 @@ export class Form {
             add_classes(this.form_elem, args.classes);
         }
         ;
-        args.parent.append(newline_4_spaces_text(), this.form_elem, newline_text());
+        if (args.parent) {
+            args.parent.append(newline_4_spaces_text(), this.form_elem, newline_text());
+        }
+        ;
     }
     ;
     /** Creates inputs auto parented to `form`
@@ -454,7 +460,7 @@ export class List {
      * @typedef {"ol" | "ul"} List_Choice
      * @param {Object} args
      * @param {List_Choice} args.list_choice
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
@@ -507,19 +513,30 @@ export class List {
     ;
     /** Creates an anchor to a given `li` parent (opens in current window)
      * @param {Object} args
-     * @param {HTMLLIElement} args.li_parent
+     * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
      * @param {string} args.text_content
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
     add_anchor(args) {
-        const anchor = create_text_elem({
-            tag_name: "a",
-            parent: args.li_parent,
-            text_content: args.text_content,
-            append_before: newline_8_spaces_text()
-        });
+        let anchor;
+        if (args.li_parent) {
+            anchor = create_text_elem({
+                tag_name: "a",
+                parent: args.li_parent,
+                text_content: args.text_content,
+                append_before: newline_8_spaces_text()
+            });
+        }
+        else {
+            anchor = create_text_elem({
+                tag_name: "a",
+                text_content: args.text_content,
+                append_before: newline_8_spaces_text()
+            });
+        }
+        ;
         if (args.id)
             anchor.id = args.id;
         if (args.classes) {
@@ -541,18 +558,29 @@ export class List {
      * new Tab_Link_Secure()
      * ```
      * @param {Object} args
-     * @param {HTMLLIElement} args.li_parent
+     * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
      * @param {string} args.text_content
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
     add_tab_anchor(args) {
-        const tab_anchor = new Tab_Link_Secure({
-            parent: args.li_parent,
-            href: args.href,
-            text_content: args.text_content
-        });
+        let tab_anchor;
+        if (args.li_parent) {
+            tab_anchor = new Tab_Link_Secure({
+                parent: args.li_parent,
+                href: args.href,
+                text_content: args.text_content
+            });
+        }
+        else {
+            tab_anchor = new Tab_Link_Secure({
+                parent: args.li_parent,
+                href: args.href,
+                text_content: args.text_content
+            });
+        }
+        ;
         if (args.id)
             tab_anchor.link_elem.id = args.id;
         if (args.classes) {
@@ -575,7 +603,7 @@ export class Nav extends Common_Adds {
     nav_elem;
     /** Creates `nav` parented to given parent
      * @param {Object} args
-     * @param {HTMLElement} args.parent
+     * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
@@ -608,27 +636,39 @@ export class Strong_Tags {
     strong_elements;
     /** Creates `strong`s parented to given parents
      * @param {Object} args
-     * @param {HTMLElement[]} args.parents
+     * @param {HTMLElement[]} [args.parents]
      * @param {string[]} args.texts
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
     constructor(args) {
         this.strong_elements = [];
-        for (let i = 0; i < args.parents.length; i++) {
-            if (this.#is_heading(args.parents[i])) {
-                add_debug_msg({
-                    msg: `Cannot apply strong tag for ${args.parents[i]} with id ${args.parents[i].id}. Skipping...`,
-                    lvl: "info"
+        for (let i = 0; i < args.texts.length; i++) {
+            let strong_elem;
+            if (args.parents &&
+                args.parents[i]) {
+                // ! Downside for an optional parent
+                if (this.#is_heading(args.parents[i])) {
+                    add_debug_msg({
+                        msg: `Cannot apply strong tag for ${args.parents[i]} with id ${args.parents[i].id}. Skipping...`,
+                        lvl: "info"
+                    });
+                    return;
+                }
+                ;
+                strong_elem = create_text_elem({
+                    tag_name: "strong",
+                    parent: args.parents[i],
+                    text_content: args.texts[i]
                 });
-                return;
+            }
+            else {
+                strong_elem = create_text_elem({
+                    tag_name: "strong",
+                    text_content: args.texts[i]
+                });
             }
             ;
-            const strong_elem = create_text_elem({
-                tag_name: "strong",
-                parent: args.parents[i],
-                text_content: args.texts[i]
-            });
             if (args.IDs &&
                 args.IDs[i] !== undefined)
                 strong_elem.id = args.IDs[i];
