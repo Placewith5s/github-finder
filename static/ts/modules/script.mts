@@ -155,6 +155,7 @@ const main = async() =>
             alert(
                 `Invalid response! Please try again later! Error code: ${res.status}`
             );
+            debounce = false;
             return;
         };
 
@@ -400,6 +401,7 @@ const main = async() =>
         };
 
         repo_count.textContent = `Total repositories: ${total_repos}`;
+        loading_text.hidden = true;
 
         repo_results.append(CONFIG.fragment);
 
