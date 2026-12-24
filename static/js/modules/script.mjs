@@ -1,13 +1,11 @@
 import { helper } from "./not_checked.mjs";
-import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
+import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled, log_elements, log_multiple_selection } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
-import * as repo_readme from "./repo_readme.mjs";
+// import * as repo_readme from "./repo_readme.mjs"
 import * as repo_open_issues from "./repo_open_issues.mjs";
 // CONFIG.debug_mode = true;
-const GITHUB_TOKEN = document.body
-    .querySelector("span#GITHUB-TOKEN");
 const main = async () => {
     const identifier = "[main]: ";
     const repo_start_id = "repo-";
@@ -95,10 +93,7 @@ const main = async () => {
             msg: `Per page: ${optional_elements.per_page.value}`,
             lvl: "info"
         });
-        const res = await fetch(`${api_url}users/${user}/repos?per_page=${optional_elements.per_page.value}`, { headers: {
-                "Authorization": `Bearer ${GITHUB_TOKEN.textContent}`,
-                "X-GitHub-Api-Version": "2026-03-10"
-            } });
+        const res = await fetch(`${api_url}users/${user}/repos?per_page=${optional_elements.per_page.value}`);
         if (!res.ok) {
             alert(`Invalid response! Please try again later! Error code: ${res.status}`);
             debounce = false;
@@ -270,29 +265,33 @@ const main = async () => {
                 parent: repo_info.details_elem,
                 text_content: `Issues left: ${repo_open_issues.get_issues(repo)}`
             });
-            const repo_has_readme_label = create_text_elem({
-                tag_name: "label",
-                parent: repo_info.details_elem,
-                text_content: "Has README: "
-            });
-            const repo_has_readme_checkbox = create_basic_elem({
-                tag_name: "input",
-                parent: repo_info.details_elem,
-                id: "repo-has-readme"
-            });
-            repo_has_readme_checkbox.type = "checkbox";
-            repo_has_readme_checkbox.disabled = true;
+            // const repo_has_readme_label = create_text_elem(
+            //     {
+            //         tag_name: "label",
+            //         parent: repo_info.details_elem,
+            //         text_content: "Has README: "
+            //     }
+            // );
+            // const repo_has_readme_checkbox = create_basic_elem(
+            //     {
+            //         tag_name: "input",
+            //         parent: repo_info.details_elem,
+            //         id: "repo-has-readme"
+            //     }
+            // );
+            // repo_has_readme_checkbox.type = "checkbox";
+            // repo_has_readme_checkbox.disabled = true;
             loading_text.textContent = `Attempting to get README for ${repo["name"]}...`;
-            const is_readme_missing = await repo_readme
-                .missing({
-                api_url: api_url,
-                user: user,
-                repo_name: repo["name"],
-                //@ts-ignore
-                GITHUB_TOKEN: GITHUB_TOKEN.textContent
-            });
-            repo_has_readme_checkbox.checked = !is_readme_missing;
-            repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
+            // const is_readme_missing = await repo_readme
+            // .missing(
+            //     {
+            //         user: user,
+            //         repo_name: repo["name"],
+            //         default_branch: repo["default_branch"]
+            //     }
+            // );
+            // repo_has_readme_checkbox.checked = !is_readme_missing;
+            // repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
         }
         ;
         repo_count.textContent = `Total repositories: ${total_repos}`;
