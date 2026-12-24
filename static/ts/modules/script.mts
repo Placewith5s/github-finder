@@ -16,6 +16,10 @@ const main = async() =>
     querySelector("main");
 
     //@ts-ignore
+    const toggle_all_btn: HTMLButtonElement = main_elem.
+    querySelector("button#toggle-all-btn");
+
+    //@ts-ignore
     const loading_text: HTMLParagraphElement = main_elem.
     querySelector("p#loading-text");
     //@ts-ignore
@@ -73,12 +77,37 @@ const main = async() =>
         identifier
     );
 
-    let debounce = false;
+    let toggled = false;
+    let toggle_all_debounce = false;
+    let search_debounce = false;
+
+    toggle_all_btn.addEventListener("click", () => {
+        if (toggle_all_debounce) return;
+
+        toggle_all_debounce = true;
+
+        toggled = !toggled;
+
+        optional_elements.show_archived!.checked = toggled;
+        optional_elements.show_forked!.checked = toggled;
+        optional_elements.show_mirror!.checked = toggled;
+        optional_elements.show_templates!.checked = toggled;
+
+        toggle_all_btn
+        .textContent = toggled ? "Deselect All" : "Select All";
+
+        setTimeout(() =>
+        {
+            toggle_all_debounce = false;
+        }, 300);
+    });
 
     search_btn.addEventListener("click", async() => {
-        if (debounce) return;
+        if (search_debounce) return;
 
-        debounce = true;
+        search_debounce = true;
+
+        toggle_all_btn.disabled = true;
 
         const no_cancel = await on_search(
             {
@@ -87,18 +116,19 @@ const main = async() =>
                 repo_results: repo_results,
                 finder: finder,
                 optional_elements: optional_elements,
-                repo_results_heading: repo_results_heading
+                repo_results_heading: repo_results_heading,
+                toggle_all_btn: toggle_all_btn
             }
         );
 
         if (no_cancel === false)
         {
-            debounce = false;
+            search_debounce = false;
         };
 
         setTimeout(() =>
         {
-            debounce = false;
+            search_debounce = false;
         }, 300);
     });
 };
