@@ -160,18 +160,26 @@ export const on_search = async (args) => {
         if (repo["archived"]) {
             repo_info.summary_elem
                 .textContent += " 🗃️";
+            repo_info.summary_elem
+                .style = "border: 0.05rem solid var(--fg)";
         }
         else if (repo["fork"]) {
             repo_info.summary_elem
                 .textContent += " 🍴";
+            repo_info.summary_elem
+                .style = "border: 0.05rem solid var(--fg)";
         }
         else if (repo["is_template"]) {
             repo_info.summary_elem
                 .textContent += " [TEMPLATE]";
+            repo_info.summary_elem
+                .style = "border: 0.05rem solid var(--fg)";
         }
         else if (repo["mirror_url"]) {
             repo_info.summary_elem
                 .textContent += " 🪞";
+            repo_info.summary_elem
+                .style = "border: 0.05rem solid var(--fg)";
         }
         ;
         repo_info.add_paragraph({
