@@ -4,6 +4,7 @@ import { log_is_select_enabled, log_elements, log_multiple_selection } from "./l
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
 import * as repo_readme from "./repo_readme.mjs";
+import * as repo_open_issues from "./repo_open_issues.mjs";
 // CONFIG.debug_mode = true;
 const GITHUB_TOKEN = document.body
     .querySelector("span#GITHUB-TOKEN");
@@ -263,6 +264,11 @@ const main = async () => {
                 parent: repo_url_holder,
                 href: repo["html_url"],
                 text_content: repo["html_url"]
+            });
+            const repo_issues_left = create_text_elem({
+                tag_name: "p",
+                parent: repo_info.details_elem,
+                text_content: `Issues left: ${repo_open_issues.get_issues(repo)}`
             });
             const repo_has_readme_label = create_text_elem({
                 tag_name: "label",
