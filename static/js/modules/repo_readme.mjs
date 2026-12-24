@@ -5,7 +5,7 @@ import { add_debug_msg } from "./Better Web/better_web.mjs";
  * @param {string} args.default_branch
  */
 export const missing = async (args) => {
-    const readme_url = `https://github.com/${args.user}/${args.repo_name}/blob/${args.default_branch}/README.md`;
+    const readme_url = `https://raw.githubusercontent.com/${args.user}/${args.repo_name}/refs/heads/${args.default_branch}/README.md`;
     add_debug_msg({
         msg: "README repo URL: " + readme_url,
         lvl: "info"
