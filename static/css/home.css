@@ -1,1 +1,4 @@
-section p#repo-count {text-align: center}
+section p#repo-count,
+section p#repo-without-readme-count {
+    text-align: center
+}
