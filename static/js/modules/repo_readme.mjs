@@ -1,25 +1,20 @@
-import { add_debug_msg } from "./Better Web/better_web.mjs";
+import * as missing_helper from "./missing_helper.mjs";
 /** Meant to be used inside a loop
+ *
+ * Calls:
+ * ```js
+ * missing_helper.missing()
+ * ```
+ *
  * @param {string} args.user
  * @param {string} args.repo_name
  * @param {string} args.default_branch
  */
 export const missing = async (args) => {
-    const readme_url = `https://raw.githubusercontent.com/${args.user}/${args.repo_name}/refs/heads/${args.default_branch}/README.md`;
-    add_debug_msg({
-        msg: "README repo URL: " + readme_url,
-        lvl: "info"
+    return missing_helper.missing({
+        user: args.user,
+        repo_name: args.repo_name,
+        default_branch: args.default_branch,
+        folder_or_file_name: "README.md"
     });
-    try {
-        const readme_res = await fetch(readme_url);
-        if (!readme_res.ok) {
-            return true;
-        }
-        ;
-        return false;
-    }
-    catch (err) {
-        throw new Error(`Cannot get README: ${err}`);
-    }
-    ;
 };
