@@ -1,0 +1,239 @@
+import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
+import { log_is_select_enabled } from "./log.mjs";
+import { set_get_license_name } from "./repo_licenses.mjs";
+import { set_get_topics } from "./repo_topics.mjs";
+import { get_issues } from "./repo_open_issues.mjs";
+import * as not_checked from "./not_checked.mjs";
+import * as repo_readme from "./repo_readme.mjs";
+const identifier = "[on search]: ";
+const api_url = "https://api.github.com/";
+const repo_start_id = "repo-";
+export const on_search = async (args) => {
+    let total_repos = 0;
+    let user = "";
+    args.repo_count.textContent = `Total repositories: ${total_repos}`;
+    args.loading_text.hidden = true;
+    // clear old search results
+    const old_elements = args.repo_results
+        .querySelectorAll("details");
+    if (old_elements.length > 0) {
+        add_debug_msg({
+            msg: identifier + "Clearing old search results...",
+            lvl: "info"
+        });
+        for (const old_elem of old_elements) {
+            args.repo_results.removeChild(old_elem);
+        }
+        ;
+    }
+    ;
+    // --------------------------------------------------------------
+    if (args.finder.value.trim() === "")
+        return;
+    user = args.finder.value;
+    add_debug_msg({
+        msg: `${identifier}User searched: ${user}`,
+        lvl: "info"
+    });
+    add_debug_msg({
+        msg: `Per page: ${args.optional_elements.per_page.value}`,
+        lvl: "info"
+    });
+    const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`);
+    if (!res.ok) {
+        alert(`Invalid response! Please try again later! Error code: ${res.status}`);
+        return false;
+    }
+    ;
+    const data = await res.json();
+    const new_heading_text = "Repository Results For " + user;
+    const accessible_heading_id = new_heading_text
+        .toLowerCase()
+        .replaceAll(" ", "-") + "-heading";
+    args.repo_results_heading
+        .textContent = new_heading_text;
+    args.repo_results.setAttribute("aria-labelledby", accessible_heading_id);
+    args.repo_results_heading.id = accessible_heading_id;
+    args.loading_text.hidden = false;
+    args.loading_text.textContent = "Loading...";
+    repo_loop: for (const repo of data) {
+        args.loading_text.textContent = `Getting ${repo["name"]} details...`;
+        add_debug_msg({
+            msg: repo
+        });
+        log_is_select_enabled(
+        //@ts-ignore
+        args.optional_elements.lang_filter, identifier + "Language filter:");
+        /* ------------------------------------
+            total repo count handler
+        */
+        total_repos += 1;
+        if ((repo["fork"] &&
+            !args.optional_elements.show_forked.checked) ||
+            (repo["archived"] &&
+                !args.optional_elements.show_archived.checked) ||
+            (repo["is_template"] &&
+                !args.optional_elements.show_templates.checked) ||
+            (repo["mirror_url"] &&
+                !args.optional_elements.show_mirror.checked))
+            total_repos -= 1;
+        // ------------------------------------
+        let lang_matches = true;
+        for (const option of args.optional_elements.lang_filter
+            .selectedOptions) {
+            lang_matches = false;
+            if (!option.value) {
+                add_debug_msg({
+                    msg: `${identifier}Defaulting to all coding languages...`,
+                    lvl: "info"
+                });
+                lang_matches = true;
+                break;
+            }
+            ;
+            if (repo["language"] === option.value) {
+                lang_matches = true;
+                break;
+            }
+            ;
+        }
+        ;
+        if (!lang_matches) {
+            add_debug_msg({
+                msg: `${identifier}Attempting to not show: ${repo["language"]}...`,
+                lvl: "info"
+            });
+            continue repo_loop;
+        }
+        ;
+        if (not_checked.helper({
+            //@ts-ignore
+            checked: args.optional_elements.show_forked.checked,
+            checked_data: repo["fork"],
+            found_msg: "Public repo fork found",
+            what_log: "forked public repositories..."
+        }) && repo["fork"])
+            continue;
+        if (not_checked.helper({
+            //@ts-ignore
+            checked: args.optional_elements.show_archived.checked,
+            checked_data: repo["archived"],
+            found_msg: "Public repo archive found",
+            what_log: "archived public repositories..."
+        }) && repo["archived"])
+            continue;
+        if (not_checked.helper({
+            //@ts-ignore
+            checked: args.optional_elements.show_templates.checked,
+            checked_data: repo["is_template"],
+            found_msg: "Public repo template found",
+            what_log: "template public repositories..."
+        }) && repo["is_template"])
+            continue;
+        if (not_checked.helper({
+            //@ts-ignore
+            checked: args.optional_elements.show_mirror.checked,
+            checked_data: repo["mirror_url"],
+            found_msg: "Public repo mirror found",
+            what_log: "mirror public repositories..."
+        }) && repo["mirror_url"])
+            continue;
+        // ------------------------------------------
+        const repo_info = new Details({
+            id: `${repo_start_id}info`,
+            classes: ["spaced-top"]
+        });
+        CONFIG.fragment.append(repo_info.details_elem);
+        repo_info.add_summary({
+            text_content: repo["name"],
+            id: `${repo_start_id}title`
+        });
+        if (repo["archived"]) {
+            repo_info.summary_elem
+                .textContent += " 🗃️";
+        }
+        else if (repo["fork"]) {
+            repo_info.summary_elem
+                .textContent += " 🍴";
+        }
+        else if (repo["is_template"]) {
+            repo_info.summary_elem
+                .textContent += " [TEMPLATE]";
+        }
+        else if (repo["mirror_url"]) {
+            repo_info.summary_elem
+                .textContent += " 🪞";
+        }
+        ;
+        repo_info.add_paragraph({
+            text_content: `Description: ${repo["description"]}`,
+            id: `${repo_start_id}desc`
+        });
+        const topics = set_get_topics(repo);
+        const repo_topics = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: `Topics: ${topics}`,
+            id: `${repo_start_id}topics`
+        });
+        const repo_primary_lang = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: `Primary Code Language: ${repo["language"]}`,
+            id: `${repo_start_id}primary-lang`
+        });
+        const license_name = set_get_license_name(repo);
+        const repo_license_name = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: `License: ${license_name}`,
+            id: `${repo_start_id}license-name`
+        });
+        const repo_default_branch = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: `Default Branch: ${repo["default_branch"]}`
+        });
+        const repo_url_holder = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: "Link: ",
+            id: `${repo_start_id}url`
+        });
+        const repo_url = new Tab_Link_Secure({
+            parent: repo_url_holder,
+            href: repo["html_url"],
+            text_content: repo["html_url"]
+        });
+        const repo_issues_left = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: `Issues left: ${get_issues(repo)}`
+        });
+        const repo_has_readme_label = create_text_elem({
+            tag_name: "label",
+            parent: repo_info.details_elem,
+            text_content: "Has README: "
+        });
+        const repo_has_readme_checkbox = create_basic_elem({
+            tag_name: "input",
+            parent: repo_info.details_elem,
+            id: "repo-has-readme"
+        });
+        repo_has_readme_checkbox.type = "checkbox";
+        repo_has_readme_checkbox.disabled = true;
+        args.loading_text.textContent = `Attempting to get README for ${repo["name"]}...`;
+        const is_readme_missing = await repo_readme
+            .missing({
+            user: user,
+            repo_name: repo["name"],
+            default_branch: repo["default_branch"]
+        });
+        repo_has_readme_checkbox.checked = !is_readme_missing;
+        repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
+    }
+    ;
+    args.repo_count.textContent = `Total repositories: ${total_repos}`;
+    args.loading_text.hidden = true;
+    args.repo_results.append(CONFIG.fragment);
+};
