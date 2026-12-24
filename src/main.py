@@ -1,13 +1,12 @@
-from os import environ
 from flask import Flask, render_template
+from flask_cors import CORS
 
 app = Flask(
     __name__,
     static_folder="../static",
     template_folder="../templates"
 )
-
-GITHUB_TOKEN = environ.get("GITHUB_TOKEN")
+CORS(app)
 
 
 @app.errorhandler(404)
@@ -21,12 +20,8 @@ def internal_server(e):
 
 @app.get("/")
 def home() -> str:
-    if not GITHUB_TOKEN:
-        return render_template("500.html")
-
     return render_template(
-        "index.html",
-        GITHUB_TOKEN=GITHUB_TOKEN
+        "index.html"
     )
 
 
