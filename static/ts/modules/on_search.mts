@@ -14,12 +14,13 @@ const repo_start_id: string = "repo-";
 
 /** Returns false when response isn't 200
  * @param {Object} args
- * @param {HTMLParagraphElement} args.repo_count
+ * @param {HTMLParagraphElement} args.repo_count - Updates total repositories text
  * @param {HTMLParagraphElement} args.loading_text
- * @param {HTMLElement} args.repo_results
- * @param {HTMLInputElement} args.finder
+ * @param {HTMLElement} args.repo_results - Updates aria-labelledby
+ * @param {HTMLInputElement} args.finder - Returns if empty after trim
  * @param {Optional_Elements} args.optional_elements
- * @param {HTMLHeadingElement} args.repo_results_heading
+ * @param {HTMLHeadingElement} args.repo_results_heading - Updates id
+ * @param {HTMLButtonElement} args.toggle_all_btn - For enabling it back
  */
 export const on_search = async(args: {
     repo_count: HTMLParagraphElement,
@@ -27,7 +28,8 @@ export const on_search = async(args: {
     repo_results: HTMLElement,
     finder: HTMLInputElement,
     optional_elements: Optional_Elements,
-    repo_results_heading: HTMLHeadingElement
+    repo_results_heading: HTMLHeadingElement,
+    toggle_all_btn: HTMLButtonElement
 }) =>
 {
     let total_repos = 0;
@@ -353,6 +355,7 @@ export const on_search = async(args: {
 
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.loading_text.hidden = true;
+    args.toggle_all_btn.disabled = false;
 
     args.repo_results.append(CONFIG.fragment);
 };
