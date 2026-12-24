@@ -1,3 +1,5 @@
+import { add_debug_msg } from "./Better Web/helpers.mjs";
+
 const identifier = "[not checked]: ";
 
 
@@ -18,20 +20,29 @@ export const helper = (args: {
 {
     if (!args.checked)
     {
-        console.info(
-            `${identifier}Showing non-${args.what_log}`
+        add_debug_msg(
+            {
+                msg: `${identifier}Showing non-${args.what_log}`,
+                lvl: "info"
+            }
         );
         return true;
     };
 
-    console.info(
-        `${identifier}Showing ${args.what_log}`
+    add_debug_msg(
+        {
+            msg: `${identifier}Showing ${args.what_log}`,
+            lvl: "info"
+        }
     );
 
     if (args.checked_data)
     {
-        console.info(
-            `${identifier}${args.found_msg ?? "Found"}`
+        add_debug_msg(
+            {
+                msg: `${identifier}${args.found_msg ?? "Found"}`,
+                lvl: "info"
+            }
         );
     }
 

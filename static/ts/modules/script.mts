@@ -5,7 +5,7 @@ import { set_get_license_name } from "./repo_licenses.mjs"
 import { set_get_topics } from "./repo_topics.mjs"
 import * as repo_readme from "./repo_readme.mjs"
 
-// CONFIG.debug_mode = true;
+CONFIG.debug_mode = true;
 
 const GITHUB_TOKEN = document.body
 .querySelector("span#GITHUB-TOKEN");
