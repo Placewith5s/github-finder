@@ -12,6 +12,15 @@ const api_url: string = "https://api.github.com/";
 const repo_start_id: string = "repo-";
 
 
+/** Returns false when response isn't 200
+ * @param {Object} args
+ * @param {HTMLParagraphElement} args.repo_count
+ * @param {HTMLParagraphElement} args.loading_text
+ * @param {HTMLElement} args.repo_results
+ * @param {HTMLInputElement} args.finder
+ * @param {Optional_Elements} args.optional_elements
+ * @param {HTMLHeadingElement} args.repo_results_heading
+ */
 export const on_search = async(args: {
     repo_count: HTMLParagraphElement,
     loading_text: HTMLParagraphElement,
