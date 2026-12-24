@@ -14,7 +14,7 @@ export const missing = async(
     }
 ) =>
 {
-    const readme_url: string = `https://github.com/${args.user}/${args.repo_name}/blob/${args.default_branch}/README.md`;
+    const readme_url: string = `https://raw.githubusercontent.com/${args.user}/${args.repo_name}/refs/heads/${args.default_branch}/README.md`;
 
     add_debug_msg(
         {
