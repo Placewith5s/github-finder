@@ -1,10 +1,10 @@
-import { helper } from "./not_checked.mjs";
 import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled, log_elements, log_multiple_selection } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
+import { get_issues } from "./repo_open_issues.mjs";
+import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs";
-import * as repo_open_issues from "./repo_open_issues.mjs";
 // CONFIG.debug_mode = true;
 const main = async () => {
     const identifier = "[main]: ";
@@ -161,7 +161,7 @@ const main = async () => {
                 continue repo_loop;
             }
             ;
-            if (helper({
+            if (not_checked.helper({
                 //@ts-ignore
                 checked: optional_elements.show_forked.checked,
                 checked_data: repo["fork"],
@@ -169,7 +169,7 @@ const main = async () => {
                 what_log: "forked public repositories..."
             }) && repo["fork"])
                 continue;
-            if (helper({
+            if (not_checked.helper({
                 //@ts-ignore
                 checked: optional_elements.show_archived.checked,
                 checked_data: repo["archived"],
@@ -177,7 +177,7 @@ const main = async () => {
                 what_log: "archived public repositories..."
             }) && repo["archived"])
                 continue;
-            if (helper({
+            if (not_checked.helper({
                 //@ts-ignore
                 checked: optional_elements.show_templates.checked,
                 checked_data: repo["is_template"],
@@ -185,7 +185,7 @@ const main = async () => {
                 what_log: "template public repositories..."
             }) && repo["is_template"])
                 continue;
-            if (helper({
+            if (not_checked.helper({
                 //@ts-ignore
                 checked: optional_elements.show_mirror.checked,
                 checked_data: repo["mirror_url"],
@@ -263,7 +263,7 @@ const main = async () => {
             const repo_issues_left = create_text_elem({
                 tag_name: "p",
                 parent: repo_info.details_elem,
-                text_content: `Issues left: ${repo_open_issues.get_issues(repo)}`
+                text_content: `Issues left: ${get_issues(repo)}`
             });
             const repo_has_readme_label = create_text_elem({
                 tag_name: "label",
