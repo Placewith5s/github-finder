@@ -122,7 +122,7 @@ const main = async() =>
         };
         // --------------------------------------------------------------
 
-        if (finder.value.trim() == "")
+        if (finder.value.trim() === "")
             return;
 
         user = finder.value;
