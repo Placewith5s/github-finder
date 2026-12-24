@@ -80,7 +80,7 @@ const main = async() =>
 
         debounce = true;
 
-        on_search(
+        const no_cancel = await on_search(
             {
                 repo_count: repo_count,
                 loading_text: loading_text,
@@ -90,6 +90,11 @@ const main = async() =>
                 repo_results_heading: repo_results_heading
             }
         );
+
+        if (no_cancel === false)
+        {
+            debounce = false;
+        };
 
         setTimeout(() =>
         {

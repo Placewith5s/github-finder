@@ -56,7 +56,7 @@ const main = async () => {
         if (debounce)
             return;
         debounce = true;
-        on_search({
+        const no_cancel = await on_search({
             repo_count: repo_count,
             loading_text: loading_text,
             repo_results: repo_results,
@@ -64,6 +64,10 @@ const main = async () => {
             optional_elements: optional_elements,
             repo_results_heading: repo_results_heading
         });
+        if (no_cancel === false) {
+            debounce = false;
+        }
+        ;
         setTimeout(() => {
             debounce = false;
         }, 300);
