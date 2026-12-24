@@ -4,7 +4,7 @@ import { log_is_select_enabled, log_elements, log_multiple_selection } from "./l
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
 import * as repo_readme from "./repo_readme.mjs";
-CONFIG.debug_mode = true;
+// CONFIG.debug_mode = true;
 const GITHUB_TOKEN = document.body
     .querySelector("span#GITHUB-TOKEN");
 const main = async () => {
@@ -247,6 +247,11 @@ const main = async () => {
                 parent: repo_info.details_elem,
                 text_content: `License: ${license_name}`,
                 id: `${repo_start_id}license-name`
+            });
+            const repo_default_branch = create_text_elem({
+                tag_name: "p",
+                parent: repo_info.details_elem,
+                text_content: `Default Branch: ${repo["default_branch"]}`
             });
             const repo_url_holder = create_text_elem({
                 tag_name: "p",
