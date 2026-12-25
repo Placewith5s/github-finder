@@ -252,8 +252,11 @@ export const on_search = async (args) => {
         if (is_readme_missing)
             total_repos_without_readme++;
         dot_github: {
-            dotgithub_repo_found = await has_dotgithub
-                .missing(repo);
+            dotgithub_repo_found = !await has_dotgithub
+                .missing({
+                user: user,
+                default_branch: repo["default_branch"]
+            });
             args.has_dotgithub_p
                 .textContent = `.github repository: ${dotgithub_repo_found}`;
             args.has_dotgithub_p.hidden = false;

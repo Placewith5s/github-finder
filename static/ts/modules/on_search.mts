@@ -361,9 +361,12 @@ export const on_search = async(args: {
 
         dot_github:
         {
-            dotgithub_repo_found = await has_dotgithub
+            dotgithub_repo_found = !await has_dotgithub
             .missing(
-                repo
+                {
+                    user: user,
+                    default_branch: repo["default_branch"]
+                }
             );
 
             args.has_dotgithub_p

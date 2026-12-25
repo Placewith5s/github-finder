@@ -1,19 +1,29 @@
-import { add_debug_msg } from "./Better Web/better_web.mjs"
+import * as missing_helper from "./missing_helper.mjs"
 
 
 /**
- * @returns {boolean}
+ * 
+ * Calls:
+ * ```js
+ * missing_helper.missing()
+ * ```
+ * 
+ * @param {string} args.user
+ * @param {string} args.default_branch
  */
-export const missing = async(repo: any) =>
+export const missing = async(
+    args: {
+        user: string,
+        default_branch: string
+    }
+) =>
 {
-    const found = repo["name"] === ".github" ? false : true;
-
-    add_debug_msg(
+    return missing_helper.missing(
         {
-            msg: `github repo missing? ${!found}`,
-            lvl: "info"
+            user: args.user,
+            repo_name: ".github",
+            default_branch: args.default_branch,
+            folder_or_file_name: "CODE_OF_CONDUCT.md"
         }
     );
-
-    return !found
 };
