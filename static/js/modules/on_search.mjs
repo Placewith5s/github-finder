@@ -150,13 +150,13 @@ export const on_search = async (args) => {
         // ------------------------------------------
         total_repos++;
         const repo_info = new Details({
-            id: `${repo_start_id}info`,
+            id: `${repo["name"]}-${repo_start_id}info`,
             classes: ["spaced-top"]
         });
         CONFIG.fragment.append(repo_info.details_elem);
         repo_info.add_summary({
             text_content: repo["name"],
-            id: `${repo_start_id}title`
+            id: `${repo["name"]}-${repo_start_id}title`
         });
         if (repo["archived"]) {
             repo_info.summary_elem
@@ -185,27 +185,27 @@ export const on_search = async (args) => {
         ;
         repo_info.add_paragraph({
             text_content: `Description: ${repo["description"]}`,
-            id: `${repo_start_id}desc`
+            id: `${repo["name"]}-${repo_start_id}desc`
         });
         const topics = set_get_topics(repo);
         const repo_topics = create_text_elem({
             tag_name: "p",
             parent: repo_info.details_elem,
             text_content: `Topics: ${topics}`,
-            id: `${repo_start_id}topics`
+            id: `${repo["name"]}-${repo_start_id}topics`
         });
         const repo_primary_lang = create_text_elem({
             tag_name: "p",
             parent: repo_info.details_elem,
             text_content: `Primary Code Language: ${repo["language"]}`,
-            id: `${repo_start_id}primary-lang`
+            id: `${repo["name"]}-${repo_start_id}primary-lang`
         });
         const license_name = set_get_license_name(repo);
         const repo_license_name = create_text_elem({
             tag_name: "p",
             parent: repo_info.details_elem,
             text_content: `License: ${license_name}`,
-            id: `${repo_start_id}license-name`
+            id: `${repo["name"]}-${repo_start_id}license-name`
         });
         const repo_default_branch = create_text_elem({
             tag_name: "p",
@@ -216,7 +216,7 @@ export const on_search = async (args) => {
             tag_name: "p",
             parent: repo_info.details_elem,
             text_content: "Link: ",
-            id: `${repo_start_id}url`
+            id: `${repo["name"]}-${repo_start_id}url`
         });
         const repo_url = new Tab_Link_Secure({
             parent: repo_url_holder,
@@ -236,7 +236,7 @@ export const on_search = async (args) => {
         const repo_has_readme_checkbox = create_basic_elem({
             tag_name: "input",
             parent: repo_info.details_elem,
-            id: `${repo_start_id}has-readme`
+            id: `${repo["name"]}-${repo_start_id}has-readme`
         });
         repo_has_readme_checkbox.type = "checkbox";
         repo_has_readme_checkbox.disabled = true;

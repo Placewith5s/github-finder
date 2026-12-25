@@ -211,7 +211,7 @@ export const on_search = async(args: {
 
         const repo_info = new Details(
             {
-                id: `${repo_start_id}info`,
+                id: `${repo["name"]}-${repo_start_id}info`,
                 classes: ["spaced-top"]
             }
         );
@@ -222,7 +222,7 @@ export const on_search = async(args: {
         repo_info.add_summary(
             {
                 text_content: repo["name"],
-                id: `${repo_start_id}title`
+                id: `${repo["name"]}-${repo_start_id}title`
             }
         );
 
@@ -258,7 +258,7 @@ export const on_search = async(args: {
         repo_info.add_paragraph(
             {
                 text_content: `Description: ${repo["description"]}`,
-                id: `${repo_start_id}desc`
+                id: `${repo["name"]}-${repo_start_id}desc`
             }
         );
 
@@ -268,7 +268,7 @@ export const on_search = async(args: {
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: `Topics: ${topics}`,
-                id: `${repo_start_id}topics`
+                id: `${repo["name"]}-${repo_start_id}topics`
             }
         );
 
@@ -277,7 +277,7 @@ export const on_search = async(args: {
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: `Primary Code Language: ${repo["language"]}`,
-                id: `${repo_start_id}primary-lang`
+                id: `${repo["name"]}-${repo_start_id}primary-lang`
             }
         );
 
@@ -289,7 +289,7 @@ export const on_search = async(args: {
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: `License: ${license_name}`,
-                id: `${repo_start_id}license-name`
+                id: `${repo["name"]}-${repo_start_id}license-name`
             }
         );
 
@@ -306,7 +306,7 @@ export const on_search = async(args: {
                 tag_name: "p",
                 parent: repo_info.details_elem,
                 text_content: "Link: ",
-                id: `${repo_start_id}url`
+                id: `${repo["name"]}-${repo_start_id}url`
             }
         );
         const repo_url = new Tab_Link_Secure(
@@ -336,7 +336,7 @@ export const on_search = async(args: {
             {
                 tag_name: "input",
                 parent: repo_info.details_elem,
-                id: `${repo_start_id}has-readme`
+                id: `${repo["name"]}-${repo_start_id}has-readme`
             }
         );
         repo_has_readme_checkbox.type = "checkbox";
