@@ -1,5 +1,5 @@
 section p#repo-count,
 section p#repo-without-readme-count,
-section p#repo-without-dotgithub-count {
+section p#has-dotgithub {
     text-align: center
 }
