@@ -249,7 +249,7 @@ export const on_search = async (args) => {
         const repo_has_readme_checkbox = create_basic_elem({
             tag_name: "input",
             parent: repo_info.details_elem,
-            id: "repo-has-readme"
+            id: `${repo_start_id}has-readme`
         });
         repo_has_readme_checkbox.type = "checkbox";
         repo_has_readme_checkbox.disabled = true;
