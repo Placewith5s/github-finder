@@ -219,7 +219,15 @@ export const newline_12_spaces_text = (): Text =>
  * @param {Text} [args.append_before] - Text node support
  * @param {Text} [args.append_after] - Text node support
  */
-export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args: {tag_name: TAG, parent?: HTMLElement, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
+export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(
+    args: {
+        tag_name: TAG,
+        parent?: HTMLElement,
+        id?: string,
+        classes?: (string | undefined)[],
+        append_before?: Text,
+        append_after?: Text
+    }) =>
 {
     const common_elem = document.createElement(
         args.tag_name
@@ -287,7 +295,16 @@ export const create_basic_elem = <TAG extends keyof HTMLElementTagNameMap>(args:
  * @param {Text} [args.append_after] - Text node support
  * @throws {Error} - If you did not create an element with textContent
  */
-export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(args: {tag_name: TAG, parent?: HTMLElement, text_content: string, id?: string, classes?: (string | undefined)[], append_before?: Text, append_after?: Text}) =>
+export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(
+    args: {
+        tag_name: TAG,
+        parent?: HTMLElement,
+        text_content: string,
+        id?: string,
+        classes?: (string | undefined)[],
+        append_before?: Text,
+        append_after?: Text
+    }) =>
 {
     const common_elem = document.createElement(
         args.tag_name
@@ -359,7 +376,12 @@ export const create_text_elem = <TAG extends Text_Elem_Choice | Heading_Choice>(
  * @param {CSS_Rel_Value | Rel_Value} [options.rel_value]
  * @param {boolean} [options.child_of_body]
  */
-export const connect_css = (file_name: string, options?: {rel_value?: CSS_Rel_Value | Rel_Value, child_of_body?: boolean}) =>
+export const connect_css = (
+    file_name: string,
+    options?: {
+        rel_value?: CSS_Rel_Value | Rel_Value,
+        child_of_body?: boolean
+    }) =>
 {
     const css_link = document.createElement(
         "link"
@@ -409,7 +431,11 @@ export const connect_css = (file_name: string, options?: {rel_value?: CSS_Rel_Va
  * @param {Object} [options]
  * @param {Icon_Rel_Value | Rel_Value} [options.rel_value]
  */
-export const connect_icon = (file_name: string, options?: {rel_value?: Icon_Rel_Value | Rel_Value}) =>
+export const connect_icon = (
+    file_name: string,
+    options?: {
+        rel_value?: Icon_Rel_Value | Rel_Value
+    }) =>
 {
     const icon_link = document.createElement(
         "link"
@@ -461,6 +487,21 @@ export const delete_elem = (elem: HTMLElement) =>
             lvl: "info"
         }
     );
+};
+
+
+/**
+ * @param {HTMLSelectElement} select_elem
+ */
+export const multiple_selection_loop = (
+    select_elem: HTMLSelectElement,
+    func_call: (option: HTMLOptionElement) => any
+) =>
+{
+    for (const option of select_elem.selectedOptions)
+    {
+        func_call(option);
+    };
 };
 
 

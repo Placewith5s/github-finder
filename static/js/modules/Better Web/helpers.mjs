@@ -303,6 +303,15 @@ export const delete_elem = (elem) => {
         lvl: "info"
     });
 };
+/**
+ * @param {HTMLSelectElement} select_elem
+ */
+export const multiple_selection_loop = (select_elem, func_call) => {
+    for (const option of select_elem.selectedOptions) {
+        func_call(option);
+    }
+    ;
+};
 /** Log the HTML document this script is connected to
  * @since v7.2.0-alpha
  * @param {number} [delay] - Default: 5 seconds (5000)

@@ -37,7 +37,12 @@ export class Section extends Common_Adds
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         const section = create_basic_elem(
             {
@@ -80,7 +85,13 @@ export class Section extends Common_Adds
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_heading(args: {heading_choice: Heading_Choice, text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_heading(
+        args: {
+            heading_choice: Heading_Choice,
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         const heading = create_text_elem(
             {
@@ -127,7 +138,15 @@ export class Section extends Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_images(args: {avif_srcset: string[], webp_srcset?: string[], src: string[], alts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_images(
+        args: {
+            avif_srcset: string[],
+            webp_srcset?: string[],
+            src: string[],
+            alts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const images = [];
 
@@ -195,7 +214,13 @@ export class Section extends Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_select(args: {descriptor: string, texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_select(
+        args: {
+            descriptor: string,
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const select = new Select(
             {
@@ -256,7 +281,12 @@ export class Details
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         this.details_elem = create_basic_elem(
             {
@@ -285,7 +315,12 @@ export class Details
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_summary(args: {text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_summary(
+        args: {
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         if (this.summary_elem)
         {
@@ -325,7 +360,12 @@ export class Details
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_paragraph(args: {text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_paragraph(
+        args: {
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         if (this.p_elem)
         {
@@ -376,7 +416,12 @@ export class Select
      * @param {string} args.descriptor
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, descriptor: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            descriptor: string,
+            classes?: (string | undefined)[]
+        })
     {
         this.#label = document.createElement(
             "label"
@@ -439,7 +484,12 @@ export class Select
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_options(args: {texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_options(
+        args: {
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const options = [];
 
@@ -492,7 +542,14 @@ export class Form
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, action: string, method: string, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            action: string,
+            method: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         this.form_elem = document.createElement(
             "form"
@@ -537,7 +594,19 @@ export class Form
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_inputs(args: {types: Input_Type_Choice[], required: boolean[], descriptors: string[], min_lengths?: (number | undefined)[], max_lengths?: (number | undefined)[], placeholders?: (string | undefined)[], auto_complete?: (AutoFill | undefined)[], auto_correct?: (boolean | undefined)[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_inputs(
+        args: {
+            types: Input_Type_Choice[],
+            required: boolean[],
+            descriptors: string[],
+            min_lengths?: (number | undefined)[],
+            max_lengths?: (number | undefined)[],
+            placeholders?: (string | undefined)[],
+            auto_complete?: (AutoFill | undefined)[],
+            auto_correct?: (boolean | undefined)[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const inputs = [];
 
@@ -663,7 +732,13 @@ export class List
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {list_choice: List_Choice, parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            list_choice: List_Choice,
+            parent?: HTMLElement,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         this.list_elem = create_basic_elem(
             {
@@ -692,7 +767,12 @@ export class List
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_LIs(args: {texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_LIs(
+        args: {
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const lists = [];
 
@@ -739,7 +819,14 @@ export class List
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_anchor(args: {li_parent?: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_anchor(
+        args: {
+            li_parent?: HTMLLIElement,
+            href: string,
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         let anchor: HTMLAnchorElement;
 
@@ -800,7 +887,14 @@ export class List
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_tab_anchor(args: {li_parent?: HTMLLIElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
+    add_tab_anchor(
+        args: {
+            li_parent?: HTMLLIElement,
+            href: string,
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         let tab_anchor: Tab_Link_Secure;
 
@@ -860,7 +954,12 @@ export class Nav extends Common_Adds
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         const nav = create_basic_elem(
             {
@@ -906,7 +1005,13 @@ export class Strong_Tags
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor(args: {parents?: HTMLElement[], texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    constructor(
+        args: {
+            parents?: HTMLElement[],
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         this.strong_elements = [];
 
