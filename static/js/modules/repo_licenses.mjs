@@ -5,7 +5,7 @@ export const current_year = new Date().getFullYear();
 export const set_get_license_name = (repo) => {
     let license_name = "";
     if (!repo["license"]) {
-        license_name = `null (Copyright ${repo["created_at"]}-${current_year} ${repo["owner"].login}. All Rights Reserved)`;
+        license_name = `No LICENSE file (Copyright ${repo["created_at"]}-${current_year} ${repo["owner"].login}. All Rights Reserved)`;
     }
     else {
         license_name = repo["license"].name;

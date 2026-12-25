@@ -7,7 +7,7 @@ export const set_get_topics = (repo: any) =>
 
     if (repo["topics"].length === 0)
     {
-        topics = "null";
+        topics = "None";
     }
     else
     {

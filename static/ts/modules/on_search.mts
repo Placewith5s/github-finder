@@ -2,6 +2,7 @@ import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, crea
 import { log_is_select_enabled } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs"
 import { set_get_topics } from "./repo_topics.mjs"
+import { set_get_language } from "./repo_primary_code.mjs"
 import { get_issues } from "./repo_open_issues.mjs"
 import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs"
@@ -272,11 +273,12 @@ export const on_search = async(args: {
             }
         );
 
+        const primary_code = set_get_language(repo);
         const repo_primary_lang = create_text_elem(
             {
                 tag_name: "p",
                 parent: repo_info.details_elem,
-                text_content: `Primary Code Language: ${repo["language"]}`,
+                text_content: `Primary Code Language: ${primary_code}`,
                 id: `${repo["name"]}-${repo_start_id}primary-lang`
             }
         );
