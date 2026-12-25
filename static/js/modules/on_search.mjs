@@ -87,20 +87,6 @@ export const on_search = async (args) => {
         log_is_select_enabled(
         //@ts-ignore
         args.optional_elements.lang_filter, identifier + "Language filter:");
-        /* ------------------------------------
-            total repo count handler
-        */
-        total_repos++;
-        if ((repo["fork"] &&
-            !args.optional_elements.show_forked.checked) ||
-            (repo["archived"] &&
-                !args.optional_elements.show_archived.checked) ||
-            (repo["is_template"] &&
-                !args.optional_elements.show_templates.checked) ||
-            (repo["mirror_url"] &&
-                !args.optional_elements.show_mirror.checked))
-            total_repos--;
-        // ------------------------------------
         let lang_matches = true;
         for (const option of args.optional_elements.lang_filter
             .selectedOptions) {
@@ -162,6 +148,7 @@ export const on_search = async (args) => {
         }) && repo["mirror_url"])
             continue;
         // ------------------------------------------
+        total_repos++;
         const repo_info = new Details({
             id: `${repo_start_id}info`,
             classes: ["spaced-top"]

@@ -139,21 +139,6 @@ export const on_search = async(args: {
             args.optional_elements.lang_filter,
             identifier + "Language filter:"
         );
-
-        /* ------------------------------------
-            total repo count handler
-        */
-        total_repos ++;
-        if ((repo["fork"] &&
-            !args.optional_elements.show_forked!.checked) ||
-            (repo["archived"] &&
-            !args.optional_elements.show_archived!.checked) ||
-            (repo["is_template"] &&
-            !args.optional_elements.show_templates!.checked) ||
-            (repo["mirror_url"] &&
-            !args.optional_elements.show_mirror!.checked))
-            total_repos --;
-        // ------------------------------------
         
         let lang_matches = true;
 
@@ -221,6 +206,8 @@ export const on_search = async(args: {
             what_log: "mirror public repositories..."
         }) && repo["mirror_url"]) continue;
         // ------------------------------------------
+
+        total_repos ++;
 
         const repo_info = new Details(
             {
