@@ -1,5 +1,5 @@
 import * as missing_helper from "./missing_helper.mjs";
-/** Meant to be used inside a loop
+/**
  *
  * Calls:
  * ```js
