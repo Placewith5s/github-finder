@@ -92,7 +92,13 @@ export class Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_list(args: {list_choice: List_Choice, texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_list(
+        args: {
+            list_choice: List_Choice,
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const chosen_list = new List(
             {
@@ -143,7 +149,12 @@ export class Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_paragraphs(args: {texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_paragraphs(
+        args: {
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const paragraphs = [];
 
@@ -189,7 +200,13 @@ export class Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_anchors(args: {hrefs: string[], texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_anchors(
+        args: {
+            hrefs: string[],
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const anchors = [];
 
@@ -239,7 +256,13 @@ export class Common_Adds
      * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
      */
-    add_tab_anchors(args: {hrefs: string[], texts: string[], IDs?: (string | undefined)[], classes?: (string | undefined)[]})
+    add_tab_anchors(
+        args: {
+            hrefs: string[],
+            texts: string[],
+            IDs?: (string | undefined)[],
+            classes?: (string | undefined)[]
+        })
     {
         const tab_anchors = [];
 

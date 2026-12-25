@@ -26,7 +26,14 @@ export class Tab_Link_Secure
      * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, href: string, text_content: string, id?: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            href: string,
+            text_content: string,
+            id?: string,
+            classes?: (string | undefined)[]
+        })
     {
         this.link_elem = document.createElement(
             "a"
@@ -81,7 +88,15 @@ export class Improved_Image
      * @param {string} args.alt
      * @param {(string | undefined)[]} [args.classes]
      */
-    constructor (args: {parent?: HTMLElement, avif_srcset: string, webp_srcset?: string, src: string, alt: string, classes?: (string | undefined)[]})
+    constructor (
+        args: {
+            parent?: HTMLElement,
+            avif_srcset: string,
+            webp_srcset?: string,
+            src: string,
+            alt: string,
+            classes?: (string | undefined)[]
+        })
     {
         check_empty_strings(
             {
