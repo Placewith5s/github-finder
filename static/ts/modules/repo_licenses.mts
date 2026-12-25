@@ -10,7 +10,7 @@ export const set_get_license_name = (repo: any) =>
 
     if (!repo["license"])
     {
-        license_name = `null (Copyright ${repo["created_at"]}-${current_year} ${repo["owner"].login}. All Rights Reserved)`;
+        license_name = `No LICENSE file (Copyright ${repo["created_at"]}-${current_year} ${repo["owner"].login}. All Rights Reserved)`;
     }
     else
     {
