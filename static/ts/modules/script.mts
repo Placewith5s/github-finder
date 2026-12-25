@@ -116,6 +116,7 @@ const main = async() =>
         search_debounce = true;
 
         toggle_all_btn.disabled = true;
+        search_btn.disabled = true;
 
         const no_cancel = await on_search(
             {
@@ -126,6 +127,7 @@ const main = async() =>
                 optional_elements: optional_elements,
                 repo_results_heading: repo_results_heading,
                 toggle_all_btn: toggle_all_btn,
+                search_btn: search_btn,
                 repo_without_readme_count: repo_without_readme_count,
                 has_dotgithub_p: has_dotgithub_p
             }
