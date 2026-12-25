@@ -20,7 +20,7 @@ export const missing = async(
 
     add_debug_msg(
         {
-            msg: "README repo URL: " + url,
+            msg: `${args.folder_or_file_name} repo URL: ${url}`,
             lvl: "info"
         }
     );
