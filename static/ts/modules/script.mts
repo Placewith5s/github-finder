@@ -3,6 +3,7 @@ import { log_elements, log_multiple_selection } from "./log.mjs";
 import { Optional_Elements } from "./interfaces.mjs"
 import { on_search } from "./on_search.mjs"
 
+import { CONFIG } from "./Better Web/variables.mjs";
 // CONFIG.debug_mode = true;
 
 
@@ -34,9 +35,10 @@ const main = async() =>
     //@ts-ignore
     const repo_without_readme_count: HTMLParagraphElement = repo_results.
     querySelector(`p#${repo_start_id}without-readme-count`);
+    
     //@ts-ignore
-    const repo_without_dotgithub_count: HTMLParagraphElement = repo_results.
-    querySelector(`p#${repo_start_id}without-dotgithub-count`);
+    const has_dotgithub_p: HTMLParagraphElement = repo_results.
+    querySelector(`p#has-dotgithub`);
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -125,7 +127,7 @@ const main = async() =>
                 repo_results_heading: repo_results_heading,
                 toggle_all_btn: toggle_all_btn,
                 repo_without_readme_count: repo_without_readme_count,
-                repo_without_dotgithub_count: repo_without_dotgithub_count
+                has_dotgithub_p: has_dotgithub_p
             }
         );
 

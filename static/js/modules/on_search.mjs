@@ -5,7 +5,7 @@ import { set_get_topics } from "./repo_topics.mjs";
 import { get_issues } from "./repo_open_issues.mjs";
 import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs";
-import * as repo_dotgithub from "./repo_dotgithub.mjs";
+import * as has_dotgithub from "./has_dotgithub.mjs";
 const identifier = "[on search]: ";
 const api_url = "https://api.github.com/";
 const repo_start_id = "repo-";
@@ -19,19 +19,22 @@ const repo_start_id = "repo-";
  * @param {HTMLHeadingElement} args.repo_results_heading - Updates id
  * @param {HTMLButtonElement} args.toggle_all_btn - For enabling it back
  * @param {HTMLParagraphElement} args.repo_without_readme_count
- * @param {HTMLParagraphElement} args.repo_without_dotgithub_count
+ * @param {HTMLParagraphElement} args.has_dotgithub_p
  */
 export const on_search = async (args) => {
     let total_repos = 0;
     let total_repos_without_readme = 0;
-    let total_repos_without_dotgithub = 0;
     let user = "";
+    let dotgithub_repo_found = false;
+    // resets
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.repo_without_readme_count
         .textContent = `Repositories missing README: ${total_repos_without_readme}`;
-    args.repo_without_dotgithub_count
-        .textContent = `Repositories missing .github folder: ${total_repos_without_dotgithub}`;
+    args.has_dotgithub_p
+        .textContent = ".github repository:";
     args.loading_text.hidden = true;
+    args.has_dotgithub_p.hidden = true;
+    // -----------------------------------------------------------------------------
     // clear old search results
     const old_elements = args.repo_results
         .querySelectorAll("details");
@@ -258,25 +261,25 @@ export const on_search = async (args) => {
         });
         repo_has_readme_checkbox.checked = !is_readme_missing;
         repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
-        const is_dotgithub_missing = await repo_dotgithub
-            .missing({
-            user: user,
-            repo_name: repo["name"],
-            default_branch: repo["default_branch"]
-        });
-        if (is_readme_missing) {
+        if (is_readme_missing)
             total_repos_without_readme++;
+        dot_github: {
+            dotgithub_repo_found = await has_dotgithub
+                .missing(repo);
+            args.has_dotgithub_p
+                .textContent = `.github repository: ${dotgithub_repo_found}`;
+            args.has_dotgithub_p.hidden = false;
+            if (dotgithub_repo_found) {
+                break dot_github;
+            }
+            ;
         }
         ;
-        if (is_dotgithub_missing)
-            total_repos_without_dotgithub++;
     }
     ;
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.repo_without_readme_count
         .textContent = `Repositories missing README: ${total_repos_without_readme}`;
-    args.repo_without_dotgithub_count
-        .textContent = `Repositories missing .github folder: ${total_repos_without_dotgithub}`;
     args.loading_text.hidden = true;
     args.toggle_all_btn.disabled = false;
     args.repo_results.append(CONFIG.fragment);
