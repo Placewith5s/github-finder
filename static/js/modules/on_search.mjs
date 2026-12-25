@@ -249,7 +249,7 @@ export const on_search = async (args) => {
         });
         repo_has_readme_checkbox.type = "checkbox";
         repo_has_readme_checkbox.disabled = true;
-        args.loading_text.textContent = `Attempting to get README for ${repo["name"]}...`;
+        args.loading_text.textContent = `Attempting to get details for ${repo["name"]}...`;
         const is_readme_missing = await repo_readme
             .missing({
             user: user,
