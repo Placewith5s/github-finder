@@ -2,12 +2,12 @@ import * as missing_helper from "./missing_helper.mjs"
 
 
 /**
- * 
+ *
  * Calls:
  * ```js
  * missing_helper.missing()
  * ```
- * 
+ *
  * @param {string} args.user
  * @param {string} args.default_branch
  */

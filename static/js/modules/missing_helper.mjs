@@ -1,5 +1,5 @@
 import { add_debug_msg } from "./Better Web/better_web.mjs";
-/** Meant to be used inside a loop
+/**
  * @param {string} args.user
  * @param {string} args.repo_name
  * @param {string} args.default_branch
