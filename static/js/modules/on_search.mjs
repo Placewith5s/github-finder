@@ -61,13 +61,27 @@ export const on_search = async (args) => {
         msg: `Per page: ${args.optional_elements.per_page.value}`,
         lvl: "info"
     });
-    const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`);
-    if (!res.ok) {
-        alert(`Invalid response! Please try again later! Error code: ${res.status}`);
-        return false;
+    let data;
+    try {
+        const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`, { signal: AbortSignal.timeout(10000) });
+        if (!res.ok) {
+            alert(`Invalid response! Please try again later! Error code: ${res.status}`);
+            return false;
+        }
+        ;
+        data = await res.json();
+    }
+    catch (err) {
+        //@ts-ignore
+        if (err.name === "TimeoutError") {
+            throw new Error(`${identifier}Timeout response: ${err}`);
+        }
+        else {
+            throw new Error(`Cannot get repositories! URL ${api_url} for user ${user}: ${err}`);
+        }
+        ;
     }
     ;
-    const data = await res.json();
     const new_heading_text = "Repository Results For " + user;
     const accessible_heading_id = new_heading_text
         .toLowerCase()

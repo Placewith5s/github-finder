@@ -28,7 +28,8 @@ export const missing = async(
     try
     {
         const res: Response = await fetch(
-            url
+            url,
+            {signal: AbortSignal.timeout(10000)}
         );
 
         if (!res.ok)
@@ -40,8 +41,18 @@ export const missing = async(
     }
     catch (err)
     {
-        throw new Error(
-            `Cannot get ${args.folder_or_file_name}: ${err}`
-        );
+        //@ts-ignore
+        if (err.name === "TimeoutError")
+        {
+            throw new Error(
+                `Timeout response! URL ${url}: ${err}`
+            );
+        }
+        else
+        {
+            throw new Error(
+                `Cannot get ${args.folder_or_file_name}: ${err}`
+            );
+        };
     };
 };
