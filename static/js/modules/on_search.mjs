@@ -26,8 +26,6 @@ const repo_start_id = "repo-";
 export const on_search = async (args) => {
     let total_repos = 0;
     let total_repos_without_readme = 0;
-    let user = "";
-    let dotgithub_repo_found = false;
     // resets
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.repo_without_readme_count
@@ -54,7 +52,7 @@ export const on_search = async (args) => {
     // --------------------------------------------------------------
     if (args.finder.value.trim() === "")
         return;
-    user = args.finder.value;
+    const user = args.finder.value;
     add_debug_msg({
         msg: `${identifier}User searched: ${user}`,
         lvl: "info"
@@ -254,7 +252,7 @@ export const on_search = async (args) => {
         if (is_readme_missing)
             total_repos_without_readme++;
         dot_github: {
-            dotgithub_repo_found = !await has_dotgithub
+            const dotgithub_repo_found = !await has_dotgithub
                 .missing({
                 user: user,
                 default_branch: repo["default_branch"]
