@@ -263,8 +263,12 @@ export const on_search = async (args) => {
         });
         repo_has_readme_checkbox.checked = !is_readme_missing;
         repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
-        if (is_readme_missing)
+        if (is_readme_missing) {
             total_repos_without_readme++;
+            repo_info.summary_elem
+                .textContent += " [NO README.md]";
+        }
+        ;
         dot_github: {
             const dotgithub_repo_found = !await has_dotgithub
                 .missing({
