@@ -4,8 +4,7 @@
     }
 }
 section p#repo-count,
-section p#repo-without-readme-count,
-section p#has-dotgithub {
+section p#repo-without-readme-count {
     text-align: center
 }
 .loading {

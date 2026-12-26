@@ -35,10 +35,6 @@ const main = async() =>
     //@ts-ignore
     const repo_without_readme_count: HTMLParagraphElement = repo_results.
     querySelector(`p#${repo_start_id}without-readme-count`);
-    
-    //@ts-ignore
-    const has_dotgithub_p: HTMLParagraphElement = repo_results.
-    querySelector(`p#has-dotgithub`);
 
     const finder: HTMLInputElement | null = main_elem.
     querySelector("input#finder");
@@ -127,8 +123,7 @@ const main = async() =>
                 toggle_all_btn: toggle_all_btn,
                 //@ts-expect-error
                 search_btn: search_btn,
-                repo_without_readme_count: repo_without_readme_count,
-                has_dotgithub_p: has_dotgithub_p
+                repo_without_readme_count: repo_without_readme_count
             }
         );
 
