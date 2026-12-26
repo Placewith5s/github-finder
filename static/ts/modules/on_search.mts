@@ -6,7 +6,6 @@ import { set_get_language } from "./repo_primary_code.mjs"
 import { get_issues } from "./repo_open_issues.mjs"
 import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs"
-import * as has_dotgithub from "./has_dotgithub.mjs"
 import { Optional_Elements } from "./declarations/interfaces.mjs"
 
 const identifier: string = "[on search]: ";
@@ -25,7 +24,6 @@ const repo_start_id: string = "repo-";
  * @param {HTMLButtonElement} args.toggle_all_btn - For enabling it back
  * @param {HTMLButtonElement} args.search_btn - For enabling it back
  * @param {HTMLParagraphElement} args.repo_without_readme_count
- * @param {HTMLParagraphElement} args.has_dotgithub_p
  */
 export const on_search = async(args: {
     repo_count: HTMLParagraphElement,
@@ -36,8 +34,7 @@ export const on_search = async(args: {
     repo_results_heading: HTMLHeadingElement,
     toggle_all_btn: HTMLButtonElement,
     search_btn: HTMLButtonElement,
-    repo_without_readme_count: HTMLParagraphElement,
-    has_dotgithub_p: HTMLParagraphElement
+    repo_without_readme_count: HTMLParagraphElement
 }) =>
 {
     let total_repos = 0;
@@ -47,11 +44,8 @@ export const on_search = async(args: {
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.repo_without_readme_count
     .textContent = `Repositories missing README: ${total_repos_without_readme}`;
-    args.has_dotgithub_p
-    .textContent = ".github repository:";
 
     args.loading_text.hidden = true;
-    args.has_dotgithub_p.hidden = true;
     // -----------------------------------------------------------------------------
 
     // clear old search results
@@ -383,26 +377,6 @@ export const on_search = async(args: {
             total_repos_without_readme ++;
             repo_info.summary_elem!
             .textContent += " [NO README.md]";
-        };
-
-        dot_github:
-        {
-            const dotgithub_repo_found = !await has_dotgithub
-            .missing(
-                {
-                    user: user,
-                    default_branch: repo["default_branch"]
-                }
-            );
-
-            args.has_dotgithub_p
-            .textContent = `.github repository: ${dotgithub_repo_found}`;
-            args.has_dotgithub_p.hidden = false;
-
-            if (dotgithub_repo_found)
-            {
-                break dot_github;
-            };
         };
     };
     
