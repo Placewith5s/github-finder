@@ -4,7 +4,7 @@ import { Optional_Elements } from "./declarations/interfaces.mjs"
 import { on_search } from "./on_search.mjs"
 
 import { CONFIG } from "./Better Web/variables.mjs";
-CONFIG.debug_mode = true;
+// CONFIG.debug_mode = true;
 
 
 const main = async() =>
