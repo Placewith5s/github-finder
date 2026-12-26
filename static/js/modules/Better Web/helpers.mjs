@@ -4,15 +4,20 @@ import { CONFIG } from "./variables.mjs";
  * @since v2.3.0-alpha
  * @param {Object} args
  * @param {string} args.msg
- * @param {"info" | "log"} [args.lvl]
+ * @param {"assert" | "info" | "log"} [args.lvl]
+ * @param {boolean} args.condition
  */
 export const add_debug_msg = (args) => {
     if (CONFIG.debug_mode) {
-        if (args.lvl === "log") {
-            console.log(args.msg);
-        }
-        else {
-            console.info(args.msg);
+        switch (args.lvl) {
+            case "assert":
+                console.assert(args.condition);
+            case "info":
+                console.info(args.msg);
+            case "log":
+                console.log(args.msg);
+            default:
+                console.info(args.msg);
         }
         ;
     }
@@ -304,6 +309,7 @@ export const delete_elem = (elem) => {
     });
 };
 /**
+ * @since v9.4.0-alpha
  * @param {HTMLSelectElement} select_elem
  */
 export const multiple_selection_loop = (select_elem, func_call) => {

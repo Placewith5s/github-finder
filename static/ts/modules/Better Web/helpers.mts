@@ -17,19 +17,28 @@ type Text_Elem_Choice = "a" | "button" | "li" | "p" | "span" | "li" | "strong" |
  * @since v2.3.0-alpha
  * @param {Object} args
  * @param {string} args.msg
- * @param {"info" | "log"} [args.lvl]
+ * @param {"assert" | "info" | "log"} [args.lvl]
+ * @param {boolean} args.condition
  */
-export const add_debug_msg = (args: {msg: string, lvl?: "info" | "log"}) =>
+export const add_debug_msg = (
+    args: {
+        msg: string,
+        lvl?: "assert" | "info" | "log",
+        condition?: boolean
+    }) =>
 {
     if (CONFIG.debug_mode)
     {
-        if (args.lvl === "log")
+        switch (args.lvl)
         {
-            console.log(args.msg);
-        }
-        else
-        {
-            console.info(args.msg);
+            case "assert":
+                console.assert(args.condition);
+            case "info":
+                console.info(args.msg);
+            case "log":
+                console.log(args.msg);
+            default:
+                console.info(args.msg);
         };
     };
 };
@@ -491,6 +500,7 @@ export const delete_elem = (elem: HTMLElement) =>
 
 
 /**
+ * @since v9.4.0-alpha
  * @param {HTMLSelectElement} select_elem
  */
 export const multiple_selection_loop = (
