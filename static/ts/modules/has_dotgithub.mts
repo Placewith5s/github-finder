@@ -18,7 +18,7 @@ export const missing = async(
     }
 ) =>
 {
-    return missing_helper.missing(
+    return await missing_helper.missing(
         {
             user: args.user,
             repo_name: ".github",

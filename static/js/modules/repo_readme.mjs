@@ -11,7 +11,7 @@ import * as missing_helper from "./missing_helper.mjs";
  * @param {string} args.default_branch
  */
 export const missing = async (args) => {
-    return missing_helper.missing({
+    return await missing_helper.missing({
         user: args.user,
         repo_name: args.repo_name,
         default_branch: args.default_branch,
