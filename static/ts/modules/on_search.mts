@@ -42,8 +42,6 @@ export const on_search = async(args: {
 {
     let total_repos = 0;
     let total_repos_without_readme = 0;
-    let user: string = "";
-    let dotgithub_repo_found = false;
 
     // resets
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
@@ -77,11 +75,11 @@ export const on_search = async(args: {
         };
     };
     // --------------------------------------------------------------
-
+    
     if (args.finder.value.trim() === "")
         return;
 
-    user = args.finder.value;
+    const user: string = args.finder.value;
 
     add_debug_msg(
         {
@@ -363,7 +361,7 @@ export const on_search = async(args: {
 
         dot_github:
         {
-            dotgithub_repo_found = !await has_dotgithub
+            const dotgithub_repo_found = !await has_dotgithub
             .missing(
                 {
                     user: user,
