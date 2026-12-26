@@ -11,13 +11,29 @@ export const add_debug_msg = (args) => {
     if (CONFIG.debug_mode) {
         switch (args.lvl) {
             case "assert":
-                console.assert(args.condition);
+                {
+                    console.assert(args.condition);
+                    break;
+                }
+                ;
             case "info":
-                console.info(args.msg);
+                {
+                    console.info(args.msg);
+                    break;
+                }
+                ;
             case "log":
-                console.log(args.msg);
+                {
+                    console.log(args.msg);
+                    break;
+                }
+                ;
             default:
-                console.info(args.msg);
+                {
+                    console.info(args.msg);
+                    break;
+                }
+                ;
         }
         ;
     }

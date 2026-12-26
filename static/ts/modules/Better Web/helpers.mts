@@ -32,13 +32,25 @@ export const add_debug_msg = (
         switch (args.lvl)
         {
             case "assert":
+            {
                 console.assert(args.condition);
+                break;
+            };
             case "info":
+            {    
                 console.info(args.msg);
+                break;
+            };
             case "log":
+            {    
                 console.log(args.msg);
+                break;
+            };
             default:
+            {    
                 console.info(args.msg);
+                break;
+            };
         };
     };
 };

@@ -4,7 +4,7 @@ import { Optional_Elements } from "./declarations/interfaces.mjs"
 import { on_search } from "./on_search.mjs"
 
 import { CONFIG } from "./Better Web/variables.mjs";
-// CONFIG.debug_mode = true;
+CONFIG.debug_mode = true;
 
 
 const main = async() =>
@@ -45,18 +45,13 @@ const main = async() =>
     const search_btn: HTMLButtonElement | null = main_elem.
     querySelector("button#search-btn");
 
-    if (!finder ||
-        !search_btn)
-    {
-        throw new Error(
-            identifier + "Invalid finder or search button!"
-        );
-    };
-
     add_debug_msg(
         {
-            msg: identifier + "Loaded finder and search elements",
-            lvl: "info"
+            msg: identifier + "Cannot load: finder and search elements",
+            lvl: "assert",
+            condition: (
+                finder !== null && search_btn !== null
+            )
         }
     );
 
@@ -110,12 +105,14 @@ const main = async() =>
         }, 300);
     });
 
+    //@ts-expect-error
     search_btn.addEventListener("click", async() => {
         if (search_debounce) return;
 
         search_debounce = true;
 
         toggle_all_btn.disabled = true;
+        //@ts-expect-error
         search_btn.disabled = true;
 
         const no_cancel = await on_search(
@@ -123,10 +120,12 @@ const main = async() =>
                 repo_count: repo_count,
                 loading_text: loading_text,
                 repo_results: repo_results,
+                //@ts-expect-error
                 finder: finder,
                 optional_elements: optional_elements,
                 repo_results_heading: repo_results_heading,
                 toggle_all_btn: toggle_all_btn,
+                //@ts-expect-error
                 search_btn: search_btn,
                 repo_without_readme_count: repo_without_readme_count,
                 has_dotgithub_p: has_dotgithub_p
