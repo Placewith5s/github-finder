@@ -1,6 +1,6 @@
 import { add_debug_msg } from "./Better Web/helpers.mjs";
 import { log_elements, log_multiple_selection } from "./log.mjs";
-import { Optional_Elements } from "./interfaces.mjs"
+import { Optional_Elements } from "./declarations/interfaces.mjs"
 import { on_search } from "./on_search.mjs"
 
 import { CONFIG } from "./Better Web/variables.mjs";
