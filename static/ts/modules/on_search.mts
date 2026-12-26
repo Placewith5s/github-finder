@@ -7,7 +7,7 @@ import { get_issues } from "./repo_open_issues.mjs"
 import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs"
 import * as has_dotgithub from "./has_dotgithub.mjs"
-import { Optional_Elements } from "./interfaces.mjs"
+import { Optional_Elements } from "./declarations/interfaces.mjs"
 
 const identifier: string = "[on search]: ";
 const api_url: string = "https://api.github.com/";
