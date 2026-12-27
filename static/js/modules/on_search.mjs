@@ -63,6 +63,15 @@ export const on_search = async (args) => {
         lvl: "info"
     });
     let data;
+    const handle_response_err = () => {
+        const err_text = "error";
+        args.repo_results.setAttribute("aria-labelledby", err_text);
+        args.repo_results_heading
+            .textContent = err_text.toUpperCase();
+        args.repo_results_heading.id = err_text;
+        args.toggle_all_btn.disabled = false;
+        args.search_btn.disabled = false;
+    };
     try {
         const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`, { signal: AbortSignal.timeout(10000) });
         if (!res.ok) {
@@ -75,9 +84,11 @@ export const on_search = async (args) => {
     catch (err) {
         //@ts-ignore
         if (err.name === "TimeoutError") {
+            handle_response_err();
             throw new Error(`${identifier}Timeout response: ${err}`);
         }
         else {
+            handle_response_err();
             throw new Error(`Cannot get repositories! URL ${api_url} for user ${user}: ${err}`);
         }
         ;
@@ -246,11 +257,7 @@ export const on_search = async (args) => {
             default_branch: repo["default_branch"]
         });
         if (typeof is_readme_missing === "string") {
-            const err_text = "error";
-            args.repo_results.setAttribute("aria-labelledby", err_text);
-            args.repo_results_heading
-                .textContent = err_text.toUpperCase();
-            args.repo_results_heading.id = err_text;
+            handle_response_err();
             throw new Error(is_readme_missing);
         }
         ;
