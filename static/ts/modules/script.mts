@@ -120,8 +120,6 @@ const main = async() =>
                 }
             );
 
-            toggle_all_btn.disabled = true;
-
             const no_cancel = await on_search(
                 {
                     repo_count: repo_count,
@@ -155,8 +153,6 @@ const main = async() =>
         if (search_debounce) return;
 
         search_debounce = true;
-
-        toggle_all_btn.disabled = true;
 
         const no_cancel = await on_search(
             {
