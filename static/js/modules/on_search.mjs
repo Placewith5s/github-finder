@@ -76,6 +76,7 @@ export const on_search = async (args) => {
         const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`, { signal: AbortSignal.timeout(10000) });
         if (!res.ok) {
             alert(`Invalid response! Please try again later! Error code: ${res.status}`);
+            handle_response_err();
             return false;
         }
         ;

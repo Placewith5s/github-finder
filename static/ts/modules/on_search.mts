@@ -124,6 +124,7 @@ export const on_search = async(args: {
             alert(
                 `Invalid response! Please try again later! Error code: ${res.status}`
             );
+            handle_response_err();
             return false;
         };
 
