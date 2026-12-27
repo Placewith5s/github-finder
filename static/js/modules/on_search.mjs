@@ -1,4 +1,4 @@
-import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs";
+import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure } from "./Better Web/better_web.mjs";
 import { log_is_select_enabled } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
@@ -237,18 +237,6 @@ export const on_search = async (args) => {
             parent: repo_info.details_elem,
             text_content: `Issues left: ${get_issues(repo)}`
         });
-        const repo_has_readme_label = create_text_elem({
-            tag_name: "label",
-            parent: repo_info.details_elem,
-            text_content: "Has README: "
-        });
-        const repo_has_readme_checkbox = create_basic_elem({
-            tag_name: "input",
-            parent: repo_info.details_elem,
-            id: `${repo["name"]}-${repo_start_id}has-readme`
-        });
-        repo_has_readme_checkbox.type = "checkbox";
-        repo_has_readme_checkbox.disabled = true;
         args.loading_text.textContent = `Attempting to get details for ${repo["name"]}...`;
         const is_readme_missing = await repo_readme
             .missing({
@@ -256,12 +244,22 @@ export const on_search = async (args) => {
             repo_name: repo["name"],
             default_branch: repo["default_branch"]
         });
-        repo_has_readme_checkbox.checked = !is_readme_missing;
-        repo_has_readme_label.htmlFor = repo_has_readme_checkbox.id;
         if (is_readme_missing) {
             total_repos_without_readme++;
             repo_info.summary_elem
                 .textContent += " [NO README.md]";
+            const repo_add_readme_url_holder = create_text_elem({
+                tag_name: "p",
+                parent: repo_info.details_elem,
+                text_content: "New README.md shortcut: ",
+                id: `${repo["name"]}-add-readme`
+            });
+            const utm_source = "github-finder";
+            const repo_add_readme_url = new Tab_Link_Secure({
+                parent: repo_add_readme_url_holder,
+                href: `https://github.com/${user}/${repo["name"]}/new/${repo["default_branch"]}?filename=README.md&utm_source=${utm_source}`,
+                text_content: "New README.md"
+            });
         }
         ;
     }
