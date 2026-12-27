@@ -22,15 +22,12 @@ export const missing = async (args) => {
     catch (err) {
         //@ts-ignore
         if (err.name === "TimeoutError") {
-            throw new Error(`Timeout response! URL ${url}: ${err}`);
+            return (`Timeout response! URL ${url}: ${err}`);
         }
         else {
-            throw new Error(`Cannot get ${args.folder_or_file_name}: ${err}`);
+            return (`Cannot get ${args.folder_or_file_name}: ${err}`);
         }
         ;
-    }
-    finally {
-        return;
     }
     ;
 };
