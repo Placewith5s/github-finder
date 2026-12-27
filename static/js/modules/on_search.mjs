@@ -221,17 +221,6 @@ export const on_search = async (args) => {
             parent: repo_info.details_elem,
             text_content: `Default Branch: ${repo["default_branch"]}`
         });
-        const repo_url_holder = create_text_elem({
-            tag_name: "p",
-            parent: repo_info.details_elem,
-            text_content: "Link: ",
-            id: `${repo["name"]}-${repo_start_id}url`
-        });
-        const repo_url = new Tab_Link_Secure({
-            parent: repo_url_holder,
-            href: repo["html_url"],
-            text_content: repo["html_url"]
-        });
         const repo_issues_left = create_text_elem({
             tag_name: "p",
             parent: repo_info.details_elem,
@@ -262,6 +251,17 @@ export const on_search = async (args) => {
             });
         }
         ;
+        const repo_url_holder = create_text_elem({
+            tag_name: "p",
+            parent: repo_info.details_elem,
+            text_content: "Link: ",
+            id: `${repo["name"]}-${repo_start_id}url`
+        });
+        const repo_url = new Tab_Link_Secure({
+            parent: repo_url_holder,
+            href: repo["html_url"],
+            text_content: repo["html_url"]
+        });
     }
     ;
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
