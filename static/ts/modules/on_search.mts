@@ -99,6 +99,19 @@ export const on_search = async(args: {
 
     let data;
 
+    const handle_response_err = () =>
+    {
+        const err_text: string = "error";
+        args.repo_results.setAttribute(
+            "aria-labelledby", err_text
+        );
+        args.repo_results_heading
+        .textContent = err_text.toUpperCase();
+        args.repo_results_heading.id = err_text;
+        args.toggle_all_btn.disabled = false;
+        args.search_btn.disabled = false;
+    };
+
     try
     {
         const res: Response = await fetch(
@@ -121,12 +134,14 @@ export const on_search = async(args: {
         //@ts-ignore
         if (err.name === "TimeoutError")
         {
+            handle_response_err();
             throw new Error(
                 `${identifier}Timeout response: ${err}`
             );
         }
         else
         {
+            handle_response_err();
             throw new Error(
                 `Cannot get repositories! URL ${api_url} for user ${user}: ${err}`
             );
@@ -354,13 +369,7 @@ export const on_search = async(args: {
 
         if (typeof is_readme_missing === "string")
         {
-            const err_text: string = "error";
-            args.repo_results.setAttribute(
-                "aria-labelledby", err_text
-            );
-            args.repo_results_heading
-            .textContent = err_text.toUpperCase();
-            args.repo_results_heading.id = err_text;
+            handle_response_err();
             throw new Error(is_readme_missing);
         };
 
