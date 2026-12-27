@@ -1,8 +1,7 @@
 import { add_debug_msg } from "./Better Web/helpers.mjs";
 import { log_elements, log_multiple_selection } from "./log.mjs";
 import { on_search } from "./on_search.mjs";
-import { CONFIG } from "./Better Web/variables.mjs";
-CONFIG.debug_mode = true;
+// CONFIG.debug_mode = true;
 const main = async () => {
     const identifier = "[main]: ";
     const repo_start_id = "repo-";
