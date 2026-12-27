@@ -28,7 +28,7 @@ export const on_search = async (args) => {
     // resets
     args.user_avatar_icon.src = "";
     args.user_avatar_icon.alt = "Showing user's avatar";
-    args.repo_count.textContent = `Total repositories: ${total_repos}`;
+    args.repo_count.textContent = `Repository count: ${total_repos}`;
     args.repo_without_readme_count
         .textContent = `Repositories missing README: ${total_repos_without_readme}`;
     args.loading_text.hidden = true;
@@ -284,7 +284,7 @@ export const on_search = async (args) => {
         });
     }
     ;
-    args.repo_count.textContent = `Total repositories: ${total_repos}`;
+    args.repo_count.textContent = `Repository count: ${total_repos}`;
     args.repo_without_readme_count
         .textContent = `Repositories missing README: ${total_repos_without_readme}`;
     args.loading_text.hidden = true;
