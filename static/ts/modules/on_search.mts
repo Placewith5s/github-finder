@@ -351,7 +351,7 @@ export const on_search = async(args: {
             }
         );
 
-        if (typeof is_readme_missing === "undefined")
+        if (typeof is_readme_missing === "string")
         {
             const err_text: string = "error";
             args.repo_results.setAttribute(
@@ -360,7 +360,7 @@ export const on_search = async(args: {
             args.repo_results_heading
             .textContent = err_text.toUpperCase();
             args.repo_results_heading.id = err_text;
-            return;
+            throw new Error(is_readme_missing);
         };
 
         if (is_readme_missing)
