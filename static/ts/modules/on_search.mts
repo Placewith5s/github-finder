@@ -351,6 +351,18 @@ export const on_search = async(args: {
             }
         );
 
+        if (typeof is_readme_missing === "undefined")
+        {
+            const err_text: string = "error";
+            args.repo_results.setAttribute(
+                "aria-labelledby", err_text
+            );
+            args.repo_results_heading
+            .textContent = err_text.toUpperCase();
+            args.repo_results_heading.id = err_text;
+            return;
+        };
+
         if (is_readme_missing)
         {
             total_repos_without_readme ++;

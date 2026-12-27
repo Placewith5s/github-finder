@@ -54,5 +54,9 @@ export const missing = async(
                 `Cannot get ${args.folder_or_file_name}: ${err}`
             );
         };
+    }
+    finally
+    {
+        return;
     };
 };
