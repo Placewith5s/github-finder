@@ -4,7 +4,7 @@ import { Optional_Elements } from "./declarations/interfaces.mjs"
 import { on_search } from "./on_search.mjs"
 
 import { CONFIG } from "./Better Web/variables.mjs";
-// CONFIG.debug_mode = true;
+CONFIG.debug_mode = true;
 
 
 const main = async() =>
@@ -81,6 +81,7 @@ const main = async() =>
 
     let toggled = false;
     let toggle_all_debounce = false;
+    let search_enter_debounce = false;
     let search_debounce = false;
 
     toggle_all_btn.addEventListener("click", () => {
@@ -104,6 +105,51 @@ const main = async() =>
         }, 300);
     });
 
+    document.addEventListener("keypress", async(e) =>
+    {
+        if (e.key === "Enter")
+        {
+            if (search_enter_debounce) return;
+
+            search_enter_debounce = true;
+
+            add_debug_msg(
+                {
+                    msg: "ENTER pressed",
+                    lvl: "log"
+                }
+            );
+
+            toggle_all_btn.disabled = true;
+
+            const no_cancel = await on_search(
+                {
+                    repo_count: repo_count,
+                    loading_text: loading_text,
+                    repo_results: repo_results,
+                    //@ts-expect-error
+                    finder: finder,
+                    optional_elements: optional_elements,
+                    repo_results_heading: repo_results_heading,
+                    toggle_all_btn: toggle_all_btn,
+                    //@ts-expect-error
+                    search_btn: search_btn,
+                    repo_without_readme_count: repo_without_readme_count,
+                    user_avatar_icon: user_avatar_icon
+                }
+            );
+
+            if (no_cancel === false)
+            {
+                search_enter_debounce = false;
+            };
+
+            setTimeout(() =>
+            {
+                search_enter_debounce = false;
+            }, 300);
+        };
+    });
     //@ts-expect-error
     search_btn.addEventListener("click", async() => {
         if (search_debounce) return;
