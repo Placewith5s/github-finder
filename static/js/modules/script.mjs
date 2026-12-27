@@ -21,6 +21,9 @@ const main = async () => {
     const repo_results_heading = repo_results
         .querySelector("h2");
     //@ts-ignore
+    const user_avatar_icon = repo_results.
+        querySelector(`img#user-avatar`);
+    //@ts-ignore
     const repo_count = repo_results.
         querySelector(`p#${repo_start_id}count`);
     //@ts-ignore
@@ -88,7 +91,8 @@ const main = async () => {
             toggle_all_btn: toggle_all_btn,
             //@ts-expect-error
             search_btn: search_btn,
-            repo_without_readme_count: repo_without_readme_count
+            repo_without_readme_count: repo_without_readme_count,
+            user_avatar_icon: user_avatar_icon
         });
         if (no_cancel === false) {
             search_debounce = false;

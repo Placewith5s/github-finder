@@ -24,6 +24,7 @@ const repo_start_id: string = "repo-";
  * @param {HTMLButtonElement} args.toggle_all_btn - For enabling it back
  * @param {HTMLButtonElement} args.search_btn - Disabled property handling
  * @param {HTMLParagraphElement} args.repo_without_readme_count
+ * @param {HTMLImageElement} args.user_avatar_icon
  */
 export const on_search = async(args: {
     repo_count: HTMLParagraphElement,
@@ -34,18 +35,23 @@ export const on_search = async(args: {
     repo_results_heading: HTMLHeadingElement,
     toggle_all_btn: HTMLButtonElement,
     search_btn: HTMLButtonElement,
-    repo_without_readme_count: HTMLParagraphElement
+    repo_without_readme_count: HTMLParagraphElement,
+    user_avatar_icon: HTMLImageElement
 }) =>
 {
     let total_repos = 0;
     let total_repos_without_readme = 0;
 
     // resets
+    args.user_avatar_icon.src = "";
+    args.user_avatar_icon.alt = "Showing user's avatar";
+    
     args.repo_count.textContent = `Total repositories: ${total_repos}`;
     args.repo_without_readme_count
     .textContent = `Repositories missing README: ${total_repos_without_readme}`;
 
     args.loading_text.hidden = true;
+    args.user_avatar_icon.hidden = true;
     // -----------------------------------------------------------------------------
 
     // clear old search results
@@ -143,6 +149,13 @@ export const on_search = async(args: {
 
     repo_loop: for (const repo of data)
     {
+        // set once
+        if (args.user_avatar_icon.src !== `${repo["owner"].avatar_url}`)
+        {
+            args.user_avatar_icon.src = `${repo["owner"].avatar_url}`;
+            args.user_avatar_icon.alt = `Showing ${user}'s avatar`;
+        };
+
         args.loading_text.textContent = `Getting ${repo["name"]} details...`;
 
         add_debug_msg(
@@ -386,6 +399,8 @@ export const on_search = async(args: {
     .textContent = `Repositories missing README: ${total_repos_without_readme}`;
 
     args.loading_text.hidden = true;
+    args.user_avatar_icon.hidden = false;
+
     args.toggle_all_btn.disabled = false;
     args.search_btn.disabled = false;
 
