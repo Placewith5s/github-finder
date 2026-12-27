@@ -108,8 +108,6 @@ const main = async() =>
         search_debounce = true;
 
         toggle_all_btn.disabled = true;
-        //@ts-expect-error
-        search_btn.disabled = true;
 
         const no_cancel = await on_search(
             {
