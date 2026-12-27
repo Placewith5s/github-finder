@@ -244,6 +244,15 @@ export const on_search = async (args) => {
             repo_name: repo["name"],
             default_branch: repo["default_branch"]
         });
+        if (typeof is_readme_missing === "undefined") {
+            const err_text = "error";
+            args.repo_results.setAttribute("aria-labelledby", err_text);
+            args.repo_results_heading
+                .textContent = err_text.toUpperCase();
+            args.repo_results_heading.id = err_text;
+            return;
+        }
+        ;
         if (is_readme_missing) {
             total_repos_without_readme++;
             repo_info.summary_elem
