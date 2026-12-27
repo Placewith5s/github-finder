@@ -18,3 +18,14 @@ section p#repo-without-readme-count {
         opacity: 0.3
     }
 }
+img {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    font-style: italic;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+    max-width: 100%;
+    object-fit: cover;
+    vertical-align: middle
+}
+section#repo-results img {width: 10%}
