@@ -17,7 +17,7 @@ const repo_start_id = "repo-";
  * @param {HTMLInputElement} args.finder - Returns if empty after trim
  * @param {Optional_Elements} args.optional_elements
  * @param {HTMLHeadingElement} args.repo_results_heading - Updates id
- * @param {HTMLButtonElement} args.toggle_all_btn - For enabling it back
+ * @param {HTMLButtonElement} args.toggle_all_btn - Disabled property handling
  * @param {HTMLButtonElement} args.search_btn - Disabled property handling
  * @param {HTMLParagraphElement} args.repo_without_readme_count
  * @param {HTMLImageElement} args.user_avatar_icon
@@ -52,6 +52,7 @@ export const on_search = async (args) => {
     if (args.finder.value.trim() === "")
         return;
     args.search_btn.disabled = true;
+    args.toggle_all_btn.disabled = true;
     const user = args.finder.value;
     add_debug_msg({
         msg: `${identifier}User searched: ${user}`,
