@@ -103,7 +103,8 @@ export const on_search = async(args: {
     );
     add_debug_msg(
         {
-            msg: `Per page: ${args.optional_elements.per_page!.value}`,
+            //@ts-expect-error
+            msg: `Per page: ${args.optional_elements.per_page.value}`,
             lvl: "info"
         }
     );
@@ -126,7 +127,8 @@ export const on_search = async(args: {
     try
     {
         const res: Response = await fetch(
-            `${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page!.value}`,
+            //@ts-expect-error
+            `${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`,
             {signal: AbortSignal.timeout(10000)}
         );
 
@@ -198,7 +200,7 @@ export const on_search = async(args: {
         );
 
         log_is_select_enabled(
-            //@ts-ignore
+            //@ts-expect-error
             args.optional_elements.lang_filter,
             identifier + "Language filter:"
         );
@@ -245,28 +247,28 @@ export const on_search = async(args: {
         };
 
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_forked.checked,
             checked_data: repo["fork"],
             found_msg: "Public repo fork found",
             what_log: "forked public repositories..."
         }) && repo["fork"]) continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_archived.checked,
             checked_data: repo["archived"],
             found_msg: "Public repo archive found",
             what_log: "archived public repositories..."
         }) && repo["archived"]) continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_templates.checked,
             checked_data: repo["is_template"],
             found_msg: "Public repo template found",
             what_log: "template public repositories..."
         }) && repo["is_template"]) continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_mirror.checked,
             checked_data: repo["mirror_url"],
             found_msg: "Public repo mirror found",

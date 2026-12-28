@@ -61,6 +61,7 @@ export const on_search = async (args) => {
         lvl: "info"
     });
     add_debug_msg({
+        //@ts-expect-error
         msg: `Per page: ${args.optional_elements.per_page.value}`,
         lvl: "info"
     });
@@ -75,7 +76,9 @@ export const on_search = async (args) => {
         args.search_btn.disabled = false;
     };
     try {
-        const res = await fetch(`${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`, { signal: AbortSignal.timeout(10000) });
+        const res = await fetch(
+        //@ts-expect-error
+        `${api_url}users/${user}/repos?per_page=${args.optional_elements.per_page.value}`, { signal: AbortSignal.timeout(10000) });
         if (!res.ok) {
             alert(`Invalid response! Please try again later! Error code: ${res.status}`);
             handle_response_err();
@@ -122,7 +125,7 @@ export const on_search = async (args) => {
             msg: repo
         });
         log_is_select_enabled(
-        //@ts-ignore
+        //@ts-expect-error
         args.optional_elements.lang_filter, identifier + "Language filter:");
         let lang_matches = true;
         let lang_filter_bound_count = args.optional_elements.lang_filter
@@ -156,7 +159,7 @@ export const on_search = async (args) => {
         }
         ;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_forked.checked,
             checked_data: repo["fork"],
             found_msg: "Public repo fork found",
@@ -164,7 +167,7 @@ export const on_search = async (args) => {
         }) && repo["fork"])
             continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_archived.checked,
             checked_data: repo["archived"],
             found_msg: "Public repo archive found",
@@ -172,7 +175,7 @@ export const on_search = async (args) => {
         }) && repo["archived"])
             continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_templates.checked,
             checked_data: repo["is_template"],
             found_msg: "Public repo template found",
@@ -180,7 +183,7 @@ export const on_search = async (args) => {
         }) && repo["is_template"])
             continue;
         if (not_checked.helper({
-            //@ts-ignore
+            //@ts-expect-error
             checked: args.optional_elements.show_mirror.checked,
             checked_data: repo["mirror_url"],
             found_msg: "Public repo mirror found",

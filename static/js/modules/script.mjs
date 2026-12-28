@@ -5,28 +5,28 @@ import { on_search } from "./on_search.mjs";
 const main = async () => {
     const identifier = "[main]: ";
     const repo_start_id = "repo-";
-    //@ts-ignore
+    //@ts-expect-error
     const main_elem = document.body.
         querySelector("main");
-    //@ts-ignore
+    //@ts-expect-error
     const toggle_all_btn = main_elem.
         querySelector("button#toggle-all-btn");
-    //@ts-ignore
+    //@ts-expect-error
     const loading_text = main_elem.
         querySelector("p#loading-text");
-    //@ts-ignore
+    //@ts-expect-error
     const repo_results = main_elem.
         querySelector("section#repo-results");
-    //@ts-ignore
+    //@ts-expect-error
     const repo_results_heading = repo_results
         .querySelector("h2");
-    //@ts-ignore
+    //@ts-expect-error
     const user_avatar_icon = repo_results.
         querySelector(`img#user-avatar`);
-    //@ts-ignore
+    //@ts-expect-error
     const repo_count = repo_results.
         querySelector(`p#${repo_start_id}count`);
-    //@ts-ignore
+    //@ts-expect-error
     const repo_without_readme_count = repo_results.
         querySelector(`p#${repo_start_id}without-readme-count`);
     const finder = main_elem.
@@ -54,7 +54,7 @@ const main = async () => {
     };
     log_elements(optional_elements, identifier);
     log_multiple_selection(
-    //@ts-ignore
+    //@ts-expect-error
     optional_elements.lang_filter, identifier);
     let toggled = false;
     let toggle_all_debounce = false;
@@ -65,9 +65,13 @@ const main = async () => {
             return;
         toggle_all_debounce = true;
         toggled = !toggled;
+        //@ts-expect-error
         optional_elements.show_archived.checked = toggled;
+        //@ts-expect-error
         optional_elements.show_forked.checked = toggled;
+        //@ts-expect-error
         optional_elements.show_mirror.checked = toggled;
+        //@ts-expect-error
         optional_elements.show_templates.checked = toggled;
         toggle_all_btn
             .textContent = toggled ? "Deselect All" : "Select All";
