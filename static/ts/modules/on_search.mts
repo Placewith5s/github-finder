@@ -32,6 +32,7 @@ const repo_start_id: string = "repo-";
  * @param {HTMLButtonElement} args.search_btn - Disabled property handling
  * @param {HTMLParagraphElement} args.repo_without_readme_count
  * @param {HTMLImageElement} args.user_avatar_icon
+ * @param {HTMLParagraphElement} args.repo_without_topics_count
  */
 export const on_search = async(args: {
     repo_count: HTMLParagraphElement,
@@ -43,11 +44,13 @@ export const on_search = async(args: {
     toggle_all_btn: HTMLButtonElement,
     search_btn: HTMLButtonElement,
     repo_without_readme_count: HTMLParagraphElement,
-    user_avatar_icon: HTMLImageElement
+    user_avatar_icon: HTMLImageElement,
+    repo_without_topics_count: HTMLParagraphElement
 }) =>
 {
     let total_repos = 0;
     let total_repos_without_readme = 0;
+    let total_repos_without_topics = 0;
 
     // resets
     args.user_avatar_icon.src = "";
@@ -56,6 +59,8 @@ export const on_search = async(args: {
     args.repo_count.textContent = `Repository count: ${total_repos}`;
     args.repo_without_readme_count
     .textContent = `Repositories missing README: ${total_repos_without_readme}`;
+    args.repo_without_topics_count
+    .textContent = `Repositories missing topics: ${total_repos_without_topics}`;
 
     args.loading_text.hidden = true;
     args.user_avatar_icon.hidden = true;
@@ -332,6 +337,14 @@ export const on_search = async(args: {
         );
 
         const topics = set_get_topics(repo);
+
+        if (topics === "⚠️ None")
+        {
+            total_repos_without_topics++;
+            repo_info.summary_elem!
+            .textContent += " [NO TOPICS]";
+        };
+
         const repo_topics = create_text_elem(
             {
                 tag_name: "p",
@@ -442,6 +455,8 @@ export const on_search = async(args: {
     args.repo_count.textContent = `Repository count: ${total_repos}`;
     args.repo_without_readme_count
     .textContent = `Repositories missing README: ${total_repos_without_readme}`;
+    args.repo_without_topics_count
+    .textContent = `Repositories missing topics: ${total_repos_without_topics}`;
 
     args.loading_text.hidden = true;
     args.user_avatar_icon.hidden = false;
