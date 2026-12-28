@@ -32,6 +32,15 @@ export class Section extends Common_Adds
     section_elem;
 
     /**
+     *
+     * Uses:
+     * ```js
+     * create_basic_elem()
+     * newline_4_spaces_text()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
@@ -52,12 +61,7 @@ export class Section extends Common_Adds
                 append_after: newline_text()
             }
         );
-        super(
-            {
-                parent: args.parent,
-                chosen_elem: section
-            }
-        );
+        super(section);
         this.section_elem = section;
 
         if (args.id)
@@ -73,23 +77,26 @@ export class Section extends Common_Adds
     };
 
     /** Creates a new heading auto parented to the section
-     * 
+     *
      * Calls:
      * ```js
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
      * Common_Adds.make_accessible()
+     * add_debug_msg()
      * ```
+     *
      * @typedef {"h2" | "h3" | "h4" | "h5" | "h6"} Heading_Choice
      * @param {Object} args
      * @param {Heading_Choice} args.heading_choice
      * @param {string} args.text_content
-     * @param {string} [args.id]
      * @param {(string | undefined)[]} [args.classes]
      */
     add_heading(
         args: {
             heading_choice: Heading_Choice,
             text_content: string,
-            id?: string,
             classes?: (string | undefined)[]
         })
     {
@@ -101,9 +108,6 @@ export class Section extends Common_Adds
                 append_before: newline_8_spaces_text()
             }
         );
-
-        if (args.id)
-            heading.id = args.id;
 
         if (args.classes)
         {
@@ -128,8 +132,10 @@ export class Section extends Common_Adds
      *
      * Uses:
      * ```js
-     * new Improved_Image()
      * handle_max_bounds()
+     * new Improved_Image()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
@@ -291,6 +297,15 @@ export class Details
     p_elem: HTMLParagraphElement | undefined;
 
     /** Creates `details` parented to given parent
+     *
+     * Uses:
+     * ```js
+     * create_basic_elem()
+     * newline_4_spaces_text()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
@@ -325,6 +340,15 @@ export class Details
     };
 
     /** Creates `summary` auto parented to `details`
+     *
+     * Uses:
+     * ```js
+     * add_debug_msg()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {string} args.text_content
      * @param {string} [args.id]
@@ -370,6 +394,15 @@ export class Details
     };
 
     /** Creates a paragraph auto parented to `details`
+     *
+     * Uses:
+     * ```js
+     * add_debug_msg()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {string} args.text_content
      * @param {string} [args.id]
@@ -426,6 +459,15 @@ export class Select
     #label;
 
     /** Creates `select` parented to given parent
+     *
+     * Uses:
+     * ```js
+     * newline_4_spaces_text()
+     * create_basic_elem()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
      * @param {string} args.descriptor
@@ -493,11 +535,15 @@ export class Select
         this.select_elem.id = clean_label_id;
     };
 
-    /** Creates `options` auto parented to `select`
+    /** Creates `option`s auto parented to `select`
      *
      * Uses:
      * ```js
      * handle_max_bounds()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
@@ -559,6 +605,14 @@ export class Form
     form_elem;
 
     /** Creates `form` parented to given parent
+     *
+     * Uses:
+     * ```js
+     * newline_4_spaces_text()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
      * @param {string} args.action
@@ -608,6 +662,10 @@ export class Form
      * Uses:
      * ```js
      * handle_max_bounds()
+     * add_classes()
+     * newline_8_spaces_text() twice
+     * newline_4_spaces_text()
+     * add_debug_msg()
      * ```
      *
      * @typedef {"checkbox" | "radio" | "color" | "date" | "datetime-local" | "time" | "email" | "file" | "hidden" | "image" | "month" | "week" | "number" | "password" | "range" | "reset" | "search" | "submit" | "tel" | "text" | "url"} Input_Type_Choice
@@ -621,8 +679,8 @@ export class Form
      * @param {(string | undefined)[]} [args.placeholders]
      * @param {(AutoFill | undefined)[]} [args.auto_complete]
      * @param {(boolean | undefined)[]} [args.auto_correct]
-     * @param {(string | undefined)[]} [args.IDs]
      * @param {(string | undefined)[]} [args.classes]
+     * @param {boolean} [args.add_name_fields]
      */
     add_inputs(
         args: {
@@ -634,8 +692,8 @@ export class Form
             placeholders?: (string | undefined)[],
             auto_complete?: (AutoFill | undefined)[],
             auto_correct?: (boolean | undefined)[],
-            IDs?: (string | undefined)[],
-            classes?: (string | undefined)[]
+            classes?: (string | undefined)[],
+            add_name_fields?: boolean
         })
     {
         const inputs = [];
@@ -713,12 +771,6 @@ export class Form
                 input_elem.autocorrect = args.auto_correct[i]!;
             };
 
-            if (args.IDs &&
-                args.IDs[i] !== undefined)
-            {
-                input_elem.id = args.IDs[i]!;
-            };
-
             if (args.classes &&
                 args.classes[i] !== undefined)
             {
@@ -727,6 +779,9 @@ export class Form
                     args.classes as string[]
                 );
             };
+
+            if (args.add_name_fields)
+                input_elem.name = input_elem.id;
 
             this.form_elem.append(
                 newline_8_spaces_text(),
@@ -758,6 +813,14 @@ export class List
     list_elem;
 
     /** Creates a chosen list parented to given parent
+     *
+     * ```js
+     * create_basic_elem()
+     * newline_4_spaces_text()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @typedef {"ol" | "ul"} List_Choice
      * @param {Object} args
      * @param {List_Choice} args.list_choice
@@ -799,6 +862,10 @@ export class List
      * Uses:
      * ```js
      * handle_max_bounds()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
@@ -854,6 +921,15 @@ export class List
     };
 
     /** Creates an anchor to a given `li` parent (opens in current window)
+     *
+     * Uses:
+     * ```js
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * add_debug_msg()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
@@ -917,11 +993,14 @@ export class List
     };
 
     /** Creates an anchor to a given `li` parent (opens in a new window)
-     * 
+     *
      * Uses:
      * ```js
      * new Tab_Link_Secure()
+     * add_classes()
+     * add_debug_msg()
      * ```
+     *
      * @param {Object} args
      * @param {HTMLLIElement} [args.li_parent]
      * @param {string} args.href
@@ -991,6 +1070,14 @@ export class Nav extends Common_Adds
     nav_elem;
 
     /** Creates `nav` parented to given parent
+     *
+     * ```js
+     * create_basic_elem()
+     * newline_4_spaces_text()
+     * newline_text()
+     * add_classes()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
      * @param {string} [args.id]
@@ -1011,12 +1098,7 @@ export class Nav extends Common_Adds
                 append_after: newline_text()
             }
         );
-        super(
-            {
-                parent: args.parent,
-                chosen_elem: nav
-            }
-        );
+        super(nav);
         this.nav_elem = nav;
 
         if (args.id)
@@ -1045,6 +1127,9 @@ export class Strong_Tags
      * Uses:
      * ```js
      * handle_max_bounds()
+     * add_debug_msg() twice
+     * create_text_elem()
+     * add_classes()
      * ```
      *
      * @param {Object} args
@@ -1082,7 +1167,7 @@ export class Strong_Tags
                             lvl: "info"
                         }
                     );
-                    return;
+                    continue;
                 };
 
                 strong_elem = create_text_elem(

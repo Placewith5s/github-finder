@@ -22,6 +22,12 @@ export class Optimized_Images
     };
 
     /**
+     *
+     * Uses:
+     * ```js
+     * add_debug_msg()
+     * ```
+     *
      * @param {HTMLImageElement} image
      */
     #set_lazy(image: HTMLImageElement)
@@ -39,6 +45,12 @@ export class Optimized_Images
     };
 
     /**
+     *
+     * Uses:
+     * ```js
+     * add_debug_msg()
+     * ```
+     *
      * @param {HTMLImageElement} image
      */
     #set_fetch_priority(image: HTMLImageElement)

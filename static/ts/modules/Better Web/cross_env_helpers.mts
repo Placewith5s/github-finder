@@ -4,13 +4,13 @@ import { CONFIG } from "./variables.mjs";
 /** Creates a debug message. Visible when debug mode is enabled
  * @since v2.3.0-alpha
  * @param {Object} args
- * @param {string} args.msg
+ * @param {string} [args.msg]
  * @param {"assert" | "info" | "log"} [args.lvl]
- * @param {boolean} args.condition
+ * @param {boolean} [args.condition]
  */
 export const add_debug_msg = (
     args: {
-        msg: string,
+        msg?: string,
         lvl?: "assert" | "info" | "log",
         condition?: boolean
     }) =>
@@ -48,6 +48,7 @@ export const add_debug_msg = (
  *
  * Uses:
  * ```js
+ * add_debug_msg()
  * handle_max_bounds()
  * ```
  *

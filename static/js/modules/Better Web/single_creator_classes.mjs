@@ -8,6 +8,13 @@ export class Tab_Link_Secure {
     link_elem;
     /** Creates the common `a` but it opens in a new window
      *
+     * Uses:
+     * ```js
+     * add_classes()
+     * newline_4_spaces_text()
+     * newline_text()
+     * ```
+     *
      * Also, noreferrer attribute and a tooltip on hover
      * @param {Object} args
      * @param {HTMLElement} [args.parent]
@@ -46,6 +53,15 @@ export class Improved_Image {
     source_webp_elem;
     image_elem;
     /** Creates a picture-, a source-, and an image element
+     *
+     * Uses:
+     * ```js
+     * check_empty_strings()
+     * add_classes()
+     * newline_8_spaces_text() twice or thrice
+     * newline_text()
+     * newline_4_spaces_text()
+     * ```
      *
      * @param {Object} args
      * @param {HTMLElement} [args.parent] - The parent of `picture`

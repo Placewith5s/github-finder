@@ -6,6 +6,7 @@ import { CONFIG } from "./variables.mjs";
  * Uses:
  * ```js
  * handle_max_bounds()
+ * add_debug_msg()
  * ```
  *
  * @since v0.7.0-alpha
@@ -18,9 +19,8 @@ export const defer_scripts = () => {
         handle_max_bounds(bound_count);
         if ((script.type === "module") ||
             (!script.async &&
-                !script.defer)) {
-            return;
-        }
+                !script.defer))
+            continue;
         script.defer = true;
         add_debug_msg({
             msg: `${script.nodeName} deferred`,
@@ -30,6 +30,12 @@ export const defer_scripts = () => {
     ;
 };
 /** Creates and returns a text node meant for manual parenting
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * ```
+ *
  * @since v8.0.0-alpha
  * @param {string} data
  * @returns {Text}
@@ -49,6 +55,13 @@ export const create_text = (data) => {
     return text;
 };
 /** Creates and returns a newline text node meant for manual parenting
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * create_text()
+ * ```
+ *
  * @since v8.0.0-alpha
  * @returns {Text}
  */
@@ -66,6 +79,13 @@ export const newline_text = () => {
     return nl;
 };
 /** Creates and returns (newline + 4 spaces) text node meant for manual parenting
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * create_text()
+ * ```
+ *
  * @since v8.0.0-alpha
  * @returns {Text}
  */
@@ -83,6 +103,13 @@ export const newline_4_spaces_text = () => {
     return nt4;
 };
 /** Creates and returns (newline + 8 spaces) text node meant for manual parenting
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * create_text()
+ * ```
+ *
  * @since v8.0.0-alpha
  * @returns {Text}
  */
@@ -100,6 +127,13 @@ export const newline_8_spaces_text = () => {
     return nt8;
 };
 /** Creates and returns (newline + 12 spaces) text node meant for manual parenting
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * create_text()
+ * ```
+ *
  * @since v8.0.0-alpha
  * @returns {Text}
  */
@@ -117,6 +151,12 @@ export const newline_12_spaces_text = () => {
     return nt12;
 };
 /** Creates an HTML element with given parent, optional ID, and optional classes
+ *
+ * Uses:
+ * ```js
+ * add_classes()
+ * ```
+ *
  * @since v1.4.0-alpha
  * @param {Object} args
  * @param {keyof HTMLElementTagNameMap} args.tag_name
@@ -154,7 +194,13 @@ export const create_basic_elem = (args) => {
     return common_elem;
 };
 /** create_basic_elem() plus textContent
- * @typedef {"a" | "button" | "li" | "p" | "span" | "li" | "strong" | "summary" | "option" | "label"} Text_Elem_Choice
+ *
+ * Uses:
+ * ```js
+ * add_classes()
+ * ```
+ *
+ * @typedef {"a" | "button" | "li" | "p" | "span" | "strong" | "summary" | "option" | "label"} Text_Elem_Choice
  * @typedef {"h2" | "h3" | "h4" | "h5" | "h6"} Heading_Choice
  * @since v1.4.0-alpha
  * @param {Object} args
@@ -200,6 +246,14 @@ export const create_text_elem = (args) => {
     return common_elem;
 };
 /**
+ *
+ * Uses:
+ * ```js
+ * create_text()
+ * newline_text()
+ * add_debug_msg()
+ * ```
+ *
  * @typedef {"stylesheet"} CSS_Rel_Value
  * @typedef {"dns-prefetch" | "preload" | "preconnect"} Rel_Value
  * @since v1.9.0-alpha
@@ -212,27 +266,29 @@ export const connect_css = (file_name, options) => {
     const css_link = document.createElement("link");
     css_link.href = file_name;
     css_link.rel = options?.rel_value ?? "stylesheet";
-    try {
-        if (options?.child_of_body) {
-            document.body
-                .append(create_text("    "), css_link, newline_text());
-        }
-        else {
-            document.head
-                .append(create_text("    "), css_link, newline_text());
-        }
-        ;
-        add_debug_msg({
-            msg: `Connected CSS file with href ${css_link.href}`,
-            lvl: "log"
-        });
+    if (options?.child_of_body) {
+        document.body
+            .append(create_text("    "), css_link, newline_text());
     }
-    catch (err) {
-        throw new Error(`Caught: ${err}`);
+    else {
+        document.head
+            .append(create_text("    "), css_link, newline_text());
     }
     ;
+    add_debug_msg({
+        msg: `Connected CSS file with href ${css_link.href}`,
+        lvl: "log"
+    });
 };
 /**
+ *
+ * Uses:
+ * ```js
+ * create_text()
+ * newline_text()
+ * add_debug_msg()
+ * ```
+ *
  * @typedef {"icon" | "apple-touch-icon"} Icon_Rel_Value
  * @typedef {"dns-prefetch" | "preload" | "preconnect"} Rel_Value
  * @since v2.0.0-alpha
@@ -243,7 +299,7 @@ export const connect_css = (file_name, options) => {
 export const connect_icon = (file_name, options) => {
     const icon_link = document.createElement("link");
     icon_link.href = file_name;
-    icon_link.rel = options?.rel_value ?? "stylesheet";
+    icon_link.rel = options?.rel_value ?? "icon";
     document.head
         .append(create_text("    "), icon_link, newline_text());
     add_debug_msg({
@@ -272,6 +328,12 @@ export const add_classes = (elem, classes) => {
     ;
 };
 /** Removes a given HTML element
+ *
+ * Uses:
+ * ```js
+ * add_debug_msg()
+ * ```
+ *
  * @since v6.2.0-alpha
  * @param {HTMLElement} elem
  */
@@ -291,6 +353,7 @@ export const delete_elem = (elem) => {
  *
  * @since v9.4.0-alpha
  * @param {HTMLSelectElement} select_elem
+ * @param {(option: HTMLOptionElement) => any} func_call
  */
 export const multiple_selection_loop = (select_elem, func_call) => {
     let bound_count = select_elem.selectedOptions.length;
