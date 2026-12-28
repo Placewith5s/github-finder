@@ -1,5 +1,6 @@
 // Copyright 2026 Placewith5s. All Rights Reserved
 
+import { add_debug_msg, handle_max_bounds } from "./cross_env_helpers.mjs"
 import {
     Heading_Choice
 } from "./shared_types.mjs";
@@ -13,79 +14,13 @@ type Rel_Value = "dns-prefetch" | "preload" | "preconnect";
 type Text_Elem_Choice = "a" | "button" | "li" | "p" | "span" | "li" | "strong" | "summary" | "option" | "label";
 
 
-/** Creates a debug message. Visible when debug mode is enabled
- * @since v2.3.0-alpha
- * @param {Object} args
- * @param {string} args.msg
- * @param {"assert" | "info" | "log"} [args.lvl]
- * @param {boolean} args.condition
- */
-export const add_debug_msg = (
-    args: {
-        msg: string,
-        lvl?: "assert" | "info" | "log",
-        condition?: boolean
-    }) =>
-{
-    if (CONFIG.debug_mode)
-    {
-        switch (args.lvl)
-        {
-            case "assert":
-            {
-                console.assert(args.condition);
-                break;
-            };
-            case "info":
-            {    
-                console.info(args.msg);
-                break;
-            };
-            case "log":
-            {    
-                console.log(args.msg);
-                break;
-            };
-            default:
-            {    
-                console.info(args.msg);
-                break;
-            };
-        };
-    };
-};
-
-
 /**
- * @since v0.6.0-alpha
- * @param {Object} strings
- */
-export const check_empty_strings = (strings: {}) =>
-{
-    add_debug_msg(
-        {
-            msg: `${strings}`,
-            lvl: "log"
-        }
-    );
-
-    if (Object.keys(strings).length === 0)
-        return;
-
-    for (const [key, value] of Object.entries(strings))
-    {
-        if (typeof value === "string" &&
-            value.trim() === "")
-        {
-            console.warn(
-                `Caught string is empty: ${key}`
-            );
-        };
-    };
-};
-
-
-/**
+ *
+ * Uses:
+ * ```js
+ * handle_max_bounds()
+ * ```
+ *
  * @since v0.7.0-alpha
  */
 export const defer_scripts = () =>
@@ -93,7 +28,11 @@ export const defer_scripts = () =>
     const SCRIPTS = document
     .querySelectorAll("script");
     
+    let bound_count = SCRIPTS.length;
+
     for (const script of SCRIPTS) {
+        handle_max_bounds(bound_count);
+
         if ((script.type === "module") ||
             (!script.async &&
             !script.defer)
@@ -481,14 +420,24 @@ export const connect_icon = (
 
 
 /** Creates HTML classes to a given HTML element
+ *
+ * Uses:
+ * ```js
+ * handle_max_bounds()
+ * ```
+ *
  * @since v6.0.0-alpha
  * @param {HTMLElement} elem
  * @param {string[]} classes - Skips undefined
  */
 export const add_classes = (elem: HTMLElement, classes: (string[])) =>
 {
+    let bound_count = classes.length;
+
     for (const v of classes!)
     {
+        handle_max_bounds(bound_count);
+
         if (v !== undefined)
             elem.classList.add(v);
     };
@@ -512,6 +461,12 @@ export const delete_elem = (elem: HTMLElement) =>
 
 
 /**
+ *
+ * Uses:
+ * ```js
+ * handle_max_bounds()
+ * ```
+ *
  * @since v9.4.0-alpha
  * @param {HTMLSelectElement} select_elem
  */
@@ -520,8 +475,11 @@ export const multiple_selection_loop = (
     func_call: (option: HTMLOptionElement) => any
 ) =>
 {
+    let bound_count = select_elem.selectedOptions.length;
+
     for (const option of select_elem.selectedOptions)
     {
+        handle_max_bounds(bound_count);
         func_call(option);
     };
 };

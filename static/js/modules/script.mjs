@@ -1,4 +1,4 @@
-import { add_debug_msg } from "./Better Web/helpers.mjs";
+import { add_debug_msg } from "./Better Web/better_web.mjs";
 import { log_elements, log_multiple_selection } from "./log.mjs";
 import { on_search } from "./on_search.mjs";
 // CONFIG.debug_mode = true;

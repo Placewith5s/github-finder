@@ -1,10 +1,14 @@
 // Copyright 2026 Placewith5s. All Rights Reserved
 
-import {
-    add_debug_msg
-} from "./helpers.mjs";
+import { add_debug_msg, handle_max_bounds } from "./cross_env_helpers.mjs"
 
 /**
+ *
+ * Uses:
+ * ```js
+ * handle_max_bounds()
+ * ```
+ *
  * @since v0.1.0-alpha
  */
 export class Optimized_Images
@@ -20,7 +24,7 @@ export class Optimized_Images
     /**
      * @param {HTMLImageElement} image
      */
-    set_lazy(image: HTMLImageElement)
+    #set_lazy(image: HTMLImageElement)
     {
             if (image.loading !== "lazy")
             {
@@ -37,7 +41,7 @@ export class Optimized_Images
     /**
      * @param {HTMLImageElement} image
      */
-    set_fetch_priority(image: HTMLImageElement)
+    #set_fetch_priority(image: HTMLImageElement)
     {
             if (image.fetchPriority !== "high")
             {
@@ -53,9 +57,13 @@ export class Optimized_Images
 
     all()
     {
+        let bound_count = this.IMAGES.length;
+
         for (const image of this.IMAGES) {
-            this.set_lazy(image);
-            this.set_fetch_priority(image);
+            handle_max_bounds(bound_count);
+
+            this.#set_lazy(image);
+            this.#set_fetch_priority(image);
         };
     };
 };

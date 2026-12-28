@@ -1,4 +1,4 @@
-import { add_debug_msg } from "./Better Web/helpers.mjs";
+import { add_debug_msg } from "./Better Web/better_web.mjs";
 const identifier = "[not checked]: ";
 /**
  * @param {Object} args

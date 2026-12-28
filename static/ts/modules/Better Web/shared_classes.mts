@@ -9,8 +9,8 @@ import {
 import {
     List
 } from "./creator_classes.mjs";
+import { add_debug_msg, handle_max_bounds } from "./cross_env_helpers.mjs"
 import {
-    add_debug_msg,
     create_text_elem,
     add_classes,
     newline_8_spaces_text
@@ -80,11 +80,13 @@ export class Common_Adds
     };
 
     /** Creates a chosen list and `li`s auto parented to chosen element
-     * 
+     *
      * Uses:
      * ```js
      * new List()
+     * handle_max_bounds()
      * ```
+     *
      * @typedef {"ol" | "ul"} List_Choice
      * @param {Object} args
      * @param {List_Choice} args.list_choice
@@ -129,8 +131,12 @@ export class Common_Adds
 
         if (args.classes)
         {
+            let bound_count = args.classes.length;
+
             for (let i = 0; i < args.classes.length; i++)
             {
+                handle_max_bounds(bound_count);
+
                 if (lists &&
                     args.classes[i] !== undefined)
                 {
@@ -144,6 +150,12 @@ export class Common_Adds
     };
 
     /** Creates paragraphs auto parented to chosen element
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {string[]} args.texts
      * @param {(string | undefined)[]} [args.IDs]
@@ -158,8 +170,12 @@ export class Common_Adds
     {
         const paragraphs = [];
 
+        let bound_count = args.texts.length;
+
         for (let i = 0; i < args.texts.length; i++)
         {
+            handle_max_bounds(bound_count);
+
             const p_elem = create_text_elem(
                 {
                     tag_name: "p",
@@ -194,6 +210,12 @@ export class Common_Adds
     };
 
     /** Creates anchors auto parented to chosen element
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {string[]} args.hrefs
      * @param {string[]} args.texts
@@ -210,8 +232,12 @@ export class Common_Adds
     {
         const anchors = [];
 
+        let bound_count = args.texts.length;
+
         for (let i = 0; i < args.texts.length; i++)
         {
+            handle_max_bounds(bound_count);
+
             const anchor = create_text_elem(
                 {
                     tag_name: "a",
@@ -248,8 +274,14 @@ export class Common_Adds
     };
 
     /** add_anchors() but anchors open in a new window when activated
-     * 
+     *
      * Also, noreferrer attribute and a tooltip on hover
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {string[]} args.hrefs
      * @param {string[]} args.texts
@@ -266,8 +298,12 @@ export class Common_Adds
     {
         const tab_anchors = [];
 
+        let bound_count = args.texts.length;
+
         for (let i = 0; i < args.texts.length; i++)
         {
+            handle_max_bounds(bound_count);
+
             const tab_anchor = new Tab_Link_Secure(
                 {
                     parent: this.#chosen_elem,
