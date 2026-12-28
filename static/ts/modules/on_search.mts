@@ -1,4 +1,11 @@
-import { CONFIG, add_debug_msg, Details, create_text_elem, Tab_Link_Secure, create_basic_elem } from "./Better Web/better_web.mjs"
+import {
+    CONFIG,
+    add_debug_msg,
+    Details,
+    create_text_elem,
+    Tab_Link_Secure,
+    handle_max_bounds
+} from "./Better Web/better_web.mjs"
 import { log_is_select_enabled } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs"
 import { set_get_topics } from "./repo_topics.mjs"
@@ -67,8 +74,12 @@ export const on_search = async(args: {
             }
         );
 
+        let bound_count = old_elements.length;
+
         for (const old_elem of old_elements)
         {
+            handle_max_bounds(bound_count);
+
             args.repo_results.removeChild(
                 old_elem
             );
@@ -164,8 +175,13 @@ export const on_search = async(args: {
     args.loading_text.hidden = false;
     args.loading_text.textContent = "Loading...";
 
+    /** @type {number} */
+    let data_bound_count = data.length;
+
     repo_loop: for (const repo of data)
     {
+        handle_max_bounds(data_bound_count);
+
         // set once
         if (args.user_avatar_icon.src !== `${repo["owner"].avatar_url}`)
         {
@@ -188,10 +204,14 @@ export const on_search = async(args: {
         );
         
         let lang_matches = true;
-
+        let lang_filter_bound_count = args.optional_elements.lang_filter!
+        .selectedOptions.length;
+        
         for (const option of args.optional_elements.lang_filter!
             .selectedOptions)
         {
+            handle_max_bounds(lang_filter_bound_count);
+
             lang_matches = false;
 
             if (!option.value)
