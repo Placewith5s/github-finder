@@ -29,6 +29,9 @@ const main = async () => {
     //@ts-expect-error
     const repo_without_readme_count = repo_results.
         querySelector(`p#${repo_start_id}without-readme-count`);
+    //@ts-expect-error
+    const repo_without_topics_count = repo_results.
+        querySelector(`p#${repo_start_id}without-topics-count`);
     const finder = main_elem.
         querySelector("input#finder");
     const search_btn = main_elem.
@@ -129,7 +132,8 @@ const main = async () => {
             //@ts-expect-error
             search_btn: search_btn,
             repo_without_readme_count: repo_without_readme_count,
-            user_avatar_icon: user_avatar_icon
+            user_avatar_icon: user_avatar_icon,
+            repo_without_topics_count: repo_without_topics_count
         });
         if (no_cancel === false) {
             search_debounce = false;
