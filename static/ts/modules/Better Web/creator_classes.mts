@@ -265,9 +265,11 @@ export class Section extends Common_Adds
             {
                 handle_max_bounds(bound_count);
 
-                if (options)
+                if (options &&
+                    options[i] !== undefined)
                 {
-                    //@ts-expect-error
+                    // typescript bs
+                    //@ts-ignore
                     options[i].classList
                     .add(args.classes[i]!)
                 }
