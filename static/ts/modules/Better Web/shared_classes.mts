@@ -138,9 +138,10 @@ export class Common_Adds
                 handle_max_bounds(bound_count);
 
                 if (lists &&
-                    args.classes[i] !== undefined)
+                    lists[i] !== undefined)
                 {
-                    //@ts-expect-error
+                    // typescript bs
+                    //@ts-ignore
                     lists[i].classList
                     .add(args.classes[i]!)
                 };
