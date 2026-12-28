@@ -1,5 +1,6 @@
 // Copyright 2026 Placewith5s. All Rights Reserved
-import { check_empty_strings, add_classes, newline_text, newline_4_spaces_text, newline_8_spaces_text, } from "./helpers.mjs";
+import { check_empty_strings } from "./cross_env_helpers.mjs";
+import { add_classes, newline_text, newline_4_spaces_text, newline_8_spaces_text, } from "./helpers.mjs";
 /**
  * @since v1.1.0-alpha
  */

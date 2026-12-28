@@ -1,7 +1,8 @@
 // Copyright 2026 Placewith5s. All Rights Reserved
 import { Common_Adds } from "./shared_classes.mjs";
 import { Tab_Link_Secure, Improved_Image } from "./single_creator_classes.mjs";
-import { add_debug_msg, create_basic_elem, create_text_elem, add_classes, newline_text, newline_4_spaces_text, newline_8_spaces_text } from "./helpers.mjs";
+import { add_debug_msg, handle_max_bounds } from "./cross_env_helpers.mjs";
+import { create_basic_elem, create_text_elem, add_classes, newline_text, newline_4_spaces_text, newline_8_spaces_text } from "./helpers.mjs";
 /**
  * @since v1.2.0-alpha
  */
@@ -72,7 +73,9 @@ export class Section extends Common_Adds {
      * Uses:
      * ```js
      * new Improved_Image()
+     * handle_max_bounds()
      * ```
+     *
      * @param {Object} args
      * @param {string[]} args.avif_srcset
      * @param {string[]} [args.webp_srcset]
@@ -83,7 +86,9 @@ export class Section extends Common_Adds {
      */
     add_images(args) {
         const images = [];
+        let bound_count = args.alts.length;
         for (let i = 0; i < args.alts.length; i++) {
+            handle_max_bounds(bound_count);
             let image;
             if (args.webp_srcset) {
                 image = new Improved_Image({
@@ -125,7 +130,9 @@ export class Section extends Common_Adds {
      * Uses:
      * ```js
      * new Select()
+     * handle_max_bounds()
      * ```
+     *
      * @param {Object} args
      * @param {string} args.descriptor
      * @param {string[]} args.texts
@@ -151,7 +158,9 @@ export class Section extends Common_Adds {
         }
         ;
         if (args.classes) {
+            let bound_count = args.classes.length;
             for (let i = 0; i < args.classes.length; i++) {
+                handle_max_bounds(bound_count);
                 if (options) {
                     options[i].classList
                         .add(args.classes[i]);
@@ -302,6 +311,12 @@ export class Select {
     }
     ;
     /** Creates `options` auto parented to `select`
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {string[]} args.texts
      * @param {(string | undefined)[]} [args.IDs]
@@ -309,7 +324,9 @@ export class Select {
      */
     add_options(args) {
         const options = [];
+        let bound_count = args.texts.length;
         for (let i = 0; i < args.texts.length; i++) {
+            handle_max_bounds(bound_count);
             const option = create_text_elem({
                 tag_name: "option",
                 parent: this.select_elem,
@@ -362,6 +379,12 @@ export class Form {
     }
     ;
     /** Creates inputs auto parented to `form`
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @typedef {"checkbox" | "radio" | "color" | "date" | "datetime-local" | "time" | "email" | "file" | "hidden" | "image" | "month" | "week" | "number" | "password" | "range" | "reset" | "search" | "submit" | "tel" | "text" | "url"} Input_Type_Choice
      * @since v3.6.0-alpha
      * @param {Object} args
@@ -378,7 +401,9 @@ export class Form {
      */
     add_inputs(args) {
         const inputs = [];
+        let bound_count = args.types.length;
         for (let i = 0; i < args.types.length; i++) {
+            handle_max_bounds(bound_count);
             const label = document.createElement("label");
             const input_elem = document.createElement("input");
             label.textContent = args.descriptors[i];
@@ -480,6 +505,12 @@ export class List {
     }
     ;
     /** Creates `li`s auto parented to the chosen list
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {string[]} args.texts
      * @param {(string | undefined)[]} [args.IDs]
@@ -487,7 +518,9 @@ export class List {
      */
     add_LIs(args) {
         const lists = [];
+        let bound_count = args.texts.length;
         for (let i = 0; i < args.texts.length; i++) {
+            handle_max_bounds(bound_count);
             const list = create_text_elem({
                 tag_name: "li",
                 parent: this.list_elem,
@@ -635,6 +668,12 @@ export class Nav extends Common_Adds {
 export class Strong_Tags {
     strong_elements;
     /** Creates `strong`s parented to given parents
+     *
+     * Uses:
+     * ```js
+     * handle_max_bounds()
+     * ```
+     *
      * @param {Object} args
      * @param {HTMLElement[]} [args.parents]
      * @param {string[]} args.texts
@@ -643,7 +682,9 @@ export class Strong_Tags {
      */
     constructor(args) {
         this.strong_elements = [];
+        let bound_count = args.texts.length;
         for (let i = 0; i < args.texts.length; i++) {
+            handle_max_bounds(bound_count);
             let strong_elem;
             if (args.parents &&
                 args.parents[i]) {

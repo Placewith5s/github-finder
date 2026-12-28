@@ -7,6 +7,10 @@ export const CONFIG = {
     debug_mode: false,
     fragment: document
         .createDocumentFragment(),
+    main_elem: document.body
+        .querySelector("main"),
+    /** Default: 1000 */
+    max_bounds: 1000,
     /** Whether to use the newline functions.
      *
      * ```js
@@ -16,3 +20,5 @@ export const CONFIG = {
      */
     use_text_nodes: true
 };
+if (!CONFIG.main_elem)
+    throw new Error("[variables]: Missing main element!");

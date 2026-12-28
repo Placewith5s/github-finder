@@ -26,6 +26,9 @@ export {
 export {
     add_debug_msg,
     check_empty_strings,
+    handle_max_bounds
+} from "./cross_env_helpers.mjs"
+export {
     defer_scripts,
     create_basic_elem,
     create_text_elem,
@@ -39,7 +42,8 @@ export {
     newline_4_spaces_text,
     newline_8_spaces_text,
     newline_12_spaces_text,
-    download_html_document
+    download_html_document,
+    multiple_selection_loop
 } from "./helpers.mjs";
 export {
     CONFIG
