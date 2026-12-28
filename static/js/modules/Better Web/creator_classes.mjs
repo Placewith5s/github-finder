@@ -162,6 +162,7 @@ export class Section extends Common_Adds {
             for (let i = 0; i < args.classes.length; i++) {
                 handle_max_bounds(bound_count);
                 if (options) {
+                    //@ts-expect-error
                     options[i].classList
                         .add(args.classes[i]);
                 }

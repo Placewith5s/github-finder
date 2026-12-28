@@ -85,6 +85,7 @@ export class Common_Adds {
                 handle_max_bounds(bound_count);
                 if (lists &&
                     args.classes[i] !== undefined) {
+                    //@ts-expect-error
                     lists[i].classList
                         .add(args.classes[i]);
                 }
