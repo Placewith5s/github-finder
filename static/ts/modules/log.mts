@@ -1,4 +1,4 @@
-import { add_debug_msg } from "./Better Web/better_web.mjs"
+import { add_debug_msg, handle_max_bounds } from "./Better Web/better_web.mjs"
 
 
 /** Logs disabled/enabled based on selectedOptions's length
@@ -42,8 +42,12 @@ export const log_multiple_selection = (
 {
     select_elem.addEventListener("change", () =>
     {
+        let bound_count = select_elem.selectedOptions.length;
+
         for (const option of select_elem.selectedOptions)
         {
+            handle_max_bounds(bound_count);
+
             add_debug_msg(
                 {
                     msg: `${identifier}Selected ${select_elem.id.replaceAll("-", " ")} value(s): ${option.value}`,
@@ -70,8 +74,12 @@ export const log_elements = (
     identifier?: string
 ) =>
 {
+    let bound_count = Object.values(elements).length;
+
     for (const elem of Object.values(elements))
     {
+        handle_max_bounds(bound_count);
+
         add_debug_msg(
             {
                 msg: identifier + "Loaded " + elem + " with id: " + elem.id,
