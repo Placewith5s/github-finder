@@ -67,7 +67,7 @@ export const create_text = (data: string): Text =>
                 lvl: "info"
             }
         );
-        // @ts-ignore
+        // @ts-expect-error
         return;
     };
 
@@ -91,7 +91,7 @@ export const newline_text = (): Text =>
                 lvl: "info"
             }
         );
-        // @ts-ignore
+        // @ts-expect-error
         return;
     };
 
@@ -114,7 +114,7 @@ export const newline_4_spaces_text = (): Text =>
                 lvl: "info"
             }
         );
-        // @ts-ignore
+        // @ts-expect-error
         return;
     };
 
@@ -137,7 +137,7 @@ export const newline_8_spaces_text = (): Text =>
                 lvl: "info"
             }
         );
-        // @ts-ignore
+        // @ts-expect-error
         return;
     };
 
@@ -160,7 +160,7 @@ export const newline_12_spaces_text = (): Text =>
                 lvl: "info"
             }
         );
-        // @ts-ignore
+        // @ts-expect-error
         return;
     };
 

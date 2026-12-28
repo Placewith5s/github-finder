@@ -140,7 +140,8 @@ export class Common_Adds
                 if (lists &&
                     args.classes[i] !== undefined)
                 {
-                    lists[i]!.classList
+                    //@ts-expect-error
+                    lists[i].classList
                     .add(args.classes[i]!)
                 };
             };
@@ -327,7 +328,7 @@ export class Common_Adds
             tab_anchors.push(tab_anchor.link_elem);
             add_debug_msg(
                 {
-                    msg: `Added tab anchor with textContent ${tab_anchor.link_elem!.textContent}`,
+                    msg: `Added tab anchor with textContent ${tab_anchor.link_elem.textContent}`,
                     lvl: "info"
                 }
             );

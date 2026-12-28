@@ -199,7 +199,7 @@ export class Section extends Common_Adds
             images.push(image.image_elem);
             add_debug_msg(
                 {
-                    msg: `Added image with alt ${image.image_elem!.alt}`,
+                    msg: `Added image with alt ${image.image_elem.alt}`,
                     lvl: "info"
                 }
             );
@@ -267,7 +267,8 @@ export class Section extends Common_Adds
 
                 if (options)
                 {
-                    options[i]!.classList
+                    //@ts-expect-error
+                    options[i].classList
                     .add(args.classes[i]!)
                 }
             };
@@ -736,7 +737,7 @@ export class Form
             inputs.push(input_elem);
             add_debug_msg(
                 {
-                    msg: `Added input tag with id ${input_elem!.id} and textContent: ${input_elem!.textContent}`,
+                    msg: `Added input tag with id ${input_elem.id} and textContent: ${input_elem.textContent}`,
                     lvl: "info"
                 }
             );

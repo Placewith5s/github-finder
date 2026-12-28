@@ -40,7 +40,7 @@ export const create_text = (data) => {
             msg: "use_text_nodes is false",
             lvl: "info"
         });
-        // @ts-ignore
+        // @ts-expect-error
         return;
     }
     ;
@@ -58,7 +58,7 @@ export const newline_text = () => {
             msg: "use_text_nodes is false",
             lvl: "info"
         });
-        // @ts-ignore
+        // @ts-expect-error
         return;
     }
     ;
@@ -75,7 +75,7 @@ export const newline_4_spaces_text = () => {
             msg: "use_text_nodes is false",
             lvl: "info"
         });
-        // @ts-ignore
+        // @ts-expect-error
         return;
     }
     ;
@@ -92,7 +92,7 @@ export const newline_8_spaces_text = () => {
             msg: "use_text_nodes is false",
             lvl: "info"
         });
-        // @ts-ignore
+        // @ts-expect-error
         return;
     }
     ;
@@ -109,7 +109,7 @@ export const newline_12_spaces_text = () => {
             msg: "use_text_nodes is false",
             lvl: "info"
         });
-        // @ts-ignore
+        // @ts-expect-error
         return;
     }
     ;
