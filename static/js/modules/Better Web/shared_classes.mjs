@@ -3,18 +3,27 @@ import { Tab_Link_Secure } from "./single_creator_classes.mjs";
 import { List } from "./creator_classes.mjs";
 import { add_debug_msg, handle_max_bounds } from "./cross_env_helpers.mjs";
 import { create_text_elem, add_classes, newline_8_spaces_text } from "./helpers.mjs";
+/**
+ * @since v4.9.0-alpha
+ */
 export class Common_Adds {
     /** @private */
     #chosen_elem;
     /**
-     * @param {Object} args
-     * @param {HTMLElement} [args.parent]
-     * @param {HTMLElement} args.chosen_elem
+     * @param {HTMLElement} chosen_elem
      */
-    constructor(args) {
-        this.#chosen_elem = args.chosen_elem;
+    constructor(chosen_elem) {
+        this.#chosen_elem = chosen_elem;
     }
     ;
+    /**
+     *
+     * Uses:
+     * ```js
+     * add_debug_msg()
+     * ```
+     *
+     */
     make_accessible() {
         if (this.#chosen_elem.children.length === 0) {
             add_debug_msg({
@@ -103,6 +112,10 @@ export class Common_Adds {
      * Uses:
      * ```js
      * handle_max_bounds()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
@@ -143,6 +156,10 @@ export class Common_Adds {
      * Uses:
      * ```js
      * handle_max_bounds()
+     * create_text_elem()
+     * newline_8_spaces_text()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
@@ -187,6 +204,9 @@ export class Common_Adds {
      * Uses:
      * ```js
      * handle_max_bounds()
+     * new Tab_Link_Secure()
+     * add_classes()
+     * add_debug_msg()
      * ```
      *
      * @param {Object} args
