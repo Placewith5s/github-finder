@@ -103,7 +103,8 @@ const main = async () => {
                 //@ts-expect-error
                 search_btn: search_btn,
                 repo_without_readme_count: repo_without_readme_count,
-                user_avatar_icon: user_avatar_icon
+                user_avatar_icon: user_avatar_icon,
+                repo_without_topics_count: repo_without_topics_count
             });
             if (no_cancel === false) {
                 search_enter_debounce = false;
