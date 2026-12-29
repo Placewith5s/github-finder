@@ -24,6 +24,20 @@ const repo_start_id = "repo-";
  * @param {HTMLParagraphElement} args.repo_without_topics_count
  */
 export const on_search = async (args) => {
+    if (!args.finder ||
+        !args.loading_text ||
+        !args.optional_elements ||
+        !args.repo_count ||
+        !args.repo_results ||
+        !args.repo_results_heading ||
+        !args.repo_without_readme_count ||
+        !args.repo_without_topics_count ||
+        !args.search_btn ||
+        !args.toggle_all_btn ||
+        !args.user_avatar_icon) {
+        throw new Error(`${identifier}Missing parameters!`);
+    }
+    ;
     let total_repos = 0;
     let total_repos_without_readme = 0;
     let total_repos_without_topics = 0;
