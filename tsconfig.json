@@ -6,6 +6,8 @@
 		"allowJs": true,
 		"checkJs": true,
 		"target": "esnext",
-		"module": "esnext"
+		"module": "esnext",
+		"pretty": true,
+		"noFallthroughCasesInSwitch": true
 	}
 }

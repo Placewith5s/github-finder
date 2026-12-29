@@ -3,6 +3,7 @@ import { log_is_select_enabled } from "./log.mjs";
 import { set_get_license_name } from "./repo_licenses.mjs";
 import { set_get_topics } from "./repo_topics.mjs";
 import { set_get_language } from "./repo_primary_code.mjs";
+import { set_get_desc } from "./repo_description.mjs";
 import { get_issues } from "./repo_open_issues.mjs";
 import * as not_checked from "./not_checked.mjs";
 import * as repo_readme from "./repo_readme.mjs";
@@ -244,8 +245,9 @@ export const on_search = async (args) => {
                 .style = "border: 0.05rem solid var(--fg)";
         }
         ;
+        const repo_desc = set_get_desc(repo);
         repo_info.add_paragraph({
-            text_content: `Description: ${repo["description"]}`,
+            text_content: `Description: ${repo_desc}`,
             id: `${repo["name"]}-${repo_start_id}desc`
         });
         const topics = set_get_topics(repo);
